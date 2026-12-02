@@ -2,6 +2,8 @@
 let
   # Copies of the CJK fonts used in Emacs, patched to match JetBrains Mono NL:
   # 1. A full-width glyph is as wide as 2 glyphs of JetBrains Mono NL (1.2em).
+  #    The glyphs are enlarged 1.1 times, centred in the wider cells,
+  #    because enlarging them 1.2 times (to fill the cells) made them too tall next to JetBrains Mono NL.
   # 2. The line height is the same as JetBrains Mono NL.
   # 3. CoreText reports the font as monospace.
   #    In Emacs (NS build), a monospace font draws a glyph that is N times the space width
@@ -22,26 +24,31 @@ let
       ''
         mkdir -p $out/share/fonts/opentype $out/share/fonts/truetype
         python ${./my-scripts/bin/font-utils.py} patch-cjk-font \
+          --scale 1.1 \
           --reference ${pkgs.jetbrains-mono}/share/fonts/truetype/JetBrainsMonoNL-Regular.ttf \
           --family-suffix RealMono \
           ${pkgs.noto-fonts-cjk-sans}/share/fonts/opentype/noto-cjk/NotoSansMonoCJK-VF.otf.ttc \
           $out/share/fonts/opentype/NotoSansMonoCJKRealMono-VF.otf.ttc
         python ${./my-scripts/bin/font-utils.py} patch-cjk-font \
+          --scale 1.1 \
           --reference ${pkgs.jetbrains-mono}/share/fonts/truetype/JetBrainsMonoNL-Regular.ttf \
           --family-suffix RealMono \
           ${pkgs.jigmo}/share/fonts/truetype/Jigmo.ttf \
           $out/share/fonts/truetype/JigmoRealMono.ttf
         python ${./my-scripts/bin/font-utils.py} patch-cjk-font \
+          --scale 1.1 \
           --reference ${pkgs.jetbrains-mono}/share/fonts/truetype/JetBrainsMonoNL-Regular.ttf \
           --family-suffix RealMono \
           ${pkgs.jigmo}/share/fonts/truetype/Jigmo2.ttf \
           $out/share/fonts/truetype/Jigmo2RealMono.ttf
         python ${./my-scripts/bin/font-utils.py} patch-cjk-font \
+          --scale 1.1 \
           --reference ${pkgs.jetbrains-mono}/share/fonts/truetype/JetBrainsMonoNL-Regular.ttf \
           --family-suffix RealMono \
           ${pkgs.jigmo}/share/fonts/truetype/Jigmo3.ttf \
           $out/share/fonts/truetype/Jigmo3RealMono.ttf
         python ${./my-scripts/bin/font-utils.py} patch-cjk-font \
+          --scale 1.1 \
           --reference ${pkgs.jetbrains-mono}/share/fonts/truetype/JetBrainsMonoNL-Regular.ttf \
           --family-suffix RealMono \
           ${pkgs.d2coding}/share/fonts/truetype/D2Coding-Ver1.4.0-20261003-all.ttc \
