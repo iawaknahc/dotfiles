@@ -18,6 +18,7 @@
 # 12. Sort all components according to UID.
 
 import argparse
+import functools
 import glob
 import os
 import shutil
@@ -129,6 +130,32 @@ def visit_categories(
     # Drop it
 
 
+def visit_uid(
+    blank: vobject.base.Component, content_lines: list[vobject.base.VBase]
+) -> vobject.base.ContentLine:
+    # Must have exactly one UID.
+    assert len(content_lines) == 1
+    return cast(vobject.base.ContentLine, content_lines[0])
+
+
+def cmp_phone_number_content_line(
+    a: vobject.base.ContentLine, b: vobject.base.ContentLine
+) -> int:
+    a_value: str = a.value
+    b_value: str = b.value
+    a_is_852 = a_value.startswith("+852")
+    b_is_852 = b_value.startswith("+852")
+    if a_is_852 and not b_is_852:
+        return -1
+    if not a_is_852 and b_is_852:
+        return 1
+    if a_value < b_value:
+        return -1
+    if b_value < a_value:
+        return 1
+    return 0
+
+
 def visit_tel(
     blank: vobject.base.Component, content_lines: list[vobject.base.VBase]
 ) -> vobject.base.ContentLine:
@@ -186,8 +213,8 @@ def visit_tel(
     # Sort phone numbers, and then report the first one as UID.
     content_lines = sorted(
         content_lines,
-        key=lambda content_line: cast(vobject.base.ContentLine, content_line).value,
-    )
+        key=functools.cmp_to_key(cmp_phone_number_content_line),
+    )  # ty: ignore[no-matching-overload]
     add(blank, content_lines)
     assert isinstance(content_lines[0], vobject.base.ContentLine)
     uid_value = f"tel:{content_lines[0].value}"
@@ -329,9 +356,49 @@ def visit_bday(blank: vobject.base.Component, content_lines: list[vobject.base.V
     add(blank, content_lines)
 
 
+def visit_x_deathdate(
+    blank: vobject.base.Component, content_lines: list[vobject.base.VBase]
+):
+    # It does not make sense to have more than one deathdate.
+    assert len(content_lines) == 1
+    assert isinstance(content_lines[0], vobject.base.ContentLine)
+    assert content_lines[0].name == "X-DEATHDATE"
+    assert isinstance(content_lines[0].value, str)
+    content_lines[0].group = None
+
+    match content_lines[0].params:
+        case {"X-APPLE-OMIT-YEAR": ["1604"]}:
+            date = whenever.Date.parse_iso(content_lines[0].value)
+            month_day = whenever.MonthDay(month=date.month, day=date.day)
+            content_lines[0].params = {}
+            content_lines[0].value = whenever_month_day_to_bday(month_day)
+        case {"VALUE": ["date"]}:
+            try:
+                date = whenever.Date.parse_iso(content_lines[0].value)
+                content_lines[0].value = date.format_iso(basic=True)
+            except ValueError:
+                # No need to try this, just let whenever to raise.
+                month_day = whenever.MonthDay.parse_iso(content_lines[0].value)
+                content_lines[0].value = whenever_month_day_to_bday(month_day)
+            content_lines[0].params = {}
+        case {**rest} if not rest:
+            try:
+                date = whenever.Date.parse_iso(content_lines[0].value)
+                content_lines[0].value = date.format_iso(basic=True)
+            except ValueError:
+                # No need to try this, just let whenever to raise.
+                month_day = whenever.MonthDay.parse_iso(content_lines[0].value)
+                content_lines[0].value = whenever_month_day_to_bday(month_day)
+        case _:
+            raise ValueError(f"unknown x-deathdate params: {content_lines[0]}")
+
+    add(blank, content_lines)
+
+
 def normalize_one(original: vobject.base.Component) -> vobject.base.Component:
     uid_phone_number = None
     uid_email = None
+    uid = None
     n = None
     normalized = vobject.vCard()
     for key, content_lines in original.contents.items():
@@ -356,13 +423,15 @@ def normalize_one(original: vobject.base.Component) -> vobject.base.Component:
                 visit_note(normalized, content_lines)
             case "bday":
                 visit_bday(normalized, content_lines)
+            case "x-deathdate":
+                visit_x_deathdate(normalized, content_lines)
             case "url" | "impp" | "x-ablabel" | "org" | "photo" | "rev":
                 # These are ignored.
                 pass
             case "uid":
-                # Original UID is ignored.
-                # We always derive one from TEL or EMAIL.
-                pass
+                # Store the original UID.
+                # If the contact has no TEL or EMAIL, then we will use UID.
+                uid = visit_uid(normalized, content_lines)
             case _:
                 raise ValueError(f"unknown attribute: {key}")
 
@@ -371,8 +440,10 @@ def normalize_one(original: vobject.base.Component) -> vobject.base.Component:
         normalized.add(uid_phone_number)
     elif uid_email is not None:
         normalized.add(uid_email)
+    elif uid is not None:
+        normalized.add(uid)
     else:
-        raise ValueError(f"{original} has no phone number nor email")
+        raise ValueError(f"{original} has no phone number, email, or uid")
 
     # Set FN if N is found.
     if n is not None:
