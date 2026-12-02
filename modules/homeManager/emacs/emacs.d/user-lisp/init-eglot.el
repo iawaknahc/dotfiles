@@ -21,7 +21,8 @@
 ;; The default is a light bulb emoji, which causes
 ;; the text to flicker when point lands on the line.
 ;; So we set it to a printable ASCII character.
-(setq eglot-code-action-indicator "?")
+;; "A" stands for action.
+(setq eglot-code-action-indicator "A")
 ;; The default is '(eldoc-hint margin)
 ;; We already have the indicator in the margin,
 ;; the indicator of eldoc is just redundant and takes up precious space.
