@@ -211,5 +211,42 @@ which does not look into planning nodes."
                          expected))))
               '(:closed :deadline :scheduled))))))
 
+;;;###autoload
+(defun my/org-fmt-headline-blank-lines ()
+  "Normalize the blank lines before every headline in the current buffer.
+This function works according to the following rules.
+
+1. A headline at the beginning of the buffer have no blank lines.
+2. Headlines with less than N blank lines originally have 1 blank line.
+3. Headlines with at least N blank lines originally have N blank lines.
+
+N is the absolute value of `org-cycle-separator-lines'.
+If `org-cycle-separator-lines' is 0, then N is taken to be 1."
+  (let ((n (max (abs org-cycle-separator-lines) 1)))
+    ;; Edit in reverse order so that the positions are valid as
+    ;; we make changes to the buffer.
+    (dolist (headline (nreverse (org-element-map
+                                    (org-element-parse-buffer 'headline)
+                                    'headline
+                                  #'identity)))
+      (let* ((beg-headline (org-element-begin headline))
+             (beg-preceding-blank-lines (save-excursion
+                                          (goto-char beg-headline)
+                                          (skip-chars-backward " \t\n")
+                                          (if (bobp) (point) (pos-bol 2))))
+             (number-of-blank-lines (count-lines beg-preceding-blank-lines beg-headline)))
+        (delete-region beg-preceding-blank-lines beg-headline)
+        (goto-char beg-preceding-blank-lines)
+        (cond
+         ;; Rule 1.
+         ((bobp)
+          nil)
+         ;; Rule 2.
+         ((< number-of-blank-lines n)
+          (insert "\n"))
+         ;; Rule 3.
+         (t
+          (insert (make-string n ?\n))))))))
+
 (provide 'my-org)
 ;;; my-org.el ends here

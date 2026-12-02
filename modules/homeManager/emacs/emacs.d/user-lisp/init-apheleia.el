@@ -7,6 +7,7 @@
 (defvar apheleia-formatters)
 (defvar apheleia-mode-alist)
 (declare-function apheleia-mode "apheleia")
+(declare-function my/org-fmt-headline-blank-lines "my-org")
 (declare-function org-align-tags "org")
 (declare-function org-indent-region "org")
 (declare-function org-table-align "org-table")
@@ -20,10 +21,18 @@
   "An Apheleia-compatible formatter function.
 Format SCRATCH, and then invoke CALLBACK."
   (with-current-buffer scratch
+    ;; Apheleia uses `insert-buffer-substring',
+    ;; which may retain text properties like read-only.
+    ;; See https://github.com/radian-software/apheleia/blob/v4.6.0/apheleia-formatters.el#L1224
+    ;; We strip all text properties such that the following functions
+    ;; can always write to the buffer.
+    (let ((inhibit-read-only t))
+      (set-text-properties (point-min) (point-max) nil))
     (org-mode)
     (org-table-map-tables #'org-table-align 'quietly)
     (org-align-tags 'all)
     (org-indent-region (point-min) (point-max))
+    (my/org-fmt-headline-blank-lines)
     (funcall callback)))
 
 ;; Alpheleia is written in a way that even apheleia-mode is autoloaded,
