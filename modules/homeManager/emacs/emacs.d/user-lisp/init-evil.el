@@ -20,6 +20,10 @@
 (defvar evil-want-Y-yank-to-eol)
 (declare-function diff-hl-next-hunk "diff-hl")
 (declare-function diff-hl-previous-hunk "diff-hl")
+(declare-function eglot-code-actions "eglot")
+(declare-function eglot-find-implementation "eglot")
+(declare-function eglot-find-typeDefinition "eglot")
+(declare-function eglot-rename "eglot")
 (declare-function flymake-goto-next-error "flymake")
 (declare-function flymake-goto-prev-error "flymake")
 (declare-function my/evil-normal-p "my-evil")
@@ -94,6 +98,14 @@ Apply F with ARGS."
 (keymap-set evil-motion-state-map "C-b" #'evil-scroll-up)
 ;; We have to bind C-d to `ignore', otherwise, `delete-char' is invoked.
 (keymap-set evil-motion-state-map "C-d" #'ignore)
+
+;; Neovim-like LSP keybindings.
+(keymap-set evil-normal-state-map "g r a" #'eglot-code-actions)
+(keymap-set evil-visual-state-map "g r a" #'eglot-code-actions)
+(keymap-set evil-normal-state-map "g r n" #'eglot-rename)
+(keymap-set evil-normal-state-map "g r t" #'eglot-find-typeDefinition)
+(keymap-set evil-normal-state-map "g r i" #'eglot-find-implementation)
+(keymap-set evil-normal-state-map "g r r" #'xref-find-references)
 
 ;; Make n and N have deterministic direction.
 (advice-add 'evil-search-next :around #'my/evil-search-next)
