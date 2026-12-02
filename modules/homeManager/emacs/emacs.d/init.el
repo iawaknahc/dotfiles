@@ -40,7 +40,7 @@
 ;; `flymake--run-backend' uses `trusted-content-p'
 ;; to determine whether a backend is enabled.
 ;; See https://github.com/emacs-mirror/emacs/blob/emacs-31.1.90/lisp/progmodes/flymake.el#L1274
-(setq trusted-content '("~/dotfiles/"))
+(setq trusted-content '("~/dotfiles/" "~/org/" "~/beancount/"))
 
 ;; Teach `elisp-flymake-byte-compile' on how to load my Elisp files.
 (setq elisp-flymake-byte-compile-load-path
