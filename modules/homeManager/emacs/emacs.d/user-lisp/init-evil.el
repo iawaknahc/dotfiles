@@ -107,6 +107,15 @@ Apply F with ARGS."
 (keymap-set evil-normal-state-map "g r i" #'eglot-find-implementation)
 (keymap-set evil-normal-state-map "g r r" #'xref-find-references)
 
+;; Neovim-like comment keybindings.
+(evil-define-operator my/evil-comment (beg end)
+  "Comment or uncomment the lines from BEG to END."
+  :type line
+  (interactive "<r>")
+  (comment-or-uncomment-region beg end))
+(keymap-set evil-normal-state-map "g c" #'my/evil-comment)
+(keymap-set evil-visual-state-map "g c" #'my/evil-comment)
+
 ;; Make n and N have deterministic direction.
 (advice-add 'evil-search-next :around #'my/evil-search-next)
 (advice-add 'evil-search-previous :around #'my/evil-search-previous)
