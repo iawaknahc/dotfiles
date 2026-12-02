@@ -7,7 +7,9 @@
 (defvar org-agenda-custom-commands)
 (defvar org-agenda-files)
 (defvar org-agenda-include-diary)
+(defvar org-agenda-prefix-format)
 (defvar org-agenda-show-all-dates)
+(defvar org-agenda-sorting-strategy)
 (defvar org-archive-sibling-heading)
 (defvar org-attach-id-dir)
 (defvar org-capture-templates)
@@ -201,6 +203,26 @@
 
 
 ;;;; Agenda
+;; Customize todo, tags, and search such that the entry's date is shown.
+(setq
+ org-agenda-prefix-format
+ '((agenda . " %-12:c%?-12t% s")
+   (todo . " %-12:c%(my/org-agenda-prefix-format-date-string)")
+   (tags . " %-12:c%(my/org-agenda-prefix-format-date-string)")
+   (search . " %-12:c%(my/org-agenda-prefix-format-date-string)")))
+
+;; Customize todo and tags such that the entries are first ordered by timestamp.
+(setq
+ org-agenda-sorting-strategy
+ '((agenda habit-down time-up urgency-down category-keep)
+   (todo timestamp-up urgency-down category-keep)
+   (tags timestamp-up urgency-down category-keep)
+   (search category-keep)))
+
+(setq
+ org-agenda-custom-commands
+ '(("h" "Historic records" tags "TIMESTAMP={.}|SCHEDULED={.}|DEADLINE={.}")))
+
 (defvar my/org-agenda-files-last nil
   "Last value of variable `org-agenda-files'.")
 

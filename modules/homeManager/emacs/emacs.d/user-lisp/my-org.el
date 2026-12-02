@@ -166,5 +166,23 @@ Always return nil."
       (message "Today is %s" formatted-date))))
   nil)
 
+;;;###autoload
+(defun my/org-entry-timestamp-string ()
+  "Return SCHEDULED, DEADLINE, or the first active timestamp.
+
+Return nil if the entry has none of above."
+  (let ((timestamp-string (or (org-entry-get nil "SCHEDULED")
+                              (org-entry-get nil "DEADLINE")
+                              (org-entry-get nil "TIMESTAMP"))))
+    timestamp-string))
+
+;;;###autoload
+(defun my/org-agenda-prefix-format-date-string ()
+  "Return a ISO 8601 date followed by \": \", or an empty string."
+  (let ((timestamp-string (or (my/org-entry-timestamp-string) "")))
+    (if (>= (length timestamp-string) 11)
+        (concat (substring timestamp-string 1 11) ": ")
+      "")))
+
 (provide 'my-org)
 ;;; my-org.el ends here
