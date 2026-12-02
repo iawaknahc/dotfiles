@@ -45,6 +45,7 @@
 (declare-function my/org-calendar-holiday--around "my-org")
 (declare-function my/org-calendar-holiday--invalidate "my-org")
 (declare-function my/org-element-timestamp-print-human-readable-difference-in-days "my-org")
+(declare-function my/org-lint-planning-timestamp-syntax "my-org")
 (declare-function org-agenda-redo "org-agenda")
 (declare-function org-calendar-holiday "org")
 (declare-function org-capture-goto-last-stored "org-capture")
@@ -57,6 +58,7 @@
 (declare-function org-get-heading "org")
 (declare-function org-insert-link-global "ol")
 (declare-function org-lint "org-lint")
+(declare-function org-lint-add-checker "org-lint")
 (declare-function org-lint-checker-name "org-lint" t t)
 (declare-function org-map-entries "org")
 (declare-function org-refile "org-refile")
@@ -362,6 +364,12 @@ REPORT-FN is respected."
     (funcall report-fn (nreverse diags))))
 (add-hook 'org-mode-hook (lambda ()
                            (add-hook 'flymake-diagnostic-functions #'my/flymake-org-lint nil t)))
+
+(with-eval-after-load 'org-lint
+  (org-lint-add-checker 'planning-timestamp-syntax
+    "Report malformed timestamps in planning lines."
+    #'my/org-lint-planning-timestamp-syntax
+    :categories '(timestamp) :trust 'low))
 
 ;;;; Archive
 (defun my/org-event--timestamp ()

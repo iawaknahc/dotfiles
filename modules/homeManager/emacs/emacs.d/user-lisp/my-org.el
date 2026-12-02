@@ -184,5 +184,32 @@ Return nil if the entry has none of above."
         (concat (substring timestamp-string 1 11) ": ")
       "")))
 
+;; FIXME: org-lint does not check timestamp-syntax in planning.
+;;;###autoload
+(defun my/org-lint-planning-timestamp-syntax (ast)
+  "Report malformed SCHEDULED, DEADLINE and CLOSED timestamps.
+AST is the buffer parse tree.
+
+Basically this fills the gap in `org-lint-timestamp-syntax',
+which does not look into planning nodes."
+  (apply #'append
+         (org-element-map ast 'planning
+           (lambda (planning)
+             (seq-keep
+              (lambda (property)
+                (when-let* ((timestamp (org-element-property property planning))
+                            (beg (org-element-begin timestamp))
+                            (end (org-element-end timestamp))
+                            (actual (string-trim (buffer-substring-no-properties beg end)))
+                            (expected (string-trim (org-element-interpret-data timestamp)))
+                            (_ (not (equal expected actual))))
+                  (list beg
+                        (format
+                         "Potentially malformed %s timestamp %s.  Parsed as: %s"
+                         (upcase (substring (symbol-name property) 1))
+                         actual
+                         expected))))
+              '(:closed :deadline :scheduled))))))
+
 (provide 'my-org)
 ;;; my-org.el ends here
