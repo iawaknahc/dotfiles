@@ -31,10 +31,16 @@
 
 ;; Trust only the code I wrote.
 ;; This affects the return value of `trusted-content-p'.
-;; As far as I know, users are `elisp-flymake-byte-compile' and `elisp-completion-at-point'.
-;; The expected result is that no macros will be expanded.
+;; This function has several users.
+;;
+;; `elisp-flymake-byte-compile' and `elisp-completion-at-point' use `trusted-content-p'
+;; to determine whether macros should be expanded.
 ;; See https://eshelyaron.com/posts/2024-11-27-emacs-aritrary-code-execution-and-how-to-avoid-it.html
-(setq trusted-content '("~/dotfiles/modules/homeManager/emacs/emacs.d/"))
+;;
+;; `flymake--run-backend' uses `trusted-content-p'
+;; to determine whether a backend is enabled.
+;; See https://github.com/emacs-mirror/emacs/blob/emacs-31.1.90/lisp/progmodes/flymake.el#L1274
+(setq trusted-content '("~/dotfiles/"))
 
 ;; Teach `elisp-flymake-byte-compile' on how to load my Elisp files.
 (setq elisp-flymake-byte-compile-load-path
