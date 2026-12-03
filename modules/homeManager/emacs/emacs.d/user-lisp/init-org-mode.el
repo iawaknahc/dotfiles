@@ -208,15 +208,19 @@
 ;;;; Agenda
 (setq org-agenda-files '("~/org/"))
 (setq org-agenda-file-regexp
-      (rx string-start
-          ;; Exclude any file that starts with a dot.
-          (not ".")
-          (* anychar)
-          ;; Include any file with the tag project or area.
-          "_"
-          (or "project" "area")
-          (or (seq "_" (* anychar) ".org") ".org")
-          string-end))
+      (rx (or
+           (seq string-start
+                ;; Exclude any file that starts with a dot.
+                (not ".")
+                (* anychar)
+                ;; Include any file with the tag project or area.
+                "_"
+                (or "project" "area")
+                (or (seq "_" (* anychar) ".org") ".org")
+                string-end)
+           (seq string-start
+                "beorg.org"
+                string-end))))
 
 ;; Customize todo, tags, and search such that the entry's date is shown.
 (setq
