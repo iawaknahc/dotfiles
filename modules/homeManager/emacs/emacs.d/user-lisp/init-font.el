@@ -79,6 +79,10 @@ Last updated for Unicode 18.0.0")
 ;; Create a new fontset for face `variable-pitch'.
 (new-fontset "-*-*-*-*-*-*-*-*-*-*-*-*-fontset-proportional" '())
 
+;; `fontset-serif' is for face `fixed-pitch-serif'.
+(new-fontset "-*-*-*-*-*-*-*-*-*-*-*-*-fontset-serif" '())
+(set-fontset-font "fontset-serif" '(#x0000 . #x10ffff) (font-spec :family "Go Mono") nil 'prepend)
+
 (let* ((for-all-frames nil)
        (jetbrains-mono (font-spec :family "JetBrains Mono NL"))
        (noto-sans-mono-cjk-hk (font-spec :family "Noto Sans Mono CJK HK RealMono"))
@@ -152,8 +156,13 @@ Last updated for Unicode 18.0.0")
   (set-face-attribute
    'fixed-pitch-serif
    for-all-frames
-   :family 'unspecified
-   :inherit 'default))
+   :font "fontset-serif"
+   ;; :fontset is an undocumented feature.
+   :fontset "fontset-serif"
+   :width 'unspecified
+   :height 'unspecified
+   :weight 'unspecified
+   :slant 'unspecified))
 
 (provide 'init-font)
 ;;; init-font.el ends here

@@ -71,6 +71,9 @@ in
     # The original JetBrains Mono without Nerd Font patch.
     jetbrains-mono
 
+    # A Serif Monospace font.
+    go-font
+
     # A monospace font for coding with support for Hangul.
     d2coding
 
