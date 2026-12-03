@@ -83,86 +83,84 @@ Last updated for Unicode 18.0.0")
 (new-fontset "-*-*-*-*-*-*-*-*-*-*-*-*-fontset-serif" '())
 (set-fontset-font "fontset-serif" '(#x0000 . #x10ffff) (font-spec :family "Go Mono") nil 'prepend)
 
-(let* ((for-all-frames nil)
-       (jetbrains-mono (font-spec :family "JetBrains Mono NL"))
-       (noto-sans-mono-cjk-hk (font-spec :family "Noto Sans Mono CJK HK RealMono"))
-       (julia-mono (font-spec :family "JuliaMono"))
-       (gl-mahjongtile-clr-full-width (font-spec :family "GL-MahjongTile-Clr FullWidth"))
-       (jigmo1 (font-spec :family "Jigmo RealMono"))
-       (jigmo2 (font-spec :family "Jigmo2 RealMono"))
-       (jigmo3 (font-spec :family "Jigmo3 RealMono"))
-       (d2coding (font-spec :family "D2Coding RealMono"))
-       (nerd-font (font-spec :family "Symbols Nerd Font Mono")))
-  (set-fontset-font "fontset-default" '(#x0000 . #x10ffff)      jetbrains-mono         for-all-frames 'prepend)
+;; Configure `fontset-default'.
+(set-fontset-font "fontset-default" '(#x0000 . #x10ffff) (font-spec :family "JetBrains Mono NL") nil 'prepend)
+(let ((d2-coding (font-spec :family "D2Coding RealMono")))
   (dolist (range my/unicode-korean-ranges)
-    (set-fontset-font "fontset-default" range d2coding for-all-frames 'prepend))
+    (set-fontset-font "fontset-default" range d2-coding nil 'prepend)))
+(let ((jigmo1 (font-spec :family "Jigmo RealMono")))
   (dolist (range my/unicode-cjk-ranges)
-    (set-fontset-font "fontset-default" range jigmo1 for-all-frames 'prepend))
+    (set-fontset-font "fontset-default" range jigmo1 nil 'prepend)))
+(let ((jigmo2 (font-spec :family "Jigmo2 RealMono")))
   (dolist (range my/unicode-cjk-ranges)
-    (set-fontset-font "fontset-default" range jigmo2 for-all-frames 'prepend))
+    (set-fontset-font "fontset-default" range jigmo2 nil 'prepend)))
+(let ((jigmo3 (font-spec :family "Jigmo3 RealMono")))
   (dolist (range my/unicode-cjk-ranges)
-    (set-fontset-font "fontset-default" range jigmo3 for-all-frames 'prepend))
+    (set-fontset-font "fontset-default" range jigmo3 nil 'prepend)))
+(let ((noto-sans-mono-cjk-hk (font-spec :family "Noto Sans Mono CJK HK RealMono")))
   (dolist (range my/unicode-cjk-ranges)
-    (set-fontset-font "fontset-default" range noto-sans-mono-cjk-hk for-all-frames 'prepend))
-  (set-fontset-font "fontset-default" 'symbol                   julia-mono             for-all-frames 'prepend)
-  (set-fontset-font "fontset-default" 'braille                  julia-mono             for-all-frames 'prepend)
-  (set-fontset-font "fontset-default" 'kaktovik-numeral         julia-mono             for-all-frames 'prepend)
-  (set-fontset-font "fontset-default" 'tai-xuan-jing-symbol     julia-mono             for-all-frames 'prepend)
-  (set-fontset-font "fontset-default" 'counting-rod-numeral     julia-mono             for-all-frames 'prepend)
-  (set-fontset-font "fontset-default" 'domino-tile              julia-mono             for-all-frames 'prepend)
-  (set-fontset-font "fontset-default" 'chess-symbol             julia-mono             for-all-frames 'prepend)
-  ;; We use explicit range instead of `mahjong-tile' because U+1F004 (紅中) is considered as `emoji' by Emacs.
-  ;; Without the explicit range, Emacs will a font for `emoji'.
-  ;; For some reason, when the emoji font is picked, the codepoint sequence U+1F004 U+FE0E (text-style) is always
-  ;; displayed as an emoji even the text-style variant selector is after the codepoint.
-  ;; However, if U+1F004 is classified as a `mahjong-tile' in the first place,
-  ;; The codepoint sequence U+1F004 U+FE0F (emoji-style) will be displayed as an emoji.
-  (set-fontset-font "fontset-default" '(#x1F000 . #x1F02F) gl-mahjongtile-clr-full-width for-all-frames 'prepend)
+    (set-fontset-font "fontset-default" range noto-sans-mono-cjk-hk nil 'prepend)))
+(let ((julia-mono (font-spec :family "JuliaMono")))
+  (set-fontset-font "fontset-default" 'symbol               julia-mono nil 'prepend)
+  (set-fontset-font "fontset-default" 'braille              julia-mono nil 'prepend)
+  (set-fontset-font "fontset-default" 'kaktovik-numeral     julia-mono nil 'prepend)
+  (set-fontset-font "fontset-default" 'tai-xuan-jing-symbol julia-mono nil 'prepend)
+  (set-fontset-font "fontset-default" 'counting-rod-numeral julia-mono nil 'prepend)
+  (set-fontset-font "fontset-default" 'domino-tile          julia-mono nil 'prepend)
+  (set-fontset-font "fontset-default" 'chess-symbol         julia-mono nil 'prepend))
+;; We use explicit range instead of `mahjong-tile' because U+1F004 (紅中) is considered as `emoji' by Emacs.
+;; Without the explicit range, Emacs will pick a font for `emoji'.
+;; For some reason, when the emoji font is picked, the codepoint sequence U+1F004 U+FE0E (text-style) is always
+;; displayed as an emoji even the text-style variant selector is after the codepoint.
+;; However, if U+1F004 is classified as a `mahjong-tile' in the first place,
+;; The codepoint sequence U+1F004 U+FE0F (emoji-style) will be displayed as an emoji.
+(set-fontset-font "fontset-default" '(#x1F000 . #x1F02F) (font-spec :family "GL-MahjongTile-Clr FullWidth") nil 'prepend)
+(let ((nerd-font (font-spec :family "Symbols Nerd Font Mono")))
   ;; U+E000..U+F8FF is Private Use Area in Basic Multilingual Plane.
-  (set-fontset-font "fontset-default" '(#xE000 . #xF8FF) nerd-font for-all-frames 'prepend)
+  (set-fontset-font "fontset-default" '(#xE000 . #xF8FF) nerd-font nil 'prepend)
   ;; U+F0000..U+FFFFD is Supplementary Private Use Area-A
-  (set-fontset-font "fontset-default" '(#xF0000 . #xFFFFD) nerd-font for-all-frames 'prepend))
+  (set-fontset-font "fontset-default" '(#xF0000 . #xFFFFD) nerd-font nil 'prepend))
+
 (setq face-font-rescale-alist
       '(("-cdac$" . 1.3)
         ("Apple Color Emoji" . 0.94117647)))
 
 ;; Assign the faces to their fontsets.
-(let* ((for-all-frames nil))
-  (set-face-attribute
-   'default
-   for-all-frames
-   :font "fontset-default"
-   ;; :fontset is an undocumented feature.
-   :fontset "fontset-default"
-   :height 130
-   ;; Emacs does not support per-font normal and bold weight selection.
-   ;; So we pick use the weight of the latin font as the main weight.
-   :weight 'light)
-  (set-face-attribute
-   'variable-pitch
-   for-all-frames
-   :font "fontset-proportional"
-   ;; :fontset is an undocumented feature.
-   :fontset "fontset-proportional"
-   :height 160
-   :weight 'light)
-  ;; Make face `fixed-pitch' and face `fixed-pitch-serif' inherit face `default'.
-  ;; Themes like Modus expect `fixed-pitch' to be configured by the user.
-  (set-face-attribute
-   'fixed-pitch
-   for-all-frames
-   :family 'unspecified
-   :inherit 'default)
-  (set-face-attribute
-   'fixed-pitch-serif
-   for-all-frames
-   :font "fontset-serif"
-   ;; :fontset is an undocumented feature.
-   :fontset "fontset-serif"
-   :width 'unspecified
-   :height 'unspecified
-   :weight 'unspecified
-   :slant 'unspecified))
+(set-face-attribute
+ 'default
+ nil
+ :font "fontset-default"
+ ;; :fontset is an undocumented feature.
+ :fontset "fontset-default"
+ :height 130
+ ;; Emacs does not support per-font normal and bold weight selection.
+ ;; So we pick use the weight of the latin font as the main weight.
+ :weight 'light)
+(set-face-attribute
+ 'variable-pitch
+ nil
+ :font "fontset-proportional"
+ ;; :fontset is an undocumented feature.
+ :fontset "fontset-proportional"
+ :height 160
+ :weight 'light)
+;; Make face `fixed-pitch' and face `fixed-pitch-serif' inherit face `default'.
+;; Themes like Modus expect `fixed-pitch' to be configured by the user.
+(set-face-attribute
+ 'fixed-pitch
+ nil
+ :family 'unspecified
+ :inherit 'default)
+(set-face-attribute
+ 'fixed-pitch-serif
+ nil
+ :font "fontset-serif"
+ ;; :fontset is an undocumented feature.
+ :fontset "fontset-serif"
+ :width 'unspecified
+ :height 'unspecified
+ :weight 'unspecified
+ :slant 'unspecified)
 
 (provide 'init-font)
 ;;; init-font.el ends here
