@@ -76,18 +76,8 @@ then the range is a sub-range in a Unicode block.
 
 Last updated for Unicode 18.0.0")
 
-(defun my/configure-nerd-font (fontset)
-  "Configure FONTSET so that Symbols Nerd Font Mono is used to display symbols."
-  (let* ((for-all-frames nil)
-         (nerd-font (font-spec :family "Symbols Nerd Font Mono")))
-    ;; U+E000..U+F8FF is Private Use Area in Basic Multilingual Plane.
-    (set-fontset-font fontset '(#xE000 . #xF8FF) nerd-font for-all-frames 'prepend)
-    ;; U+F0000..U+FFFFD is Supplementary Private Use Area-A
-    (set-fontset-font fontset '(#xF0000 . #xFFFFD) nerd-font for-all-frames 'prepend)))
-
 ;; Create a new fontset for face `variable-pitch'.
 (new-fontset "-*-*-*-*-*-*-*-*-*-*-*-*-fontset-proportional" '())
-(my/configure-nerd-font "fontset-proportional")
 
 (let* ((for-all-frames nil)
        (jetbrains-mono (font-spec :family "JetBrains Mono NL"))
@@ -97,7 +87,8 @@ Last updated for Unicode 18.0.0")
        (jigmo1 (font-spec :family "Jigmo RealMono"))
        (jigmo2 (font-spec :family "Jigmo2 RealMono"))
        (jigmo3 (font-spec :family "Jigmo3 RealMono"))
-       (d2coding (font-spec :family "D2Coding RealMono")))
+       (d2coding (font-spec :family "D2Coding RealMono"))
+       (nerd-font (font-spec :family "Symbols Nerd Font Mono")))
   (set-fontset-font "fontset-default" '(#x0000 . #x10ffff)      jetbrains-mono         for-all-frames 'prepend)
   (dolist (range my/unicode-korean-ranges)
     (set-fontset-font "fontset-default" range d2coding for-all-frames 'prepend))
@@ -122,8 +113,11 @@ Last updated for Unicode 18.0.0")
   ;; displayed as an emoji even the text-style variant selector is after the codepoint.
   ;; However, if U+1F004 is classified as a `mahjong-tile' in the first place,
   ;; The codepoint sequence U+1F004 U+FE0F (emoji-style) will be displayed as an emoji.
-  (set-fontset-font "fontset-default" '(#x1F000 . #x1F02F) gl-mahjongtile-clr-full-width for-all-frames 'prepend))
-(my/configure-nerd-font "fontset-default")
+  (set-fontset-font "fontset-default" '(#x1F000 . #x1F02F) gl-mahjongtile-clr-full-width for-all-frames 'prepend)
+  ;; U+E000..U+F8FF is Private Use Area in Basic Multilingual Plane.
+  (set-fontset-font "fontset-default" '(#xE000 . #xF8FF) nerd-font for-all-frames 'prepend)
+  ;; U+F0000..U+FFFFD is Supplementary Private Use Area-A
+  (set-fontset-font "fontset-default" '(#xF0000 . #xFFFFD) nerd-font for-all-frames 'prepend))
 (setq face-font-rescale-alist
       '(("-cdac$" . 1.3)
         ("Apple Color Emoji" . 0.94117647)))
