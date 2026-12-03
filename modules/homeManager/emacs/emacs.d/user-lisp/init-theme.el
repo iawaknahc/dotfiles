@@ -6,7 +6,6 @@
 (defvar catppuccin-italic-comments)
 (defvar flash-face-attributes)
 (declare-function catppuccin-color "catppuccin-theme")
-(declare-function catppuccin-reload "catppuccin-theme")
 
 ;; See the comment on `org-clock-clocked-in-display'.
 (setq frame-resize-pixelwise t)
@@ -60,10 +59,9 @@ If THEME is not catppuccin, this function is no-op."
 (add-hook 'enable-theme-functions #'my/theme--set-flash-face-attributes)
 (add-hook 'disable-theme-functions #'my/theme--set-flash-face-attributes)
 
-(load-theme 'catppuccin :no-confirm)
 (setq catppuccin-flavor 'mocha)
 (setq catppuccin-italic-comments t)
-(catppuccin-reload)
+(load-theme 'catppuccin t)
 
 (provide 'init-theme)
 ;;; init-theme.el ends here
