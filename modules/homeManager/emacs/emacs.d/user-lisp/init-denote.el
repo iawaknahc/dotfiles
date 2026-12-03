@@ -14,6 +14,7 @@
 (declare-function denote-extract-keywords-from-path "denote")
 (declare-function denote-file-has-denoted-filename-p "denote")
 (declare-function denote-keywords-prompt "denote")
+(declare-function denote-rename-buffer-mode "denote")
 (declare-function denote-rename-file "denote")
 (declare-function denote-retrieve-filename-identifier "denote")
 (declare-function denote-retrieve-filename-title "denote")
@@ -41,6 +42,7 @@
 
 ;;;; Hooks
 (add-hook 'dired-mode-hook #'denote-dired-mode)
+(add-hook 'after-init-hook #'denote-rename-buffer-mode)
 
 ;;;; Advice
 (defvar my/denote--renaming nil
