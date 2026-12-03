@@ -100,5 +100,8 @@ in
     noto-fonts-cjk-serif
     # Emojis. It is not very useful on macOS as the Apple one will be used instead.
     noto-fonts-color-emoji
+
+    # Fonts by Adobe
+    source-serif
   ];
 }

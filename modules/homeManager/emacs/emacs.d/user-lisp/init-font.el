@@ -76,8 +76,56 @@ then the range is a sub-range in a Unicode block.
 
 Last updated for Unicode 18.0.0")
 
-;; Create a new fontset for face `variable-pitch'.
+;; `fontset-proportional' is for face `variable-pitch'.
 (new-fontset "-*-*-*-*-*-*-*-*-*-*-*-*-fontset-proportional" '())
+(set-fontset-font "fontset-proportional" '(#x0000 . #x10ffff) (font-spec :family "Source Serif 4") nil 'prepend)
+;; Let Noto Serif acts as a fallback for Source Serif 4.
+;; Note that the call uses append.
+(set-fontset-font "fontset-proportional" '(#x0000 . #x10ffff) (font-spec :family "Noto Serif") nil 'append)
+(let ((noto-serif-cjk-hk (font-spec :family "Noto Serif CJK HK")))
+  (set-fontset-font "fontset-proportional" 'han                     noto-serif-cjk-hk nil 'prepend)
+  (set-fontset-font "fontset-proportional" 'kana                    noto-serif-cjk-hk nil 'prepend)
+  (set-fontset-font "fontset-proportional" 'hangul                  noto-serif-cjk-hk nil 'prepend)
+  (set-fontset-font "fontset-proportional" 'bopomofo                noto-serif-cjk-hk nil 'prepend)
+  (set-fontset-font "fontset-proportional" 'kanbun                  noto-serif-cjk-hk nil 'prepend)
+  (set-fontset-font "fontset-proportional" 'cjk-misc                noto-serif-cjk-hk nil 'prepend)
+  (set-fontset-font "fontset-proportional" 'ideographic-description noto-serif-cjk-hk nil 'prepend))
+(set-fontset-font "fontset-proportional" 'armenian               (font-spec :family "Noto Serif Armenian")            nil 'prepend)
+(set-fontset-font "fontset-proportional" 'hebrew                 (font-spec :family "Noto Serif Hebrew")              nil 'prepend)
+(set-fontset-font "fontset-proportional" 'devanagari             (font-spec :family "Noto Serif Devanagari")          nil 'prepend)
+(set-fontset-font "fontset-proportional" 'bengali                (font-spec :family "Noto Serif Bengali")             nil 'prepend)
+(set-fontset-font "fontset-proportional" 'gurmukhi               (font-spec :family "Noto Serif Gurmukhi")            nil 'prepend)
+(set-fontset-font "fontset-proportional" 'gujarati               (font-spec :family "Noto Serif Gujarati")            nil 'prepend)
+(set-fontset-font "fontset-proportional" 'oriya                  (font-spec :family "Noto Serif Oriya")               nil 'prepend)
+(set-fontset-font "fontset-proportional" 'tamil                  (font-spec :family "Noto Serif Tamil")               nil 'prepend)
+(set-fontset-font "fontset-proportional" 'telugu                 (font-spec :family "Noto Serif Telugu")              nil 'prepend)
+(set-fontset-font "fontset-proportional" 'kannada                (font-spec :family "Noto Serif Kannada")             nil 'prepend)
+(set-fontset-font "fontset-proportional" 'malayalam              (font-spec :family "Noto Serif Malayalam")           nil 'prepend)
+(set-fontset-font "fontset-proportional" 'sinhala                (font-spec :family "Noto Serif Sinhala")             nil 'prepend)
+(set-fontset-font "fontset-proportional" 'thai                   (font-spec :family "Noto Serif Thai")                nil 'prepend)
+(set-fontset-font "fontset-proportional" 'lao                    (font-spec :family "Noto Serif Lao")                 nil 'prepend)
+(set-fontset-font "fontset-proportional" 'tibetan                (font-spec :family "Noto Serif Tibetan")             nil 'prepend)
+(set-fontset-font "fontset-proportional" 'burmese                (font-spec :family "Noto Serif Myanmar")             nil 'prepend)
+(set-fontset-font "fontset-proportional" 'georgian               (font-spec :family "Noto Serif Georgian")            nil 'prepend)
+(set-fontset-font "fontset-proportional" 'ethiopic               (font-spec :family "Noto Serif Ethiopic")            nil 'prepend)
+(set-fontset-font "fontset-proportional" 'khmer                  (font-spec :family "Noto Serif Khmer")               nil 'prepend)
+(set-fontset-font "fontset-proportional" 'balinese               (font-spec :family "Noto Serif Balinese")            nil 'prepend)
+(set-fontset-font "fontset-proportional" 'vithkuqi               (font-spec :family "Noto Serif Vithkuqi")            nil 'prepend)
+(set-fontset-font "fontset-proportional" 'todhri                 (font-spec :family "Noto Serif Todhri")              nil 'prepend)
+(set-fontset-font "fontset-proportional" 'yezidi                 (font-spec :family "Noto Serif Yezidi")              nil 'prepend)
+(set-fontset-font "fontset-proportional" 'old-uyghur             (font-spec :family "Noto Serif Old Uyghur")          nil 'prepend)
+(set-fontset-font "fontset-proportional" 'khojki                 (font-spec :family "Noto Serif Khojki")              nil 'prepend)
+(set-fontset-font "fontset-proportional" 'grantha                (font-spec :family "Noto Serif Grantha")             nil 'prepend)
+(set-fontset-font "fontset-proportional" 'dogra                  (font-spec :family "Noto Serif Dogra")               nil 'prepend)
+(set-fontset-font "fontset-proportional" 'dives-akuru            (font-spec :family "Noto Serif Dives Akuru")         nil 'prepend)
+(set-fontset-font "fontset-proportional" 'makasar                (font-spec :family "Noto Serif Makasar")             nil 'prepend)
+(set-fontset-font "fontset-proportional" 'tangut                 (font-spec :family "Noto Serif Tangut")              nil 'prepend)
+(set-fontset-font "fontset-proportional" 'khitan-small-script    (font-spec :family "Noto Serif Khitan Small Script") nil 'prepend)
+(set-fontset-font "fontset-proportional" 'nyiakeng-puachue-hmong (font-spec :family "Noto Serif NP Hmong")            nil 'prepend)
+(set-fontset-font "fontset-proportional" 'toto                   (font-spec :family "Noto Serif Toto")                nil 'prepend)
+(set-fontset-font "fontset-proportional" 'ottoman-siyaq-number   (font-spec :family "Noto Serif Ottoman Siyaq")       nil 'prepend)
+;; `ahom' is in `char-script-table' but not in `script-representative-chars'.
+(set-fontset-font "fontset-proportional" 'ahom                   (font-spec :family "Noto Serif Ahom")                nil 'prepend)
 
 ;; `fontset-serif' is for face `fixed-pitch-serif'.
 (new-fontset "-*-*-*-*-*-*-*-*-*-*-*-*-fontset-serif" '())
@@ -143,8 +191,8 @@ Last updated for Unicode 18.0.0")
  ;; :fontset is an undocumented feature.
  :fontset "fontset-proportional"
  :height 160
- :weight 'light)
-;; Make face `fixed-pitch' and face `fixed-pitch-serif' inherit face `default'.
+ :weight 'regular)
+;; Make face `fixed-pitch' inherit face `default'.
 ;; Themes like Modus expect `fixed-pitch' to be configured by the user.
 (set-face-attribute
  'fixed-pitch
