@@ -45,7 +45,6 @@
 (declare-function my/org-calendar-holiday--around "my-org")
 (declare-function my/org-calendar-holiday--invalidate "my-org")
 (declare-function my/org-element-timestamp-print-human-readable-difference-in-days "my-org")
-(declare-function my/org-lint-planning-timestamp-syntax "my-org")
 (declare-function org-agenda-redo "org-agenda")
 (declare-function org-calendar-holiday "org")
 (declare-function org-capture-goto-last-stored "org-capture")
@@ -366,10 +365,8 @@ REPORT-FN is respected."
                            (add-hook 'flymake-diagnostic-functions #'my/flymake-org-lint nil t)))
 
 (with-eval-after-load 'org-lint
-  (org-lint-add-checker 'planning-timestamp-syntax
-    "Report malformed timestamps in planning lines."
-    #'my/org-lint-planning-timestamp-syntax
-    :categories '(timestamp) :trust 'low))
+  ;; Register the checkers defined there.
+  (require 'my-org))
 
 ;;;; Archive
 (defun my/org-event--timestamp ()

@@ -7,6 +7,7 @@
 (require 'calendar)
 (require 'holidays)
 (require 'org-element)
+(require 'org-lint)
 
 (defvar org-agenda-buffer)
 (defvar org-agenda-current-date)
@@ -185,7 +186,6 @@ Return nil if the entry has none of above."
       "")))
 
 ;; FIXME: org-lint does not check timestamp-syntax in planning.
-;;;###autoload
 (defun my/org-lint-planning-timestamp-syntax (ast)
   "Report malformed SCHEDULED, DEADLINE and CLOSED timestamps.
 AST is the buffer parse tree.
@@ -210,6 +210,125 @@ which does not look into planning nodes."
                          actual
                          expected))))
               '(:closed :deadline :scheduled))))))
+
+(defconst my/org-lint--uppercase-names
+  '("CAPTION" "COLUMNS" "RESULTS" "TBLFM")
+  "Names of #+NAME syntax that Org commands write in uppercase.
+
+`org-clocktable-write-default' writes #+CAPTION,
+`org-columns-store-format' writes #+COLUMNS,
+`org-babel--insert-results-keyword' writes #+RESULTS and
+`org-table-store-formulas' writes #+TBLFM.")
+
+(defun my/org-lint--expected-name (name element-type)
+  "Return NAME in the one case that Org commands write it.
+ELEMENT-TYPE is the type of the element owning the line.
+`org-create-dblock' writes #+BEGIN: and #+END: of dynamic blocks in
+uppercase.
+Everything else is lowercase."
+  (if (or (member (upcase name) my/org-lint--uppercase-names)
+          (eq element-type 'dynamic-block))
+      (upcase name)
+    (downcase name)))
+
+(defun my/org-lint--check-case-helper (pos what &optional element-type)
+  "Report the #+NAME at POS unless NAME is in the case Org writes it.
+
+NAME is the text after #+ up to whitespace, :, or [.
+WHAT describes the syntax in the message, e.g. Keyword.
+ELEMENT-TYPE is the type of the element owning the line."
+  (save-excursion
+    (goto-char pos)
+    (when (looking-at (rx (* (any " \t")) "#+" (group-n 1 (+ (not (any space ":["))))))
+      (let* ((actual (match-string-no-properties 1))
+             (expected (my/org-lint--expected-name actual element-type)))
+        (unless (string= actual expected)
+          (list pos (format "%s #+%s should be written as #+%s"
+                            what actual expected)))))))
+
+(defun my/org-lint--beginning-of-last-non-blank-line (element)
+  "Return the beginning of the last non-blank line of ELEMENT."
+  (save-excursion
+    (goto-char (org-element-end element))
+    (skip-chars-backward " \t\n")
+    (pos-bol)))
+
+(defun my/org-lint-keyword-case (ast)
+  "Report keywords not written in the case Org writes them.
+
+AST is the buffer parse tree."
+  (org-element-map ast 'keyword
+    (lambda (keyword)
+      (my/org-lint--check-case-helper (org-element-post-affiliated keyword) "Keyword"))))
+
+(defun my/org-lint-babel-call-case (ast)
+  "Report #+call lines not written in the case Org writes them.
+
+AST is the buffer parse tree."
+  (org-element-map ast 'babel-call
+    (lambda (call)
+      (my/org-lint--check-case-helper (org-element-post-affiliated call) "Babel call"))))
+
+(defun my/org-lint-block-case (ast)
+  "Report block delimiters not written in the case Org writes them.
+
+AST is the buffer parse tree."
+  (delq nil (apply #'append
+                   (org-element-map ast '(center-block
+                                          comment-block
+                                          dynamic-block
+                                          example-block
+                                          export-block
+                                          quote-block
+                                          special-block
+                                          src-block
+                                          verse-block)
+                     (lambda (block)
+                       (list (my/org-lint--check-case-helper
+                              (org-element-post-affiliated block)
+                              "Block delimiter"
+                              (org-element-type block))
+                             (my/org-lint--check-case-helper
+                              (my/org-lint--beginning-of-last-non-blank-line block)
+                              "Block delimiter"
+                              (org-element-type block))))))))
+
+(defun my/org-lint-affiliated-keyword-case (ast)
+  "Report affiliated keywords not written in the case Org writes them.
+
+AST is the buffer parse tree."
+  (apply #'append
+         (org-element-map ast org-element-all-elements
+           (lambda (element)
+             (let ((post-affiliated (org-element-post-affiliated element))
+                   reports)
+               (save-excursion
+                 (goto-char (org-element-begin element))
+                 (while (and post-affiliated (< (point) post-affiliated))
+                   (when-let* ((report (my/org-lint--check-case-helper (point) "Affiliated keyword")))
+                     (push report reports))
+                   (forward-line 1)))
+               (nreverse reports))))))
+
+(defun my/org-lint-tblfm-case (ast)
+  "Report #+TBLFM lines not written in the case Org writes them.
+
+AST is the buffer parse tree."
+  (apply #'append
+         (org-element-map ast 'table
+           (lambda (table)
+             ;; Only Org tables support #+TBLFM.
+             (when (eq (org-element-property :type table) 'org)
+               (let ((last-line (my/org-lint--beginning-of-last-non-blank-line table))
+                     reports)
+                 (save-excursion
+                   ;; #+TBLFM appears after all rows of the table.
+                   (goto-char (org-element-contents-end table))
+                   (while (<= (point) last-line)
+                     (when-let* ((report (my/org-lint--check-case-helper (point) "Table formula")))
+                       (push report reports))
+                     (forward-line 1)))
+                 (nreverse reports)))))))
 
 ;;;###autoload
 (defun my/org-fmt-headline-blank-lines ()
@@ -247,6 +366,36 @@ If `org-cycle-separator-lines' is 0, then N is taken to be 1."
          ;; Rule 3.
          (t
           (insert (make-string n ?\n))))))))
+
+(org-lint-add-checker 'planning-timestamp-syntax
+  "Report malformed timestamps in planning lines."
+  #'my/org-lint-planning-timestamp-syntax
+  :categories '(timestamp) :trust 'low)
+
+(org-lint-add-checker 'keyword-case
+  "Report keywords not written in the case Org writes them."
+  #'my/org-lint-keyword-case
+  :trust 'low)
+
+(org-lint-add-checker 'affiliated-keyword-case
+  "Report affiliated keywords not written in the case Org writes them."
+  #'my/org-lint-affiliated-keyword-case
+  :trust 'low)
+
+(org-lint-add-checker 'babel-call-case
+  "Report babel calls not written in the case Org writes them."
+  #'my/org-lint-babel-call-case
+  :trust 'low)
+
+(org-lint-add-checker 'tblfm-case
+  "Report table formulas not written in the case Org writes them."
+  #'my/org-lint-tblfm-case
+  :trust 'low)
+
+(org-lint-add-checker 'block-case
+  "Report block delimiters not written in the case Org writes them."
+  #'my/org-lint-block-case
+  :trust 'low)
 
 (provide 'my-org)
 ;;; my-org.el ends here
