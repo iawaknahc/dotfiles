@@ -10,14 +10,12 @@
 
 ;; See the comment on `org-clock-clocked-in-display'.
 (setq frame-resize-pixelwise t)
-
-(setq window-system-default-frame-alist
-      '((ns . (;; Make the title bar and the scroll bar transparent,
-               ;; and make them take the color of the background of the theme.
-               (ns-transparent-titlebar . t)
-               ;; Make the text color of the title bar readable.
-               ;; Otherwise, it is a dark color in a dark background.
-               (ns-appearance . dark)))))
+;; Make the title bar and the scroll bar transparent,
+;; and make them take the color of the background of the theme.
+(setf (alist-get 'ns-transparent-titlebar (alist-get 'ns window-system-default-frame-alist)) t)
+;; Make the text color of the title bar readable.
+;; Otherwise, it is a dark color in a dark background.
+(setf (alist-get 'ns-appearance (alist-get 'ns window-system-default-frame-alist)) 'dark)
 
 (load-theme 'catppuccin :no-confirm)
 (setq catppuccin-flavor 'mocha)
