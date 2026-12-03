@@ -2,11 +2,6 @@
 ;;; Commentary:
 ;;; Code:
 
-;; This color is the "Surface 0" of Catppuccin Mocha.
-;; We make it inherit from region (the face used by region) to ensure syntax highlighting is preserved.
-(custom-set-faces
- '(show-paren-match-expression ((t (:background "#313244" :extend unspecified :inherit region)))))
-
 (setq show-paren-context-when-offscreen t)
 (setq show-paren-highlight-openparen t)
 ;; Highlight parenthesis only for non-Lisp languages.

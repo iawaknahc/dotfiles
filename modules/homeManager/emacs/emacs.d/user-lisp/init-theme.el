@@ -4,6 +4,7 @@
 
 (defvar catppuccin-flavor)
 (defvar catppuccin-italic-comments)
+(defvar flash-face-attributes)
 (declare-function catppuccin-color "catppuccin-theme")
 (declare-function catppuccin-reload "catppuccin-theme")
 
@@ -27,7 +28,10 @@
 (custom-set-faces
  `(diary ((t (:foreground ,(catppuccin-color 'yellow)))))
  `(holiday ((t (:background ,(catppuccin-color 'overlay0)))))
- `(calendar-today ((t (:box (:line-width (-1 . -1) :color ,(catppuccin-color 'red)))))))
+ `(calendar-today ((t (:box (:line-width (-1 . -1) :color ,(catppuccin-color 'red))))))
+ ;; We make it inherit from region (the face used by region) to ensure syntax highlighting is preserved.
+ `(show-paren-match-expression ((t (:background ,(catppuccin-color 'surface0) :extend unspecified :inherit region)))))
+(setq flash-face-attributes `(:background ,(catppuccin-color 'red) :foreground ,(catppuccin-color 'text)))
 
 (provide 'init-theme)
 ;;; init-theme.el ends here
