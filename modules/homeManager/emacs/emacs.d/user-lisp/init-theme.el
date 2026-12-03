@@ -13,9 +13,25 @@
 ;; Make the title bar and the scroll bar transparent,
 ;; and make them take the color of the background of the theme.
 (setf (alist-get 'ns-transparent-titlebar (alist-get 'ns window-system-default-frame-alist)) t)
-;; Make the text color of the title bar readable.
-;; Otherwise, it is a dark color in a dark background.
-(setf (alist-get 'ns-appearance (alist-get 'ns window-system-default-frame-alist)) 'dark)
+
+(defun my/enable-theme-functions--set-ns-appearance (theme)
+  "Set ns-appearance according to THEME.
+
+This makes the text color of the title bar readable.
+Otherwise, it could be a dark color on a dark background."
+  (let* ((background-mode (plist-get (get theme 'theme-properties) :background-mode))
+         (background-mode-dark-p (eq background-mode 'dark))
+         (background-color (color-name-to-rgb (face-background 'default nil t)))
+         (background-color-dark-p (color-dark-p background-color))
+         (dark-p (or background-mode-dark-p background-color-dark-p))
+         (ns-appearance (if dark-p 'dark 'light)))
+    ;; Set the frame parameters for future frames.
+    (setf (alist-get 'ns-appearance (alist-get 'ns window-system-default-frame-alist)) ns-appearance)
+    ;; Set the frame parameters for existing frames.
+    (dolist (frame (frame-list))
+      (when (eq (framep frame) 'ns)
+        (set-frame-parameter frame 'ns-appearance ns-appearance)))))
+(add-hook 'enable-theme-functions #'my/enable-theme-functions--set-ns-appearance)
 
 (load-theme 'catppuccin :no-confirm)
 (setq catppuccin-flavor 'mocha)
