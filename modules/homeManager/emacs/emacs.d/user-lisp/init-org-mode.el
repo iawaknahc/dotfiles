@@ -301,7 +301,7 @@ according to the manual."
         :key "t"
         :description "Create a vulpea-compatible heading-level note and clock the time spent on creating it"
         :type 'entry
-        :target '(file "~/org/inbox.org")
+        :target '(file "")
         :template "TODO %?
 :PROPERTIES:
 :ID:      %(org-id-new)
