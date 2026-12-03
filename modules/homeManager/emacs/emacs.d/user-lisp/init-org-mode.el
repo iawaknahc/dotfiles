@@ -5,6 +5,7 @@
 (require 'cl-lib)
 
 (defvar org-agenda-custom-commands)
+(defvar org-agenda-file-regexp)
 (defvar org-agenda-files)
 (defvar org-agenda-include-diary)
 (defvar org-agenda-prefix-format)
@@ -205,6 +206,18 @@
 
 
 ;;;; Agenda
+(setq org-agenda-files '("~/org/"))
+(setq org-agenda-file-regexp
+      (rx string-start
+          ;; Exclude any file that starts with a dot.
+          (not ".")
+          (* anychar)
+          ;; Include any file with the tag project or area.
+          "_"
+          (or "project" "area")
+          (or (seq "_" (* anychar) ".org") ".org")
+          string-end))
+
 ;; Customize todo, tags, and search such that the entry's date is shown.
 (setq
  org-agenda-prefix-format
@@ -224,37 +237,6 @@
 (setq
  org-agenda-custom-commands
  '(("h" "Historic records" tags "TIMESTAMP={.}|SCHEDULED={.}|DEADLINE={.}")))
-
-(defvar my/org-agenda-files-last nil
-  "Last value of variable `org-agenda-files'.")
-
-(defun my/org-agenda-before--set-org-agenda-files (&rest _args)
-  "Set variable `org-agenda-files' if it is not bound already.
-
-A custom agenda command may specify variable `org-agenda-files'
-and make it bound."
-  ;; If variable `org-agenda-files' is unbound, for example,
-  ;; invoking the ordinary agenda.
-  (when (or (null org-agenda-files)
-            ;; Or the value of variable `org-agenda-files' did not change.
-            (eq org-agenda-files my/org-agenda-files-last))
-    (let* ((file-notes
-            (vulpea-db-query
-             (lambda (note)
-               (let ((tags (vulpea-note-tags note))
-                     (level (vulpea-note-level note)))
-                 (and (equal 0 level)
-                      (or (seq-contains-p tags "project")
-                          (seq-contains-p tags "area")))))))
-           (filepaths (seq-map #'vulpea-note-path file-notes)))
-      (setq my/org-agenda-files-last filepaths)
-      (setq org-agenda-files filepaths))))
-;; Just-in-time set variable `org-agenda-files' in various agenda view entrypoints.
-(advice-add #'org-agenda :before #'my/org-agenda-before--set-org-agenda-files)
-(advice-add #'org-calendar-goto-agenda :before #'my/org-agenda-before--set-org-agenda-files)
-(advice-add #'org-agenda-redo :before #'my/org-agenda-before--set-org-agenda-files)
-(advice-add #'diary-mark-entries :before #'my/org-agenda-before--set-org-agenda-files)
-(advice-add #'diary-view-entries :before #'my/org-agenda-before--set-org-agenda-files)
 
 (setq
  ;; According to the manual
