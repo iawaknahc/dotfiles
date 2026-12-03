@@ -10,9 +10,11 @@
 (require 'subr-x)
 (require 'org-macs)
 (require 'calendar)
+(require 'org-id)
+(require 'denote)
 
 (defvar org-directory)
-(defvar vulpea-create-default-template)
+(defvar vulpea-create-default-function)
 (defvar vulpea-db-async-extraction)
 (defvar vulpea-db-index-plain-links)
 (defvar vulpea-db-parse-method)
@@ -57,9 +59,7 @@
 ;; See also `vulpea-db-parse-method'.
 (setq vulpea-ui-fast-parse t)
 
-(setq vulpea-create-default-template `(
-                                       :file-name "${title}.org"
-                                       :properties (("CREATED" . "%<<%Y-%m-%d %a %H:%M>>"))))
+(setq vulpea-create-default-function #'my/vulpea-create-default-function)
 
 ;; Prevent typing the word "org" from matching all notes.
 ;; It is because "org_" is used as the prefix of all IDs.
@@ -72,6 +72,28 @@
 
 ;;;; Validate notes against schema via flymake.
 (add-hook 'org-mode-hook #'vulpea-schema-flymake-mode)
+
+(defun my/vulpea-create-default-function (title)
+  "See `vulpea-create-default-function'.
+
+TITLE will be processed by Denote."
+  ;; codespell:ignore-next-line sluggify
+  (let* ((title-processed (denote-sluggify-title title))
+         (id (org-id-new))
+         (filename (file-name-nondirectory (denote-format-file-name
+                                            "/"
+                                            id
+                                            nil
+                                            title-processed
+                                            ".org"
+                                            ""))))
+    (list
+     ;; Specifying :title forces vulpea to write #+title.
+     :title title
+     :file-name filename
+     ;; Denote expects the ID in #+identifier.
+     :head (format "#+identifier: %s" id)
+     :properties '(("CREATED" . "%<<%Y-%m-%d %a %H:%M>>")))))
 
 (defun my/vulpea-load-schema-in-org-directory ()
   "Use `load-file' to load the file local-schemas.el in `org-directory'."

@@ -129,7 +129,8 @@
 (setq org-id-link-to-org-use-id 'create-if-interactive)
 ;; Instead of using `org-id-prefix' to add prefix,
 ;; we embed the prefix in `org-id-ts-format'.
-(setq org-id-ts-format "org_%Y%m%d_%H%M%S_%N")
+;; This format is the format used by Denote.
+(setq org-id-ts-format "%Y%m%dT%H%M%S")
 ;; The default value of `org-id-completion-targets' includes (nil . t) as the car of the list.
 ;; That will make id completion skip file-level IDs in Org buffers.
 ;; (nil . t) will also cause `org-insert-link-globally' to fail in non-Org buffers.
