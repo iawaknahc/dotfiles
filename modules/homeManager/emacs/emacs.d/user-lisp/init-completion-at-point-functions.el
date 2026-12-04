@@ -7,16 +7,24 @@
 (defvar cape-file-directory)
 (defvar cape-file-prefix)
 (declare-function cape-capf-properties "cape")
+(declare-function cape-dabbrev "cape")
 (declare-function cape-file "cape")
-(declare-function cape-wrap-choose "cape")
+(declare-function cape-wrap-nonexclusive "cape")
 (declare-function cape-wrap-prefix-length "cape")
 (declare-function cape-wrap-properties "cape")
-(declare-function cape-wrap-silent "cape")
 (declare-function cape-wrap-super "cape")
 (declare-function cape-wrap-trigger "cape")
+(declare-function eglot-completion-at-point "eglot")
 (declare-function pcomplete-completions-at-point "pcomplete")
 (declare-function tempel-complete "tempel")
 
+;;;; Options
+(setq cape-file-directory #'my/resolve-directory-before-point)
+(setq cape-file-prefix '("/" "~/" "./" "../"))
+;; Forbid `text-mode' to add `ispell-completion-at-point' to `completion-at-point-functions'.
+(setq text-mode-ispell-word-completion nil)
+
+;;;; `cape-file'
 (defun my/get-filepath-before-point ()
   "Looking before point and see if there is a filepath.
 Return the filepath if found, otherwise nil."
@@ -63,10 +71,12 @@ Return /homeless-shelter if there is no such directory."
         directory
       "/homeless-shelter")))
 
+;;;; `tempel-complete'
 (defun my/tempel-capf ()
   "`tempel-complete' triggered by @."
   (cape-wrap-trigger #'tempel-complete ?@))
 
+;;;; `pcomplete-completions-at-point'
 (defun my/pcomplete-completions-at-point--around (capf)
   "Advise CAPF to improve user experience.
 
@@ -81,49 +91,43 @@ Always add :annotation-function to show this candidate is from pcomplete."
 
 (advice-add #'pcomplete-completions-at-point :around #'my/pcomplete-completions-at-point--around)
 
+;;;; `ispell-completion-at-point'
 (defun my/ispell-completion-at-point--around (capf)
-  "Advise CAPF to add annotation and require a prefix of at least 3 characters."
+  "Advise CAPF to add annotation and require a prefix of at least 1 character."
   (cape-wrap-prefix-length
    (cape-capf-properties capf :annotation-function (cl-constantly " Ispell"))
-   3))
+   1))
 
 (advice-add #'ispell-completion-at-point :around #'my/ispell-completion-at-point--around)
 
-(defun my/rest-capfs ()
-  "Wrap the remaining CAPFs in `completion-at-point-functions'.
+;;;; `eglot-completion-at-point'
+(advice-add #'eglot-completion-at-point :around #'cape-wrap-nonexclusive)
 
-The remaining CAPFs are symbols that is not `my/capf'.
-The remaining CAPFs and `cape-dabbrev' are wrapped with `cape-wrap-super'.
+;;;; Dabbrev and Ispell.
+(defun my/dabbrev-ispell-capf ()
+  "Merge `cape-dabbrev' and `ispell-completion-at-point'."
+  (cape-wrap-super #'cape-dabbrev #'ispell-completion-at-point))
 
-CAPFs like `elisp-completion-at-point' and `eglot-completion-at-point'
-return a lot of candidates.
-`cape-dabbrev' must be combined with these CAPFs so that it has a chance
-to return candidates."
-  (let* ((rest-capfs (seq-filter (lambda (capf)
-                                   ;; Skip `my/capf'.
-                                   (and (not (eq capf #'my/capf))
-                                        ;; And skip t, which is added by `add-hook'.
-                                        (not (eq capf t))))
-                                 completion-at-point-functions))
-         (with-dabbrev (append rest-capfs (list #'cape-dabbrev) nil)))
-    (apply #'cape-wrap-super with-dabbrev)))
+;;;; Hooks
+(defun my/cape-add-capfs ()
+  "Add CAPFs to `completion-at-point-functions'.
 
-(defun my/capf ()
-  "Return the first of these CAPFs that has a candidate at point."
-  (cape-wrap-choose #'my/tempel-capf
-                    #'cape-file
-                    #'my/rest-capfs))
+We order the CAPFs in a co-operative way.
+For CAPFs that require a prefix to trigger, they have a depth less than 0.
 
-(defun my/cape-add-capf ()
-  "Add `my/capf' to `completion-at-point-functions' locally at depth -1."
-  (add-hook 'completion-at-point-functions #'my/capf -1 t))
+CAPF of depth 0 is assumed to be injected by the major mode.
+They are usually `elisp-completion-at-point' or `eglot-completion-at-point'.
+They are assumed to behave well and return candidates for local variables.
+They are also assumed to be :exclusive no.
 
-(setq cape-file-directory #'my/resolve-directory-before-point)
-(setq cape-file-prefix '("/" "~/" "./" "../"))
+`my/dabbrev-ispell-capf' has a depth of 1 acting as a fallback only."
+  (add-hook 'completion-at-point-functions #'my/tempel-capf         -2 t)
+  (add-hook 'completion-at-point-functions #'cape-file              -1 t)
+  (add-hook 'completion-at-point-functions #'my/dabbrev-ispell-capf  1 t))
 
-(add-hook 'conf-mode-hook #'my/cape-add-capf)
-(add-hook 'prog-mode-hook #'my/cape-add-capf)
-(add-hook 'text-mode-hook #'my/cape-add-capf)
+(add-hook 'conf-mode-hook #'my/cape-add-capfs)
+(add-hook 'prog-mode-hook #'my/cape-add-capfs)
+(add-hook 'text-mode-hook #'my/cape-add-capfs)
 
 (provide 'init-completion-at-point-functions)
 ;;; init-completion-at-point-functions.el ends here

@@ -7,14 +7,23 @@
 (defun my/elisp-completion-at-point-annotation-function (candidate)
   "Annotation function for `elisp-completion-at-point'.
 CANDIDATE is used as usual."
-  (when-let* ((sym (intern-soft candidate)))
+  (when-let* ((sym (intern-soft candidate))
+              (class (marginalia--symbol-class sym))
+              (help-echo (get-text-property 0 'help-echo class))
+              (annotation (if (string-empty-p help-echo) "x lexical" help-echo)))
     (marginalia--fields
-     ((get-text-property 0 'help-echo (marginalia--symbol-class sym)) :face 'marginalia-type))))
+     (annotation :face 'marginalia-type))))
 
 (defun my/elisp-completion-at-point--around (capf)
-  "Add category `symbol' and an annotation function to the result of CAPF.
+  "Improve CAPF.
 
-CAPF is `elisp-completion-at-point', which does not report a category."
+CAPF is `elisp-completion-at-point'.
+
+The improvements are:
+
+1. Add category `symbol' because `elisp-completion-at-point' does not do it.
+2. Add annotation function because `elisp-completion-at-point' does not do it.
+3. Add exclusive no to make `elisp-completion-at-point' more cooperative."
   (pcase (funcall capf)
     (`(,beg ,end ,table . ,plist)
      ;; Add both properties to the table metadata and to the plist,
@@ -36,6 +45,9 @@ CAPF is `elisp-completion-at-point', which does not report a category."
        ;; Place ours before the splice so `plist-get' finds ours first.
        :category symbol
        :annotation-function my/elisp-completion-at-point-annotation-function
+       ;; This cannot be added to the metadata of the table.
+       ;; It will only be read from here.
+       :exclusive no
        ,@plist))))
 
 (advice-add 'elisp-completion-at-point :around #'my/elisp-completion-at-point--around)
