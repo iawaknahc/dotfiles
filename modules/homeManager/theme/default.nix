@@ -1,0 +1,20 @@
+{
+  pkgs,
+  ...
+}:
+{
+  home.packages = with pkgs; [ tinty ];
+  xdg.configFile."tinted-theming/tinty/config.toml".source = ./tinted-theming/tinty/config.toml;
+
+  # Ghostty
+  xdg.configFile."ghostty/themes/ghostty-tinted8-catppuccin-mocha".source =
+    ./tinted-theming/items/themes/ghostty-tinted8-catppuccin-mocha;
+  programs.ghostty.settings.theme = "ghostty-tinted8-catppuccin-mocha";
+
+  # Fish
+  xdg.configFile."fish/themes/fish-tinted8-catppuccin-mocha.theme".source =
+    ./tinted-theming/items/themes/fish-tinted8-catppuccin-mocha.theme;
+  programs.fish.shellInit = ''
+    fish_config theme choose fish-tinted8-catppuccin-mocha
+  '';
+}

@@ -1,0 +1,42 @@
+# name: 'catppuccin-mocha'
+# Scheme system: tinted8
+
+fish_color_normal cdd6f4
+fish_color_command 89b4fa
+fish_color_builtin c4d9fc
+fish_color_function 89b4fa
+fish_color_keyword cba6f7
+fish_color_quote a6e3a1
+fish_color_redirection cba6f7
+fish_color_end cdd6f4
+fish_color_error f9c2d2
+fish_color_param c4efe8
+# fish_color_valid_path: unset, colors only (fish default: --underline)
+fish_color_option c4efe8
+fish_color_comment 505365
+fish_color_selection --background=353554
+fish_color_operator 94e2d5
+fish_color_escape fab387
+fish_color_autosuggestion 505365
+fish_color_cwd a6e3a1
+fish_color_cwd_root f38ba8
+fish_color_user d3f1d0
+fish_color_host cdd6f4
+fish_color_host_remote cdd6f4
+fish_color_status f38ba8
+fish_color_cancel f38ba8
+fish_color_search_match --background=353554
+# fish_color_history_current: unset, colors only (fish default: --bold)
+fish_pager_color_progress cdd6f4 --background=353554
+fish_pager_color_background --background=353554
+fish_pager_color_prefix 94e2d5
+fish_pager_color_completion cdd6f4
+fish_pager_color_description fab387
+fish_pager_color_secondary_background --background=181825
+# fish_pager_color_secondary_prefix: unset, falls back to fish_pager_color_prefix
+fish_pager_color_secondary_completion cdd6f4
+fish_pager_color_secondary_description fab387
+fish_pager_color_selected_background --background=353554
+# fish_pager_color_selected_prefix: unset, falls back to fish_pager_color_prefix
+fish_pager_color_selected_completion cdd6f4
+fish_pager_color_selected_description fab387

@@ -1,0 +1,42 @@
+# name: '{{scheme.slug}}'
+# Scheme system: {{scheme.system}}
+
+fish_color_normal {{ui.global.foreground.normal.hex}}
+fish_color_command {{syntax.support.function.default.hex}}
+fish_color_builtin {{syntax.support.function.builtin.hex}}
+fish_color_function {{syntax.entity.name.function.default.hex}}
+fish_color_keyword {{syntax.keyword.default.hex}}
+fish_color_quote {{syntax.string.quoted.default.hex}}
+fish_color_redirection {{syntax.keyword.other.hex}}
+fish_color_end {{syntax.punctuation.separator.hex}}
+fish_color_error {{syntax.invalid.default.hex}}
+fish_color_param {{syntax.variable.parameter.hex}}
+# fish_color_valid_path: unset, colors only (fish default: --underline)
+fish_color_option {{syntax.variable.parameter.hex}}
+fish_color_comment {{syntax.comment.default.hex}}
+fish_color_selection --background={{ui.selection.background.hex}}
+fish_color_operator {{syntax.keyword.operator.hex}}
+fish_color_escape {{syntax.constant.character.escape.hex}}
+fish_color_autosuggestion {{syntax.comment.documentation.hex}}
+fish_color_cwd {{palette.green.normal.hex}}
+fish_color_cwd_root {{palette.red.normal.hex}}
+fish_color_user {{palette.green.bright.hex}}
+fish_color_host {{ui.global.foreground.normal.hex}}
+fish_color_host_remote {{ui.global.foreground.normal.hex}}
+fish_color_status {{ui.status.error.hex}}
+fish_color_cancel {{ui.status.error.hex}}
+fish_color_search_match --background={{ui.highlight.search.background.hex}}
+# fish_color_history_current: unset, colors only (fish default: --bold)
+fish_pager_color_progress {{ui.chrome.foreground.normal.hex}} --background={{ui.chrome.background.normal.hex}}
+fish_pager_color_background --background={{ui.selection.inactive-background.hex}}
+fish_pager_color_prefix {{ui.accent.normal.hex}}
+fish_pager_color_completion {{ui.highlight.text.foreground.hex}}
+fish_pager_color_description {{syntax.markup.default.hex}}
+fish_pager_color_secondary_background --background={{ui.global.background.dark.hex}}
+# fish_pager_color_secondary_prefix: unset, falls back to fish_pager_color_prefix
+fish_pager_color_secondary_completion {{ui.highlight.text.foreground.hex}}
+fish_pager_color_secondary_description {{syntax.markup.default.hex}}
+fish_pager_color_selected_background --background={{ui.selection.background.hex}}
+# fish_pager_color_selected_prefix: unset, falls back to fish_pager_color_prefix
+fish_pager_color_selected_completion {{ui.highlight.text.foreground.hex}}
+fish_pager_color_selected_description {{syntax.markup.default.hex}}

@@ -1,0 +1,15 @@
+# ./ghostty-tinted8.mustache
+ghostty-tinted8:
+  filename: themes/ghostty-{{ scheme-system }}-{{ scheme-slug }}
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# ./fish-tinted8.mustache
+fish-tinted8:
+  filename: themes/fish-{{ scheme.system }}-{{ scheme.slug }}.theme
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: "~0.2.0"
+    tinted8-styling: "~0.2.0"

@@ -34,6 +34,7 @@ _: {
     ./rime
 
     ./fonts.nix
+    ./theme
     ./catppuccin.nix
 
     ./unicode

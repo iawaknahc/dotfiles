@@ -1,0 +1,11 @@
+shell = "sh -c '{}'"
+
+[schemes]
+# This will be symlinked to ~/.local/share/tinted-theming/tinty/scheme-repos/schemes
+path = "~/dotfiles/modules/homeManager/theme/tinted-theming/schemes"
+
+[[items]]
+name = "items"
+path = "~/dotfiles/modules/homeManager/theme/tinted-theming/items"
+themes-dir = "themes"
+supported-systems = ["tinted8"]

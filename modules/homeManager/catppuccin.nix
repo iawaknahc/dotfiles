@@ -27,9 +27,9 @@
     catppuccin.atuin.enable = true;
     catppuccin.alacritty.enable = true;
     catppuccin.btop.enable = true;
-    catppuccin.fish.enable = true;
+    catppuccin.fish.enable = false;
     catppuccin.fzf.enable = true;
-    catppuccin.ghostty.enable = true;
+    catppuccin.ghostty.enable = false;
     catppuccin.kitty.enable = true;
     catppuccin.mpv.enable = true;
     catppuccin.nushell.enable = true;
