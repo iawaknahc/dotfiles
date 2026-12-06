@@ -15,10 +15,6 @@
     # Otherwise, every time we update `nixpkgs`, the whole Android SDK has to be re-downloaded.
     android-nixpkgs.url = "github:tadfisher/android-nixpkgs/2026-04-15-stable";
 
-    catppuccin = {
-      url = "github:catppuccin/nix";
-      inputs.nixpkgs.follows = "nixpkgs-mine";
-    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs-mine";

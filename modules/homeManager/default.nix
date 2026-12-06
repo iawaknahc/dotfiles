@@ -35,7 +35,6 @@ _: {
 
     ./fonts.nix
     ./theme
-    ./catppuccin.nix
 
     ./unicode
 
