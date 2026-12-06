@@ -169,13 +169,13 @@ def drop_rotated_tiles(font: TTFont):
 
 def read_reference(path: str):
     font = TTFont(path)
-    upm = font["head"].unitsPerEm  # ty: ignore[unresolved-attribute]
+    upm = font["head"].unitsPerEm  # ty: ignore[missing-attribute]
     cmap = best_cmap(font)
     hhea = font["hhea"]
     half_width = fractions.Fraction(font["hmtx"][cmap[0x20]][0], upm)
     ascender = fractions.Fraction(hhea.ascent, upm)
     descender = fractions.Fraction(-hhea.descent, upm)
-    line_gap = fractions.Fraction(hhea.lineGap, upm)  # ty: ignore[unresolved-attribute]
+    line_gap = fractions.Fraction(hhea.lineGap, upm)  # ty: ignore[missing-attribute]
     return half_width, ascender, descender, line_gap
 
 
@@ -195,7 +195,7 @@ def scale(font: TTFont, reference: str):
         )
     (tile_width,) = widths
 
-    upm = font["head"].unitsPerEm  # ty: ignore[unresolved-attribute]
+    upm = font["head"].unitsPerEm  # ty: ignore[missing-attribute]
     new_upm = round(tile_width / (2 * half_width))
     if not (MIN_UNITS_PER_EM <= new_upm <= MAX_UNITS_PER_EM):
         raise ValueError(f"the new units per em {new_upm} is out of range")
@@ -207,7 +207,7 @@ def scale(font: TTFont, reference: str):
             f"a tile ({tile_width} units) is not exactly 2 columns of the reference font "
             f"with {new_upm} units per em"
         )
-    font["head"].unitsPerEm = new_upm  # ty: ignore[unresolved-attribute]
+    font["head"].unitsPerEm = new_upm  # ty: ignore[missing-attribute]
     # Keep the CFF FontMatrix consistent with head.unitsPerEm.
     font["CFF "].cff.topDictIndex[0].FontMatrix = [1 / new_upm, 0, 0, 1 / new_upm, 0, 0]
 
@@ -218,13 +218,13 @@ def scale(font: TTFont, reference: str):
     hhea = font["hhea"]
     hhea.ascent = new_ascender
     hhea.descent = -new_descender
-    hhea.lineGap = new_line_gap  # ty: ignore[unresolved-attribute]
+    hhea.lineGap = new_line_gap  # ty: ignore[missing-attribute]
     os2 = font["OS/2"]
-    os2.sTypoAscender = new_ascender  # ty: ignore[unresolved-attribute]
-    os2.sTypoDescender = -new_descender  # ty: ignore[unresolved-attribute]
-    os2.sTypoLineGap = new_line_gap  # ty: ignore[unresolved-attribute]
-    os2.usWinAscent = new_ascender  # ty: ignore[unresolved-attribute]
-    os2.usWinDescent = new_descender  # ty: ignore[unresolved-attribute]
+    os2.sTypoAscender = new_ascender  # ty: ignore[missing-attribute]
+    os2.sTypoDescender = -new_descender  # ty: ignore[missing-attribute]
+    os2.sTypoLineGap = new_line_gap  # ty: ignore[missing-attribute]
+    os2.usWinAscent = new_ascender  # ty: ignore[missing-attribute]
+    os2.usWinDescent = new_descender  # ty: ignore[missing-attribute]
 
     print(
         f"unitsPerEm {upm} -> {new_upm}, "
@@ -256,7 +256,7 @@ def make_monospace(font: TTFont):
     # CoreText reports the font as monospace only with the flag in the CFF table.
     # The flag in the post table is set too, for other font engines.
     font["CFF "].cff.topDictIndex[0].isFixedPitch = 1
-    font["post"].isFixedPitch = 1  # ty: ignore[unresolved-attribute]
+    font["post"].isFixedPitch = 1  # ty: ignore[missing-attribute]
 
     print(
         f"advance widths {dict(sorted(old_widths.items()))} -> space {column}, others {2 * column}"

@@ -11,12 +11,12 @@ stdenvNoCC.mkDerivation {
   # 2. Note the last update date.
   # 3. Update the date in justfile
   # 4. Re-run the justfile recipe to update this package.
-  version = "2026-03-30";
+  version = "2026-11-29";
   src = fetchurl {
     # Homepage: https://words.hk/faiman/analysis/existingwordcount/
     # License: Public Domain
     url = "https://words.hk/faiman/analysis/existingwordcount.csv";
-    hash = "sha256-M7CNLkyrS9+bSByVbaaL4JeEwmOPmZ2n+I+3DPn8SWA=";
+    hash = "sha256-d+6rFNTNLwwJxoH2aHS+39Ix4X5E3eRQHRWfDcB7p9w=";
   };
   dontUnpack = true;
   # The first line is "Source,https://words.hk/faiman/analysis/existingwordcount/", which is not an entry.

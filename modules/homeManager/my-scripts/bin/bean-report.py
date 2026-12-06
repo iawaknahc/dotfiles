@@ -466,7 +466,7 @@ def account_meta(
 ) -> data.Meta | object | None:
     accounts = cast(
         dict[str, tuple[data.Open | None, data.Close | None]],
-        context.tables["accounts"].accounts,  # pyright: ignore[reportArgumentType, reportAttributeAccessIssue]  # ty:ignore[unresolved-attribute]
+        context.tables["accounts"].accounts,  # pyright: ignore[reportArgumentType, reportAttributeAccessIssue]  # ty:ignore[missing-attribute]
     )
     try:
         open_directive, _ = accounts[account]

@@ -35,7 +35,9 @@
     ncdu
 
     # Linter
-    hadolint
+    # FIXME: hadolint does not build
+    # https://github.com/NixOS/nixpkgs/issues/594855
+    #hadolint
 
     # Source code formatter
     prettierd

@@ -424,7 +424,7 @@ class ReferenceMetrics:
 def read_reference_metrics(path: pathlib.Path) -> ReferenceMetrics:
     _, fonts = load_font_faces(path)
     font = fonts[0]
-    upm = font["head"].unitsPerEm  # ty: ignore[unresolved-attribute]
+    upm = font["head"].unitsPerEm  # ty: ignore[missing-attribute]
     cmap = font.getBestCmap()
     if cmap is None:
         raise ValueError(f"{path}: no Unicode cmap")
@@ -434,7 +434,7 @@ def read_reference_metrics(path: pathlib.Path) -> ReferenceMetrics:
         half_width=fractions.Fraction(font["hmtx"][space][0], upm),
         ascender=fractions.Fraction(hhea.ascent, upm),
         descender=fractions.Fraction(-hhea.descent, upm),
-        line_gap=fractions.Fraction(hhea.lineGap, upm),  # ty: ignore[unresolved-attribute]
+        line_gap=fractions.Fraction(hhea.lineGap, upm),  # ty: ignore[missing-attribute]
     )
 
 
@@ -945,7 +945,7 @@ def patch_cjk_font_face(
     The rounding error is too small to change the space width in pixels at any practical size.
     """
     where = f"{path}: face {index} ({font['name'].getDebugName(4)})"
-    upm = font["head"].unitsPerEm  # ty: ignore[unresolved-attribute]
+    upm = font["head"].unitsPerEm  # ty: ignore[missing-attribute]
     cmap = font.getBestCmap()
     if cmap is None:
         raise ValueError(f"{where}: no Unicode cmap")
@@ -966,7 +966,7 @@ def patch_cjk_font_face(
             f"{where}: at scale {scale}, U+0020 ({half} units) is wider than "
             f"a half-width glyph of the reference font ({new_half} units)"
         )
-    font["head"].unitsPerEm = new_upm  # ty: ignore[unresolved-attribute]
+    font["head"].unitsPerEm = new_upm  # ty: ignore[missing-attribute]
 
     layout = ColumnLayout(old_half=half, new_half=new_half)
     shifts = plan_glyph_shifts(font, layout)
@@ -994,19 +994,19 @@ def patch_cjk_font_face(
     hhea = font["hhea"]
     hhea.ascent = ascender
     hhea.descent = -descender
-    hhea.lineGap = line_gap  # ty: ignore[unresolved-attribute]
+    hhea.lineGap = line_gap  # ty: ignore[missing-attribute]
     os2 = font["OS/2"]
-    os2.sTypoAscender = ascender  # ty: ignore[unresolved-attribute]
-    os2.sTypoDescender = -descender  # ty: ignore[unresolved-attribute]
-    os2.sTypoLineGap = line_gap  # ty: ignore[unresolved-attribute]
-    os2.usWinAscent = ascender  # ty: ignore[unresolved-attribute]
-    os2.usWinDescent = descender  # ty: ignore[unresolved-attribute]
+    os2.sTypoAscender = ascender  # ty: ignore[missing-attribute]
+    os2.sTypoDescender = -descender  # ty: ignore[missing-attribute]
+    os2.sTypoLineGap = line_gap  # ty: ignore[missing-attribute]
+    os2.usWinAscent = ascender  # ty: ignore[missing-attribute]
+    os2.usWinDescent = descender  # ty: ignore[missing-attribute]
     os2.recalcAvgCharWidth(font)
 
     # CoreText reports the font as monospace with this flag.
     # Emacs (NS build) then draws a glyph whose advance is N times the space width
     # exactly N space widths wide.
-    font["post"].isFixedPitch = 1  # ty: ignore[unresolved-attribute]
+    font["post"].isFixedPitch = 1  # ty: ignore[missing-attribute]
 
     print(f"face {index} ({font['name'].getDebugName(4)}):")
     print(

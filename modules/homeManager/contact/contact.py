@@ -285,7 +285,7 @@ def visit_address(
             content_line.value.country = "HK"
 
         # pyrefly: ignore [missing-attribute]
-        assert content_line.value.country in icu.Locale.getISOCountries()  # ty:ignore[unresolved-attribute]
+        assert content_line.value.country in icu.Locale.getISOCountries()  # ty:ignore[missing-attribute]
 
     # Sort addresses.
     content_lines = sorted(

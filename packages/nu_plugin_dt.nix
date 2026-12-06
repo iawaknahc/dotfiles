@@ -11,15 +11,15 @@
 # Therefore, ISO 8601 notation is used.
 rustPlatform.buildRustPackage {
   pname = "nu_plugin_dt";
-  version = "0.2.0-unstable-2026-10-06";
+  version = "0.3.0-unstable-2026-11-30";
   src = fetchFromGitHub {
     owner = "fdncred";
     repo = "nu_plugin_dt";
-    rev = "6b5ecf6f728c0fd44c27079faca4e644be4a89f1";
-    hash = "sha256-Ewhh6BBWgPLjjQHAUVjhCWyBNH8+Uf5oGgZrwzf7ioE=";
+    rev = "e86677e08218398df05a08f454c9c74739dacd51";
+    hash = "sha256-rRB4KWWdJNvogHbv+fpsyi1gDVeXef2sH5fk8EEdfLs=";
   };
   doCheck = false;
-  cargoHash = "sha256-s1wFR3EM6PBhiVrV5QdrUV54x9S7RDM97DfqH3joo5k=";
+  cargoHash = "sha256-dO1x+pWWa1oFpmIqI5fPo2avXvZqAi3GItn+uZEQSWY=";
   meta = {
     description = "A nushell datetime plugin that uses the jiff crate ";
     homepage = "https://github.com/fdncred/nu_plugin_dt";

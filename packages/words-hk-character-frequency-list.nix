@@ -11,12 +11,12 @@ stdenvNoCC.mkDerivation {
   # 2. Note the last update date.
   # 3. Update the date in justfile
   # 4. Re-run the justfile recipe to update this package.
-  version = "2026-03-30";
+  version = "2026-11-29";
   src = fetchurl {
     # Homepage: https://words.hk/faiman/analysis/charcount/
     # License: Public Domain
     url = "https://words.hk/faiman/analysis/charcount.csv";
-    hash = "sha256-BJdEK+lDyQwJ3tUXAc/YVb59GBM8mZS5zJwT3o5bmac=";
+    hash = "sha256-62DFIQ57GW+A6+/Ro3A0t16uV8RgL7pKl9wTVCm816Q=";
   };
   dontUnpack = true;
   # The first line is "Source,https://words.hk/faiman/analysis/charcount/", which is not an entry.
