@@ -293,6 +293,11 @@ in
     }
   ];
 
+  # One file per theme, so the resolved path only changes when the theme changes.
+  # ~/.emacs.d/ is `custom-theme-directory', the first place `load-theme' looks.
+  home.file.".emacs.d/modus-catppuccin-mocha-theme.el".source =
+    ./emacs.d/modus-catppuccin-mocha-theme.el;
+
   home.file.".emacs.d/maplibre".source = ./emacs.d/maplibre;
   home.file.".emacs.d/user-lisp/init-exec-path-from-shell.el".text =
     let
