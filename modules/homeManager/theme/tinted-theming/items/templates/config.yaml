@@ -21,3 +21,11 @@ btop-tinted8:
   supports:
     tinted8-builder: "~0.2.0"
     tinted8-styling: "~0.2.0"
+
+# ./atuin-tinted8.mustache
+atuin-tinted8:
+  filename: themes/atuin-{{ scheme.system }}-{{ scheme.slug }}.toml
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: "~0.2.0"
+    tinted8-styling: "~0.2.0"

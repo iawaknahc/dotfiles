@@ -21,4 +21,8 @@
   # Btop
   programs.btop.themes.btop-tinted8-catppuccin-mocha = ./tinted-theming/items/themes/btop-tinted8-catppuccin-mocha.theme;
   programs.btop.settings.color_theme = "btop-tinted8-catppuccin-mocha.theme";
+
+  # Atuin
+  programs.atuin.themes.atuin-tinted8-catppuccin-mocha = ./tinted-theming/items/themes/atuin-tinted8-catppuccin-mocha.toml;
+  programs.atuin.settings.theme.name = "atuin-tinted8-catppuccin-mocha";
 }

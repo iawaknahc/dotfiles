@@ -1,0 +1,36 @@
+# {{ scheme.name }} theme for Atuin
+# Scheme system: {{ scheme.system }}
+# https://docs.atuin.sh/18.26/guide/theming/
+# Atuin themes set foreground colors only.
+
+[theme]
+# Must match the filename stem, otherwise Atuin reports theme-name-mismatch.
+name = "atuin-{{ scheme.system }}-{{ scheme.slug }}"
+
+[colors]
+# Alerting the user at an INFO level
+AlertInfo = "#{{ ui.status.info.hex }}"
+# Alerting the user at a WARN level
+AlertWarn = "#{{ ui.status.warning.hex }}"
+# Alerting the user at an ERROR level
+AlertError = "#{{ ui.status.error.hex }}"
+# Less-critical, supporting text
+Annotation = "#{{ ui.global.foreground.dark.hex }}"
+# Default foreground color
+# Base: unset, follows the terminal foreground as Atuin's docs recommend (Ghostty sets it to ui.global.foreground.normal)
+# Instructing the user as help or context
+Guidance = "#{{ ui.tooltip.foreground.hex }}"
+# Drawing the user's attention to information
+Important = "#{{ ui.accent.normal.hex }}"
+# Titling a section or view
+Title = "#{{ ui.global.foreground.light.hex }}"
+# Grey-ish, anodyne foreground for contrast with other colors
+Muted = "#{{ ui.whitespace.foreground.hex }}"
+
+# Syntax highlighting of commands in search results
+SyntaxCommand = "#{{ syntax.support.function.default.hex }}"
+SyntaxFlag = "#{{ syntax.variable.parameter.hex }}"
+SyntaxString = "#{{ syntax.string.quoted.default.hex }}"
+SyntaxVariable = "#{{ syntax.variable.default.hex }}"
+SyntaxOperator = "#{{ syntax.keyword.operator.hex }}"
+SyntaxComment = "#{{ syntax.comment.default.hex }}"

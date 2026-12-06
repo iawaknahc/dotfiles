@@ -24,7 +24,7 @@
     catppuccin.autoEnable = false;
     catppuccin.enable = true;
 
-    catppuccin.atuin.enable = true;
+    catppuccin.atuin.enable = false;
     catppuccin.alacritty.enable = false;
     catppuccin.btop.enable = false;
     catppuccin.fish.enable = false;

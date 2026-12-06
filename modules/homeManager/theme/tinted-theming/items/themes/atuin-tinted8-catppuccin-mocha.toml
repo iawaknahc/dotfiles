@@ -1,0 +1,36 @@
+# Catppuccin Mocha theme for Atuin
+# Scheme system: tinted8
+# https://docs.atuin.sh/18.26/guide/theming/
+# Atuin themes set foreground colors only.
+
+[theme]
+# Must match the filename stem, otherwise Atuin reports theme-name-mismatch.
+name = "atuin-tinted8-catppuccin-mocha"
+
+[colors]
+# Alerting the user at an INFO level
+AlertInfo = "#fab387"
+# Alerting the user at a WARN level
+AlertWarn = "#f9e2af"
+# Alerting the user at an ERROR level
+AlertError = "#f38ba8"
+# Less-critical, supporting text
+Annotation = "#97abed"
+# Default foreground color
+# Base: unset, follows the terminal foreground as Atuin's docs recommend (Ghostty sets it to ui.global.foreground.normal)
+# Instructing the user as help or context
+Guidance = "#cdd6f4"
+# Drawing the user's attention to information
+Important = "#94e2d5"
+# Titling a section or view
+Title = "#ffffff"
+# Grey-ish, anodyne foreground for contrast with other colors
+Muted = "#6c7086"
+
+# Syntax highlighting of commands in search results
+SyntaxCommand = "#89b4fa"
+SyntaxFlag = "#c4efe8"
+SyntaxString = "#a6e3a1"
+SyntaxVariable = "#cdd6f4"
+SyntaxOperator = "#94e2d5"
+SyntaxComment = "#505365"
