@@ -27,7 +27,6 @@
     catppuccin.atuin.enable = true;
     catppuccin.alacritty.enable = true;
     catppuccin.btop.enable = true;
-    catppuccin.delta.enable = true;
     catppuccin.eza.enable = true;
     catppuccin.fish.enable = true;
     catppuccin.fzf.enable = true;
