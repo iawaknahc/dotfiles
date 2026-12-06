@@ -27,12 +27,10 @@
     catppuccin.atuin.enable = true;
     catppuccin.alacritty.enable = true;
     catppuccin.btop.enable = true;
-    catppuccin.eza.enable = true;
     catppuccin.fish.enable = true;
     catppuccin.fzf.enable = true;
     catppuccin.ghostty.enable = true;
     catppuccin.kitty.enable = true;
-    catppuccin.lsd.enable = true;
     catppuccin.mpv.enable = true;
     catppuccin.nushell.enable = true;
     catppuccin.starship.enable = true;

@@ -1,11 +1,17 @@
-{ ... }:
+{ pkgs, ... }:
 {
+  # Use GNU coreutils ls.
+  # Emacs ls-lisp emulates GNU coreutils ls.
+  home.shellAliases = {
+    ls = "${pkgs.coreutils-prefixed}/bin/gls --classify=auto --color=auto --hyperlink=auto --human-readable --group-directories-first";
+  };
+
   # eza is a tool bundled in Omarchy
   # https://learn.omacom.io/2/the-omarchy-manual/57/shell-tools#eza
-  programs.eza.enable = true;
-  programs.eza.enableBashIntegration = true;
-  programs.eza.enableFishIntegration = true;
-  programs.eza.enableZshIntegration = true;
+  programs.eza.enable = false;
+  programs.eza.enableBashIntegration = false;
+  programs.eza.enableFishIntegration = false;
+  programs.eza.enableZshIntegration = false;
   programs.eza.enableNushellIntegration = false; # We are not going to override `ls` in Nushell.
   # What eza is missing is order of columns.
   # The order of the original `ls -l` is
@@ -30,7 +36,7 @@
 
   # Just configure lsd as a comparison to eza.
   # The shell integrations are not enabled.
-  programs.lsd.enable = true;
+  programs.lsd.enable = false;
   programs.lsd.settings = {
     icons = {
       when = "never";
