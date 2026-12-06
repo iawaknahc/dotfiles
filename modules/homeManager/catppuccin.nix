@@ -36,11 +36,6 @@
     catppuccin.starship.enable = true;
 
     catppuccin.tmux.enable = true;
-    catppuccin.tmux.extraConfig = ''
-      set -g @catppuccin_status_background "default"
-      set -g @catppuccin_window_status_style "rounded"
-      set -g @catppuccin_window_current_number_color "#{@thm_yellow}"
-    '';
 
     catppuccin.vivid.enable = true;
 
