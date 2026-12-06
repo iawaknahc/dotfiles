@@ -67,6 +67,7 @@ in
       ];
     });
     just-ts-mode = self.melpaPackages.just-ts-mode;
+    mustache-mode = self.melpaPackages.mustache-mode;
     nushell-ts-mode = self.melpaPackages.nushell-ts-mode;
     # diff-hl has a serious bug that always set left-margin-width to 1.
     # See https://github.com/dgutov/diff-hl/issues/289
@@ -252,6 +253,7 @@ in
       fennel-mode
       fish-mode
       just-ts-mode
+      mustache-mode
       nix-ts-mode
       nushell-ts-mode
       zig-ts-mode

@@ -27,6 +27,9 @@
 ;; FIXME: `markdown-ts-mode' does not hook into `treesit-enabled-modes'.
 (add-to-list 'auto-mode-alist `(,(rx ".md" string-end) . markdown-ts-mode))
 
+;; FIXME: mustache-mode 1.3 does not autoload itself.
+(add-to-list 'auto-mode-alist `(,(rx ".mustache" string-end) . mustache-mode))
+
 ;; Since Emacs 31, setting `treesit-enabled-modes' to t is the suggested way to enable
 ;; all bundled treesit modes.
 ;; The documentation of `treesit-enabled-modes' says that it cannot be set with `setq',
