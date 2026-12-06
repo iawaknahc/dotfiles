@@ -2,10 +2,7 @@
 ;;; Commentary:
 ;;; Code:
 
-(defvar catppuccin-flavor)
-(defvar catppuccin-italic-comments)
 (defvar flash-face-attributes)
-(declare-function catppuccin-color "catppuccin-theme")
 
 ;; See the comment on `org-clock-clocked-in-display'.
 (setq frame-resize-pixelwise t)
@@ -34,21 +31,6 @@ Otherwise, it could be a dark color on a dark background."
 (add-hook 'enable-theme-functions #'my/theme--set-ns-appearance)
 (add-hook 'disable-theme-functions #'my/theme--set-ns-appearance)
 
-(defun my/theme--set-catppuccin-extra-faces (theme)
-  "Support the faces that are not supported by Catppuccin.
-
-If THEME is not catppuccin, this function is no-op."
-  (when (eq theme 'catppuccin)
-    ;; As of 2026-10-11, Catppuccin does not support the following faces.
-    (custom-theme-set-faces
-     'catppuccin
-     `(diary ((t (:foreground ,(catppuccin-color 'yellow)))))
-     `(holiday ((t (:background ,(catppuccin-color 'overlay0)))))
-     `(calendar-today ((t (:box (:line-width (-1 . -1) :color ,(catppuccin-color 'red))))))
-     ;; We make it inherit from region (the face used by region) to ensure syntax highlighting is preserved.
-     `(show-paren-match-expression ((t (:background ,(catppuccin-color 'surface0) :extend unspecified :inherit region)))))))
-(add-hook 'enable-theme-functions #'my/theme--set-catppuccin-extra-faces)
-
 (defun my/theme--set-flash-face-attributes (&rest _)
   "Set `flash-face-attributes'."
   (setq flash-face-attributes
@@ -59,9 +41,7 @@ If THEME is not catppuccin, this function is no-op."
 (add-hook 'enable-theme-functions #'my/theme--set-flash-face-attributes)
 (add-hook 'disable-theme-functions #'my/theme--set-flash-face-attributes)
 
-(setq catppuccin-flavor 'mocha)
-(setq catppuccin-italic-comments t)
-(load-theme 'catppuccin t)
+(load-theme 'modus-catppuccin-mocha t)
 
 (provide 'init-theme)
 ;;; init-theme.el ends here
