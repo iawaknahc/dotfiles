@@ -29,3 +29,11 @@ atuin-tinted8:
   supports:
     tinted8-builder: "~0.2.0"
     tinted8-styling: "~0.2.0"
+
+# ./jankyborders-tinted8.mustache
+jankyborders-tinted8:
+  filename: themes/jankyborders-{{ scheme.system }}-{{ scheme.slug }}.toml
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: "~0.2.0"
+    tinted8-styling: "~0.2.0"

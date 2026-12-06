@@ -1,10 +1,14 @@
 {
+  lib,
   pkgs,
   ...
 }:
 {
   home.packages = with pkgs; [ tinty ];
   xdg.configFile."tinted-theming/tinty/config.toml".source = ./tinted-theming/tinty/config.toml;
+
+  # JankyBorders
+  services.jankyborders.settings = lib.importTOML ./tinted-theming/items/themes/jankyborders-tinted8-catppuccin-mocha.toml;
 
   # Ghostty
   xdg.configFile."ghostty/themes/ghostty-tinted8-catppuccin-mocha".source =

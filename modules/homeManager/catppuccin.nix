@@ -28,19 +28,14 @@
     catppuccin.alacritty.enable = false;
     catppuccin.btop.enable = false;
     catppuccin.fish.enable = false;
-    catppuccin.fzf.enable = true;
+    catppuccin.fzf.enable = false;
     catppuccin.ghostty.enable = false;
     catppuccin.kitty.enable = false;
     catppuccin.mpv.enable = true;
     catppuccin.nushell.enable = true;
-    catppuccin.starship.enable = true;
+    catppuccin.starship.enable = false;
     catppuccin.tmux.enable = false;
     catppuccin.vivid.enable = true;
-
-    services.jankyborders.settings = {
-      active_color = "0xff89b4fa";
-      inactive_color = "0xff1e1e2e";
-    };
 
     # wezterm has catppuccin bundled so we need not enable it here.
   };
