@@ -17,4 +17,8 @@
   programs.fish.shellInit = ''
     fish_config theme choose fish-tinted8-catppuccin-mocha
   '';
+
+  # Btop
+  programs.btop.themes.btop-tinted8-catppuccin-mocha = ./tinted-theming/items/themes/btop-tinted8-catppuccin-mocha.theme;
+  programs.btop.settings.color_theme = "btop-tinted8-catppuccin-mocha.theme";
 }

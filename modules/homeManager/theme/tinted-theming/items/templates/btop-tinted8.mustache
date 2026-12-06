@@ -1,0 +1,97 @@
+# {{ scheme.name }} theme for btop
+# Scheme system: {{ scheme.system }}
+
+# Main background, empty for terminal default, need to be empty if you want transparent background
+theme[main_bg]="#{{ ui.global.background.normal.hex }}"
+
+# Main text color
+theme[main_fg]="#{{ ui.global.foreground.normal.hex }}"
+
+# Title color for boxes
+theme[title]="#{{ ui.global.foreground.light.hex }}"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#{{ ui.link.normal.foreground.hex }}"
+
+# Background color of selected item in processes box
+theme[selected_bg]="#{{ ui.selection.background.hex }}"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="#{{ ui.selection.foreground.hex }}"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#{{ ui.global.foreground.dark.hex }}"
+
+# Color of text appearing on top of graphs, i.e uptime and current network graph scaling
+theme[graph_text]="#{{ ui.global.foreground.normal.hex }}"
+
+# Background color of the percentage meters
+theme[meter_bg]="#{{ ui.global.background.light.hex }}"
+
+# Misc colors for processes box including mini cpu graphs, details memory graph and details status text
+theme[proc_misc]="#{{ ui.accent.normal.hex }}"
+
+# CPU, Memory, Network, Proc box outline colors
+theme[cpu_box]="#{{ ui.border.normal.hex }}"
+theme[mem_box]="#{{ ui.border.normal.hex }}"
+theme[net_box]="#{{ ui.border.normal.hex }}"
+theme[proc_box]="#{{ ui.border.normal.hex }}"
+
+# Box divider line and small boxes line color
+theme[div_line]="#{{ ui.border.normal.hex }}"
+
+# Temperature graph color (Green -> Yellow -> Red)
+theme[temp_start]="#{{ palette.green.normal.hex }}"
+theme[temp_mid]="#{{ palette.yellow.normal.hex }}"
+theme[temp_end]="#{{ palette.red.normal.hex }}"
+
+# CPU graph colors (Cyan -> Cyan dim -> Blue bright)
+theme[cpu_start]="#{{ palette.cyan.normal.hex }}"
+theme[cpu_mid]="#{{ palette.cyan.dim.hex }}"
+theme[cpu_end]="#{{ palette.blue.bright.hex }}"
+
+# Mem/Disk free meter (Magenta -> Blue bright -> Blue)
+theme[free_start]="#{{ palette.magenta.normal.hex }}"
+theme[free_mid]="#{{ palette.blue.bright.hex }}"
+theme[free_end]="#{{ palette.blue.normal.hex }}"
+
+# Mem/Disk cached meter (Cyan dim -> Blue -> Blue bright)
+theme[cached_start]="#{{ palette.cyan.dim.hex }}"
+theme[cached_mid]="#{{ palette.blue.normal.hex }}"
+theme[cached_end]="#{{ palette.blue.bright.hex }}"
+
+# Mem/Disk available meter (Orange -> Red -> Red dim)
+theme[available_start]="#{{ palette.orange.normal.hex }}"
+theme[available_mid]="#{{ palette.red.normal.hex }}"
+theme[available_end]="#{{ palette.red.dim.hex }}"
+
+# Mem/Disk used meter (Green -> Cyan -> Cyan dim)
+theme[used_start]="#{{ palette.green.normal.hex }}"
+theme[used_mid]="#{{ palette.cyan.normal.hex }}"
+theme[used_end]="#{{ palette.cyan.dim.hex }}"
+
+# Download graph colors (Orange -> Red -> Red dim)
+theme[download_start]="#{{ palette.orange.normal.hex }}"
+theme[download_mid]="#{{ palette.red.normal.hex }}"
+theme[download_end]="#{{ palette.red.dim.hex }}"
+
+# Upload graph colors (Green -> Cyan -> Cyan dim)
+theme[upload_start]="#{{ palette.green.normal.hex }}"
+theme[upload_mid]="#{{ palette.cyan.normal.hex }}"
+theme[upload_end]="#{{ palette.cyan.dim.hex }}"
+
+# Process box color gradient for threads, mem and cpu usage (Cyan dim -> Blue bright -> Magenta)
+theme[process_start]="#{{ palette.cyan.dim.hex }}"
+theme[process_mid]="#{{ palette.blue.bright.hex }}"
+theme[process_end]="#{{ palette.magenta.normal.hex }}"
+
+# Process box banner when the list is paused, following a process, or both
+# (not set by Catppuccin; btop would fall back to its own red/blue/purple defaults)
+theme[proc_pause_bg]="#{{ ui.status.warning.hex }}"
+theme[proc_follow_bg]="#{{ ui.status.info.hex }}"
+theme[proc_banner_bg]="#{{ ui.accent.normal.hex }}"
+theme[proc_banner_fg]="#{{ ui.global.background.normal.hex }}"
+
+# The followed process row in the processes box (not set by Catppuccin)
+theme[followed_bg]="#{{ ui.highlight.text.active-background.hex }}"
+theme[followed_fg]="#{{ ui.highlight.text.active-foreground.hex }}"

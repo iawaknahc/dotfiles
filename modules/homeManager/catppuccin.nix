@@ -25,18 +25,16 @@
     catppuccin.enable = true;
 
     catppuccin.atuin.enable = true;
-    catppuccin.alacritty.enable = true;
-    catppuccin.btop.enable = true;
+    catppuccin.alacritty.enable = false;
+    catppuccin.btop.enable = false;
     catppuccin.fish.enable = false;
     catppuccin.fzf.enable = true;
     catppuccin.ghostty.enable = false;
-    catppuccin.kitty.enable = true;
+    catppuccin.kitty.enable = false;
     catppuccin.mpv.enable = true;
     catppuccin.nushell.enable = true;
     catppuccin.starship.enable = true;
-
-    catppuccin.tmux.enable = true;
-
+    catppuccin.tmux.enable = false;
     catppuccin.vivid.enable = true;
 
     services.jankyborders.settings = {
