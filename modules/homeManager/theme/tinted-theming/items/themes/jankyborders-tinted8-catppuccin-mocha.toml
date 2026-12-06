@@ -3,6 +3,6 @@
 # Imported by Nix into services.jankyborders.settings.
 # Colors are 0xAARRGGBB.
 
-active_color = "0xff94e2d5"
-inactive_color = "0xff505365"
+active_color = "0xffb4befe"
+inactive_color = "0xff6c7086"
 # background_color: unset, borders' default is transparent (no fill behind the window)

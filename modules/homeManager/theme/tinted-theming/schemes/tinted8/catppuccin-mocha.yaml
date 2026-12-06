@@ -7,25 +7,277 @@ scheme:
   family: "Catppuccin"
   style: "Mocha"
 variant: "dark"
+# Source: Catppuccin palette v1.8.0, Mocha flavor.
+# tinted8: -bright is a lighter variant, -dim a darker one.
+# "derived" = Catppuccin has no fitting color; computed with the tinted8 builder's
+# variant rule (ΔL = 0.12) and written out explicitly. This is the value tinty
+# derives, except orange-dim (see its comment).
 palette:
   black: "#1e1e2e" # base
-  white: "#cdd6f4" # text
-  red: "#f38ba8" # red
-  yellow: "#f9e2af" # yellow
-  green: "#a6e3a1" # green
-  cyan: "#94e2d5" # teal
-  blue: "#89b4fa" # blue
-  magenta: "#cba6f7" # mauve
-  orange: "#fab387" # peach
-  gray: "#6c7086" # overlay 0
   black-dim: "#181825" # mantle
-  cyan-dim: "#89dceb" # sky
+  black-bright: "#313244" # surface0
+  red: "#f38ba8" # red
+  red-dim: "#f54c7b" # derived
+  red-bright: "#eba0ac" # maroon
+  green: "#a6e3a1" # green
+  green-dim: "#75da6d" # derived
+  green-bright: "#d3f1d0" # derived
+  yellow: "#f9e2af" # yellow
+  yellow-dim: "#fbd070" # derived
+  yellow-bright: "#fcf6e9" # derived
+  blue: "#89b4fa" # blue
+  blue-dim: "#478dff" # derived
+  blue-bright: "#b4befe" # lavender
+  magenta: "#cba6f7" # mauve
+  magenta-dim: "#aa67f9" # derived
+  magenta-bright: "#ece0fb" # derived
+  cyan: "#89dceb" # sky
+  cyan-dim: "#74c7ec" # sapphire
+  cyan-bright: "#bdecf4" # derived
+  white: "#cdd6f4" # text
+  white-dim: "#bac2de" # subtext1
+  white-bright: "#ffffff" # derived
+  gray: "#7f849c" # overlay1
+  gray-dim: "#6c7086" # overlay0
+  gray-bright: "#9399b2" # overlay2
+  orange: "#fab387" # peach
+  orange-dim: "#ff8c45" # derived (tinty 0.35 bug: templates' palette.orange.dim renders orange-bright's value instead)
+  orange-bright: "#fcd8c2" # derived
+  # brown, brown-dim, brown-bright: not set; Catppuccin has no brown, so tinty derives them from yellow
+# Sources, in order of precedence: the Catppuccin style guide (Language
+# Defaults, Diff & Merge, Rainbow Highlights), catppuccin/nvim (canonical port;
+# "X -> Y" means group X links to Y), then Catppuccin's bat theme. Each comment
+# names the Catppuccin color and its source. Every syntax key tinty 0.35 accepts
+# is listed, in tinty's order.
 syntax:
-  entity.name.namespace: "#f9e2af" # yellow
-  entity.name.type: "#f9e2af" # yellow
-  keyword.operator: "#94e2d5" # teal
-  meta.annotation: "#f9e2af" # yellow
-  meta.function: "#89b4fa" # blue
-  punctuation.brackets.angle: "#89dceb" # sky
-  punctuation.brackets: "#eba0ac" # maroon
-  variable.language: "#f38ba8" # red
+  # Comments
+  comment: "#9399b2" # overlay2, style guide: Comments
+  comment.line: "#9399b2" # overlay2, style guide: Comments
+  comment.block: "#9399b2" # overlay2, style guide: Comments
+  comment.documentation: "#9399b2" # overlay2, style guide: Comments
+
+  # Errors
+  invalid: "#f38ba8" # red, style guide: Errors
+  invalid.deprecated: "#f9e2af" # yellow, style guide: Warnings
+  invalid.illegal: "#f38ba8" # red, style guide: Errors
+
+  # Strings
+  string: "#a6e3a1" # green, style guide: Strings
+  string.quoted: "#a6e3a1" # green, style guide: Strings
+  string.quoted.single: "#a6e3a1" # green, style guide: Strings
+  string.quoted.double: "#a6e3a1" # green, style guide: Strings
+  string.regexp: "#f5c2e7" # pink, style guide: Escape Sequences, Regex
+  string.template: "#a6e3a1" # green, style guide: Strings
+  string.interpolated: "#a6e3a1" # green, style guide: Strings
+  string.unquoted: "#a6e3a1" # green, style guide: Strings
+  string.other: "#a6e3a1" # green, style guide: Strings
+
+  # Constants
+  constant: "#fab387" # peach, style guide: Constants, Numbers
+  constant.numeric: "#fab387" # peach, style guide: Constants, Numbers
+  constant.numeric.integer: "#fab387" # peach, style guide: Constants, Numbers
+  constant.numeric.float: "#fab387" # peach, style guide: Constants, Numbers
+  constant.numeric.hex: "#fab387" # peach, style guide: Constants, Numbers
+  constant.language: "#fab387" # peach, style guide: Constants, Numbers
+  constant.character: "#94e2d5" # teal, nvim @character -> Character (style guide has no character literal)
+  constant.character.escape: "#f5c2e7" # pink, style guide: Escape Sequences, Regex
+  constant.character.entity: "#f38ba8" # red, nvim @character.special.html (&nbsp;; style guide has none)
+  constant.other: "#fab387" # peach, style guide: Constants, Numbers
+
+  # Names
+  entity: "#cdd6f4" # text, nvim Normal (no group)
+  entity.name: "#cdd6f4" # text, nvim Normal (no group)
+  entity.name.class: "#f9e2af" # yellow, style guide: Classes
+  entity.name.function: "#89b4fa" # blue, style guide: Methods, Functions
+  entity.name.function.constructor: "#f9e2af" # yellow, style guide: Classes
+  entity.name.label: "#74c7ec" # sapphire, nvim @label -> Label (style guide has none)
+  entity.name.tag: "#89b4fa" # blue, nvim @tag (style guide has none)
+  entity.name.type: "#f9e2af" # yellow, style guide: Types
+  entity.name.type.class: "#f9e2af" # yellow, style guide: Classes
+  entity.name.type.enum: "#f9e2af" # yellow, style guide: Enums
+  entity.name.type.struct: "#f9e2af" # yellow, style guide: Types
+  entity.name.namespace: "#f9e2af" # yellow, nvim @module (style guide has none)
+  entity.name.section: "#f38ba8" # red, style guide: Rainbow Highlights (Headings) #1
+  entity.other: "#cdd6f4" # text, nvim Normal (no group)
+  entity.other.attribute-name: "#f9e2af" # yellow, style guide: Attributes
+  entity.other.inherited-class: "#f9e2af" # yellow, style guide: Classes
+
+  # Keywords
+  keyword: "#cba6f7" # mauve, style guide: Keyword
+  keyword.control: "#cba6f7" # mauve, style guide: Keyword
+  keyword.control.import: "#cba6f7" # mauve, style guide: Keyword
+  keyword.control.flow: "#cba6f7" # mauve, style guide: Keyword
+  keyword.declaration: "#cba6f7" # mauve, style guide: Keyword
+  keyword.operator: "#89dceb" # sky, style guide: Operators
+  keyword.other: "#cba6f7" # mauve, style guide: Keyword
+
+  # Storage
+  storage: "#cba6f7" # mauve, style guide: Keyword
+  storage.type: "#cba6f7" # mauve, style guide: Keyword
+  storage.modifier: "#cba6f7" # mauve, style guide: Keyword
+
+  # Built-ins
+  support: "#f38ba8" # red, style guide: Builtins
+  support.function: "#89b4fa" # blue, style guide: Methods, Functions
+  support.function.builtin: "#f38ba8" # red, style guide: Builtins
+  support.class: "#f9e2af" # yellow, style guide: Classes
+  support.type: "#f9e2af" # yellow, style guide: Types
+  support.constant: "#fab387" # peach, style guide: Constants, Numbers
+  support.variable: "#f38ba8" # red, style guide: Builtins
+  support.other: "#f38ba8" # red, style guide: Builtins
+
+  # Variables
+  variable: "#cdd6f4" # text, nvim @variable (style guide has none)
+  variable.parameter: "#eba0ac" # maroon, style guide: Parameters
+  variable.language: "#f38ba8" # red, nvim @variable.builtin (this, self; style guide has none)
+  variable.other: "#cdd6f4" # text, nvim @variable (style guide has none)
+  variable.other.constant: "#fab387" # peach, style guide: Constants, Numbers
+  variable.other.property: "#89b4fa" # blue, style guide: Property
+  variable.other.object: "#cdd6f4" # text, nvim @variable (style guide has none)
+
+  # Punctuation
+  punctuation: "#9399b2" # overlay2, style guide: Braces, Delimiters
+  punctuation.separator: "#9399b2" # overlay2, style guide: Braces, Delimiters
+  punctuation.definition: "#9399b2" # overlay2, style guide: Braces, Delimiters
+  punctuation.definition.string: "#a6e3a1" # green, style guide: Strings
+  punctuation.definition.comment: "#9399b2" # overlay2, style guide: Comments
+  punctuation.section: "#9399b2" # overlay2, style guide: Braces, Delimiters
+  punctuation.brackets: "#9399b2" # overlay2, style guide: Braces, Delimiters
+  punctuation.brackets.angle: "#9399b2" # overlay2, style guide: Braces, Delimiters
+  punctuation.brackets.curly: "#9399b2" # overlay2, style guide: Braces, Delimiters
+  punctuation.brackets.round: "#9399b2" # overlay2, style guide: Braces, Delimiters
+  punctuation.brackets.square: "#9399b2" # overlay2, style guide: Braces, Delimiters
+
+  # Markup
+  markup: "#cdd6f4" # text, nvim @markup (style guide has no markup)
+  markup.bold: "#f38ba8" # red, nvim @markup.strong (style guide has no markup)
+  markup.italic: "#f38ba8" # red, nvim @markup.italic (style guide has no markup)
+  markup.quote: "#f5c2e7" # pink, nvim @markup.quote (style guide has no markup)
+  markup.underline: "#cdd6f4" # text, nvim @markup.underline -> Underlined, style only (style guide has no markup)
+  markup.heading: "#f38ba8" # red, style guide: Rainbow Highlights (Headings) #1
+  markup.list: "#94e2d5" # teal, nvim @markup.list (style guide has no markup)
+  markup.list.numbered: "#94e2d5" # teal, nvim @markup.list (style guide has no markup)
+  markup.list.unnumbered: "#94e2d5" # teal, nvim @markup.list (style guide has no markup)
+  markup.link: "#89b4fa" # blue, style guide: Links, URLs
+  markup.raw: "#a6e3a1" # green, nvim @markup.raw (style guide has no markup)
+  markup.inserted: "#a6e3a1" # green, style guide: Diff & Merge, Inserted
+  markup.changed: "#89b4fa" # blue, style guide: Diff & Merge, Changed
+  markup.deleted: "#f38ba8" # red, style guide: Diff & Merge, Removed
+
+  # Source and text
+  source: "#cdd6f4" # text, nvim Normal
+  text: "#cdd6f4" # text, nvim Normal
+
+  # Meta
+  meta: "#cdd6f4" # text, nvim Normal (no group)
+  meta.function: "#cdd6f4" # text, nvim Normal (no group)
+  meta.class: "#cdd6f4" # text, nvim Normal (no group)
+  meta.block: "#cdd6f4" # text, nvim Normal (no group)
+  meta.tag: "#cdd6f4" # text, nvim Normal (no group)
+  meta.type: "#f9e2af" # yellow, style guide: Types
+  meta.import: "#cdd6f4" # text, nvim Normal (no group)
+  meta.preprocessor: "#f5c2e7" # pink, nvim PreProc (style guide has none)
+  meta.embedded: "#cdd6f4" # text, nvim Normal (no group)
+  meta.object: "#cdd6f4" # text, nvim Normal (no group)
+  meta.annotation: "#f9e2af" # yellow, style guide: Annotations, Metadata
+
+  # Not set:
+  # variable.other.object.property: the spec (0.2.0-beta11) name; tinty 0.35 rejects it and uses variable.other.property
+
+  # Style guide colors with no tinted8 key:
+  # Enum Variants: teal #94e2d5, tinted8 has no enum-member scope
+  # Macros: rosewater #f5e0dc, tinted8 has no macro scope
+  # Symbols, Atoms: red #f38ba8, tinted8 has no symbol scope
+  # Rainbow Highlights #2-#6: peach, yellow, green, sapphire, lavender; tinted8 has one heading key
+
+  # catppuccin/nvim colors with no tinted8 key:
+  # @markup.link.url / @string.special.url: blue #89b4fa, tinted8 has one link key
+  # @tag.delimiter: teal #94e2d5, tinted8 has no tag-delimiter scope
+  # @markup.list.checked / unchecked: green / overlay1, tinted8 has no task-list scope
+
+# Sources, in order of precedence: the Catppuccin style guide (General Usage,
+# Terminals, Code Editors > General), catppuccin/nvim (canonical port; editor.lua
+# and integrations), then Catppuccin's bat theme. Each comment names the
+# Catppuccin color and its source. Every ui key tinty 0.35
+# accepts is listed, in tinty's order. ui keys do not inherit from each other.
+ui:
+  # Canvas
+  global.background.normal: "#1e1e2e" # base, style guide: Background Pane
+  global.background.dark: "#181825" # mantle, style guide: Secondary Panes
+  global.background.light: "#1e1e2e" # base, nvim TabLineSel -> Normal (the active tab merges with the buffer)
+
+  # Deprecated UI
+  deprecated: "#6c7086" # overlay0, nvim CmpItemAbbrDeprecated (deprecated completion items)
+
+  # Accent and borders
+  accent.normal: "#b4befe" # lavender, style guide: Terminals, Active Border
+  border.normal: "#6c7086" # overlay0, style guide: Terminals, Inactive Border
+
+  # Chrome (status line and tab line)
+  chrome.background.normal: "#181825" # mantle, nvim StatusLine
+  chrome.background.dark: "#181825" # mantle, nvim StatusLineNC
+  chrome.background.light: "#1e1e2e" # base, nvim TabLineSel -> Normal
+  chrome.foreground.normal: "#cdd6f4" # text, nvim StatusLine
+  chrome.foreground.dark: "#45475a" # surface1, nvim StatusLineNC
+  chrome.foreground.light: "#cdd6f4" # text, nvim TabLineSel -> Normal
+
+  # Cursor
+  cursor.normal.background: "#f5e0dc" # rosewater, style guide: Cursor
+  cursor.normal.foreground: "#11111b" # crust, style guide: Terminals, Cursor Text (Mocha)
+  cursor.muted.background: "#9399b2" # overlay2, nvim TermCursorNC (cursor in unfocused terminals)
+  cursor.muted.foreground: "#1e1e2e" # base, nvim TermCursorNC
+
+  # Text
+  global.foreground.normal: "#cdd6f4" # text, style guide: Body Copy
+  global.foreground.dark: "#9399b2" # overlay2, nvim Pmenu (text on the recessed mantle surface)
+  global.foreground.light: "#cdd6f4" # text, style guide: Main Headline
+
+  # Gutter (line numbers)
+  gutter.background: "#1e1e2e" # base, nvim LineNr has no background, so Normal
+  gutter.foreground: "#7f849c" # overlay1, style guide: Line Numbers
+
+  # Highlights
+  highlight.line.background: "#303042" # style guide: Cursor Line: text at 10% opacity over base
+  highlight.line.foreground: "#b4befe" # lavender, style guide: Active Line Number
+  highlight.search.background: "#3e5767" # nvim Search: darken(sky, 0.30, base); style guide teal #94e2d5 made the text unreadable
+  highlight.search.foreground: "#cdd6f4" # text, nvim Search (same as style guide Search FG)
+  highlight.text.background: "#45475a" # surface1, nvim LspReferenceText, illuminatedWord
+  highlight.text.foreground: "#cdd6f4" # text, nvim Normal (LspReferenceText sets no foreground)
+  highlight.text.active-background: "#313244" # surface0, nvim PmenuSel (the focused completion item)
+  highlight.text.active-foreground: "#cdd6f4" # text, nvim Normal (PmenuSel sets no foreground)
+  highlight.button.background: "#45475a" # surface1, style guide: Surface Elements (nvim has no button group)
+  highlight.button.foreground: "#cdd6f4" # text, style guide: Body Copy
+
+  # Indent guides
+  indent-guide.background: "#313244" # surface0, nvim IblIndent (indent_blankline integration)
+  indent-guide.active-background: "#cdd6f4" # text, nvim IblScope (default scope_color)
+
+  # Links
+  link.normal.background: "#1e1e2e" # base, nvim Normal (links set no background)
+  link.normal.foreground: "#89b4fa" # blue, style guide: Links, URLs
+
+  # Selection
+  selection.background: "#3b3d4f" # style guide: Selection Background: overlay2 at 25% opacity over base (bat uses the same 25%)
+  selection.foreground: "#cdd6f4" # text, nvim Normal (Visual sets no foreground)
+  selection.inactive-background: "#3b3d4f" # style guide: Selection Background: overlay2 at 25% opacity over base (no separate unfocused color)
+
+  # Status
+  status.error: "#f38ba8" # red, style guide: Errors
+  status.info: "#94e2d5" # teal, style guide: Information
+  status.success: "#a6e3a1" # green, style guide: Success
+  status.warning: "#f9e2af" # yellow, style guide: Warnings
+
+  # Tooltip
+  tooltip.background: "#181825" # mantle, nvim NormalFloat (hover popups are floating windows)
+  tooltip.foreground: "#cdd6f4" # text, nvim NormalFloat
+
+  # Whitespace
+  whitespace.foreground: "#45475a" # surface1, nvim Whitespace
+
+  # Style guide and catppuccin/nvim colors with no tinted8 key:
+  # Active Search (style guide) / CurSearch (nvim): red #f38ba8 background; the current search match (ui.highlight.search is for all matches)
+  # IncSearch: darken(sky, 0.90, base) #7ec9d8 background; incremental search
+  # TabLine: crust #11111b background, overlay0 #6c7086 text; inactive tabs
+  # FloatBorder: blue #89b4fa on mantle; floating window borders
+  # DiagnosticHint: teal #94e2d5; tinted8 has no hint status
+  # MatchParen: peach #fab387; matching parenthesis

@@ -9,28 +9,28 @@ name = "atuin-tinted8-catppuccin-mocha"
 
 [colors]
 # Alerting the user at an INFO level
-AlertInfo = "#fab387"
+AlertInfo = "#94e2d5"
 # Alerting the user at a WARN level
 AlertWarn = "#f9e2af"
 # Alerting the user at an ERROR level
 AlertError = "#f38ba8"
 # Less-critical, supporting text
-Annotation = "#97abed"
+Annotation = "#9399b2"
 # Default foreground color
 # Base: unset, follows the terminal foreground as Atuin's docs recommend (Ghostty sets it to ui.global.foreground.normal)
 # Instructing the user as help or context
 Guidance = "#cdd6f4"
 # Drawing the user's attention to information
-Important = "#94e2d5"
+Important = "#b4befe"
 # Titling a section or view
-Title = "#ffffff"
+Title = "#cdd6f4"
 # Grey-ish, anodyne foreground for contrast with other colors
-Muted = "#6c7086"
+Muted = "#45475a"
 
 # Syntax highlighting of commands in search results
 SyntaxCommand = "#89b4fa"
-SyntaxFlag = "#c4efe8"
+SyntaxFlag = "#eba0ac"
 SyntaxString = "#a6e3a1"
 SyntaxVariable = "#cdd6f4"
-SyntaxOperator = "#94e2d5"
-SyntaxComment = "#505365"
+SyntaxOperator = "#89dceb"
+SyntaxComment = "#9399b2"

@@ -8,37 +8,37 @@ theme[main_bg]="#1e1e2e"
 theme[main_fg]="#cdd6f4"
 
 # Title color for boxes
-theme[title]="#ffffff"
+theme[title]="#cdd6f4"
 
 # Highlight color for keyboard shortcuts
-theme[hi_fg]="#94e2d5"
+theme[hi_fg]="#89b4fa"
 
 # Background color of selected item in processes box
-theme[selected_bg]="#353554"
+theme[selected_bg]="#3b3d4f"
 
 # Foreground color of selected item in processes box
 theme[selected_fg]="#cdd6f4"
 
 # Color of inactive/disabled text
-theme[inactive_fg]="#97abed"
+theme[inactive_fg]="#9399b2"
 
 # Color of text appearing on top of graphs, i.e uptime and current network graph scaling
 theme[graph_text]="#cdd6f4"
 
 # Background color of the percentage meters
-theme[meter_bg]="#353554"
+theme[meter_bg]="#1e1e2e"
 
 # Misc colors for processes box including mini cpu graphs, details memory graph and details status text
-theme[proc_misc]="#94e2d5"
+theme[proc_misc]="#b4befe"
 
 # CPU, Memory, Network, Proc box outline colors
-theme[cpu_box]="#505365"
-theme[mem_box]="#505365"
-theme[net_box]="#505365"
-theme[proc_box]="#505365"
+theme[cpu_box]="#6c7086"
+theme[mem_box]="#6c7086"
+theme[net_box]="#6c7086"
+theme[proc_box]="#6c7086"
 
 # Box divider line and small boxes line color
-theme[div_line]="#505365"
+theme[div_line]="#6c7086"
 
 # Temperature graph color (Green -> Yellow -> Red)
 theme[temp_start]="#a6e3a1"
@@ -46,19 +46,19 @@ theme[temp_mid]="#f9e2af"
 theme[temp_end]="#f38ba8"
 
 # CPU graph colors (Cyan -> Cyan dim -> Blue bright)
-theme[cpu_start]="#94e2d5"
-theme[cpu_mid]="#89dceb"
-theme[cpu_end]="#c4d9fc"
+theme[cpu_start]="#89dceb"
+theme[cpu_mid]="#74c7ec"
+theme[cpu_end]="#b4befe"
 
 # Mem/Disk free meter (Magenta -> Blue bright -> Blue)
 theme[free_start]="#cba6f7"
-theme[free_mid]="#c4d9fc"
+theme[free_mid]="#b4befe"
 theme[free_end]="#89b4fa"
 
 # Mem/Disk cached meter (Cyan dim -> Blue -> Blue bright)
-theme[cached_start]="#89dceb"
+theme[cached_start]="#74c7ec"
 theme[cached_mid]="#89b4fa"
-theme[cached_end]="#c4d9fc"
+theme[cached_end]="#b4befe"
 
 # Mem/Disk available meter (Orange -> Red -> Red dim)
 theme[available_start]="#fab387"
@@ -67,8 +67,8 @@ theme[available_end]="#f54c7b"
 
 # Mem/Disk used meter (Green -> Cyan -> Cyan dim)
 theme[used_start]="#a6e3a1"
-theme[used_mid]="#94e2d5"
-theme[used_end]="#89dceb"
+theme[used_mid]="#89dceb"
+theme[used_end]="#74c7ec"
 
 # Download graph colors (Orange -> Red -> Red dim)
 theme[download_start]="#fab387"
@@ -77,21 +77,21 @@ theme[download_end]="#f54c7b"
 
 # Upload graph colors (Green -> Cyan -> Cyan dim)
 theme[upload_start]="#a6e3a1"
-theme[upload_mid]="#94e2d5"
-theme[upload_end]="#89dceb"
+theme[upload_mid]="#89dceb"
+theme[upload_end]="#74c7ec"
 
 # Process box color gradient for threads, mem and cpu usage (Cyan dim -> Blue bright -> Magenta)
-theme[process_start]="#89dceb"
-theme[process_mid]="#c4d9fc"
+theme[process_start]="#74c7ec"
+theme[process_mid]="#b4befe"
 theme[process_end]="#cba6f7"
 
 # Process box banner when the list is paused, following a process, or both
 # (not set by Catppuccin; btop would fall back to its own red/blue/purple defaults)
 theme[proc_pause_bg]="#f9e2af"
-theme[proc_follow_bg]="#fab387"
-theme[proc_banner_bg]="#94e2d5"
+theme[proc_follow_bg]="#94e2d5"
+theme[proc_banner_bg]="#b4befe"
 theme[proc_banner_fg]="#1e1e2e"
 
 # The followed process row in the processes box (not set by Catppuccin)
-theme[followed_bg]="#6c7086"
+theme[followed_bg]="#313244"
 theme[followed_fg]="#cdd6f4"
