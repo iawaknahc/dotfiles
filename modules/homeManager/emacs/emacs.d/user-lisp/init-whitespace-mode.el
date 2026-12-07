@@ -37,6 +37,22 @@
         ;; Highlight blank lines at the beginning or the end of buffer with face `whitespace-empty'.
         empty
 
+        ;; When `indent-tabs-mode' is non-nil, highlight `tab-width' or more spaces
+        ;; at the beginning of the line with face `whitespace-indentation'.
+        ;; When `indent-tabs-mode' is nil, highlight tabs
+        ;; at the beginning of the line with face `whitespace-indentation'.
+        indentation
+        ;; When `indent-tabs-mode' is non-nil, highlight spaces before tab
+        ;; with face `whitespace-space-before-tab'.
+        ;; When `indent-tabs-mode' is nil, highlight tabs
+        ;; with face `whitespace-space-before-tab'.
+        space-before-tab
+        ;; When `indent-tabs-mode' is non-nil, highlight `tab-width' or more spaces
+        ;; after a tab with face `whitespace-space-after-tab'.
+        ;; When `indent-tabs-mode' is nil, highlight tabs
+        ;; with face `whitespace-space-after-tab'.
+        space-after-tab
+
         ;; I found it quite distracting in a file with `indent-tabs-mode' on and `tab-width' being 8.
         ;;big-indent
         ))

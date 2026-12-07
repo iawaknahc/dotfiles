@@ -502,7 +502,27 @@ Same as `modus-themes-common-palette-overrides', for this theme only."
     `(calendar-month-header ((,c :foreground ,fnname)))
     ;; Modus marks today with inverse video and a box here, but with bold and
     ;; an underline in the agenda (`org-agenda-date-today'); match the agenda.
-    `(calendar-today ((,c :inherit bold :underline t))))
+    `(calendar-today ((,c :inherit bold :underline t)))
+    ;; whitespace-mode faces that report problems.  No Catppuccin source.
+    ;; Modus gives most of them only a foreground (`bg-space' is unspecified),
+    ;; which is invisible on blank characters, and a background is hidden by
+    ;; overlays such as Ediff's and the region.  A wavy `err' underline stays
+    ;; visible on blank characters and composes with any background.
+    ;; The faces that only visualize whitespace (`whitespace-space',
+    ;; `whitespace-hspace', `whitespace-tab', `whitespace-newline') and
+    ;; `whitespace-page-delimiter' keep the Modus definitions.
+    `(whitespace-big-indent ((,c :underline (:style wave :color ,err))))
+    ;; :extend as in the Emacs default, so that empty lines show it.
+    `(whitespace-empty ((,c :underline (:style wave :color ,err) :extend t)))
+    `(whitespace-indentation ((,c :underline (:style wave :color ,err))))
+    `(whitespace-line ((,c :underline (:style wave :color ,err))))
+    `(whitespace-missing-newline-at-eof ((,c :underline (:style wave :color ,err))))
+    `(whitespace-space-after-tab ((,c :underline (:style wave :color ,err))))
+    `(whitespace-space-before-tab ((,c :underline (:style wave :color ,err))))
+    `(whitespace-trailing ((,c :underline (:style wave :color ,err))))
+    ;; Core face for `show-trailing-whitespace', not used by whitespace-mode.
+    ;; No Catppuccin source; same style as `whitespace-trailing'.
+    `(trailing-whitespace ((,c :underline (:style wave :color ,err)))))
   "Faces where the Catppuccin port deviates from the Modus definitions.")
 
 (defconst modus-catppuccin-mocha-custom-variables
