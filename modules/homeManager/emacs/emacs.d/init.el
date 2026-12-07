@@ -126,6 +126,7 @@
 (require 'init-menu-bar-mode)
 (require 'init-doc-view-mode)
 (require 'init-mwheel)
+(require 'init-re-builder)
 
 ;; Configure folding
 (require 'init-outline-minor-mode)
