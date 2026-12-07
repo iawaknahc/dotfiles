@@ -305,7 +305,7 @@ according to the manual."
         :template "TODO %?
 :PROPERTIES:
 :ID:      %(org-id-new)
-:CREATED: %<<%Y-%m-%d %a %H:%M>>
+:CREATED: %<[%Y-%m-%d %a %H:%M]>
 :END:"
         :clock-in t
         :clock-resume t)))
