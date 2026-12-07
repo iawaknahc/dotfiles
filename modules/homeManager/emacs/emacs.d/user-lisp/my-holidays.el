@@ -651,5 +651,63 @@ then nil is returned."
 Translated from https://nyseguide.srorules.com/rules/52dd09f87d461000b2ad005056883b3a08
 with version September 30, 2021 (NYSE-2021-56).")
 
+(defconst my/nyse-trading-sessions
+  '(("Night       (21:00 to 04:00 ET)" (-1 21 0) (0 4 0))
+    ("Pre-market  (04:00 to 09:30 ET)" (0 4 0) (0 9 30))
+    ("Regular     (09:30 to 16:00 ET)" (0 9 30) (0 16 0))
+    ("Post-market (16:00 to 20:00 ET)" (0 16 0) (0 20 0)))
+  "Sessions of NYSE stock exchange in America/New_York time.
+Each element is (NAME START END).
+START and END are (DAY-OFFSET HOUR MINUTE).
+DAY-OFFSET is relative to the trading day.")
+
+(defun my/nyse-trading-day-p (date)
+  "Return non-nil if Gregorian date DATE is a NYSE trading day."
+  (and (<= 1 (calendar-day-of-week date) 5)
+       (let ((holidays (my/holiday-bind (my/holiday-forms-to-hlist my/holiday-nyse-holidays)
+                                        :year (calendar-extract-year date)
+                                        :month (calendar-extract-month date))))
+         (not (seq-some (lambda (holiday) (calendar-date-equal (car holiday) date))
+                        holidays)))))
+
+(defun my/nyse-trading-time (date session)
+  "Return a `encode-time' value of SESSION on DATE.
+DATE is a Gregorian date.
+SESSION is (DAY-OFFSET HOUR MINUTE) in America/New_York time."
+  (pcase-let* ((`(,month ,day ,year) date)
+               (`(,day-offset ,hour ,minute) session))
+    (encode-time (list 0 minute hour (+ day day-offset) month year nil -1 "America/New_York"))))
+
+;;;###autoload
+(defun my/diary-nyse-trading-sessions ()
+  "Diary sexp listing NYSE trading sessions on `date' in local time."
+  (with-no-warnings
+    (defvar date))
+  (pcase-let* ((`(,month ,day ,year) date)
+               (date-start (encode-time (list 0 0 0 day month year nil -1 nil)))
+               (date-end (encode-time (list 0 0 0 (1+ day) month year nil -1 nil)))
+               (date-abs (calendar-absolute-from-gregorian date)))
+    (let (result)
+      (dolist (n '(-2 -1 0 1 2))
+        (let ((trading-day (calendar-gregorian-from-absolute (+ date-abs n))))
+          (when (my/nyse-trading-day-p trading-day)
+            (pcase-dolist (`(,name ,start ,end) my/nyse-trading-sessions)
+              (let ((start (my/nyse-trading-time trading-day start))
+                    (end (my/nyse-trading-time trading-day end)))
+                (when (time-less-p start date-start)
+                  (setq start date-start))
+                (when (time-less-p date-end end)
+                  (setq end date-end))
+                (when (time-less-p start end)
+                  (push (format "%s-%s NYSE %s (%s)"
+                                (format-time-string "%H:%M" start nil)
+                                (if (time-equal-p end date-end)
+                                    "24:00"
+                                  (format-time-string "%H:%M" end nil))
+                                name
+                                (my/calendar-gregorian-to-org-string trading-day))
+                        result)))))))
+      (nreverse result))))
+
 (provide 'my-holidays)
 ;;; my-holidays.el ends here
