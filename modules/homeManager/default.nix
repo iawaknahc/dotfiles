@@ -148,6 +148,7 @@ _: {
     ./pgp.nix
     ./ssh.nix
     ./sops-nix.nix
+    ./age.nix
 
     # Email
     ./email

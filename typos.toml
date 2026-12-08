@@ -2,7 +2,8 @@
 extend-exclude = [
   "adguard.json",
   "my_porter_output.txt",
-  "my_porter_voc.txt"
+  "my_porter_voc.txt",
+  "secrets.yaml"
 ]
 [default]
 extend-ignore-re = [
