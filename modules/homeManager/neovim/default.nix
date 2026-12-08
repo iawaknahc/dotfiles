@@ -15,7 +15,15 @@
 
   programs.neovim.defaultEditor = true;
   home.sessionVariables = lib.mkIf config.programs.neovim.enable {
-    MANPAGER = "nvim +Man!";
+    # On macOS, /usr/bin/man is a shell script that implements the command man.
+    # When MANPAGER is set, it uses it unconditionally, even when its output is not connected to the terminal.
+    # This is problematic because `manual-program' is man by default in Emacs.
+    # Thus, when M-x man runs, Emacs will run /usr/bin/man which in turn runs with the man pager nvim.
+    # Nvim certainly will not return, causing the man buffer in Emacs waiting indefinitely.
+    # To correct the buggy behavior of /usr/bin/man, we set MANPAGER to a shell script that
+    # checks if the stdout is connected to the terminal.
+    # If yes, use nvim as the pager, otherwise, use cat as the pager.
+    MANPAGER = "sh -c 'if [ -t 1 ]; then nvim +Man!; else cat; fi'";
   };
   home.shellAliases = lib.mkIf config.programs.neovim.enable {
     # Open diffview.

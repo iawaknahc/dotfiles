@@ -3,6 +3,20 @@
   ...
 }:
 {
+  # Note that this option DOES NOT install a copy of man.
+  # See https://nix-community.github.io/home-manager/release-notes/rl-2605.html#state-version-changes
+  #
+  # Here is the quote from the release notes
+  #   The programs.man.package option now defaults to null on Darwin because
+  #   the GNU man from nixpkgs ships apropos/man -k and whatis/man -f binaries that don’t work on Darwin.
+  #
+  # It does not further explain why it does not work.
+  # apropos and whatis do not work because they require an index to work.
+  # And /usr/share/man is not indexed.
+  # man-db comes with a config file with the following lines
+  #   MANPATH_MAP  /usr/bin   /usr/share/man
+  #   MANDB_MAP    /usr/share/man   /var/cache/man
+  # The path /var/cache/man does not exist by default.
   programs.man.enable = true;
   # The default is false, but Fish turns this on.
   # That will make home-manager switch very slow on building the man-cache.

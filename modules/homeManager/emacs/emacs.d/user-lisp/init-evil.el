@@ -6,6 +6,7 @@
 (defvar evil-disable-insert-state-bindings)
 (defvar evil-emacs-state-modes)
 (defvar evil-insert-state-modes)
+(defvar evil-lookup-func)
 (defvar evil-motion-state-modes)
 (defvar evil-normal-state-modes)
 (defvar evil-search-wrap)
@@ -43,6 +44,10 @@ Apply F with ARGS."
   (let ((isearch-forward t))
     (apply f args)))
 
+(defun my/evil-lookup-func ()
+  "Invoke `man' as a command."
+  (call-interactively #'man))
+
 ;; Set the variables that does not have :set before loading evil-mode.
 ;; The default state is emacs state.
 (setq evil-default-state 'emacs)
@@ -62,6 +67,11 @@ Apply F with ARGS."
 (setq evil-vsplit-window-right t)
 ;; Make * and # search for the symbol at point.
 (setq evil-symbol-word-search t)
+;; Use `man' instead of `woman'.
+;; `woman' cannot handle manpages like ssh_config.
+;; We cannot simply pass `man' here because `man'
+;; requires arguments while evil calls `evil-lookup-func' without an argument.
+(setq evil-lookup-func #'my/evil-lookup-func)
 
 ;; Actually load evil-mode.
 (require 'evil)
