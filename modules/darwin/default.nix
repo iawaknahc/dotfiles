@@ -17,5 +17,6 @@
     ./_10_0_2_2.nix
     ./homebrew.nix
     ./karabiner.nix
+    ./ssh.nix
   ];
 }
