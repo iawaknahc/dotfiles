@@ -30,6 +30,11 @@
 (defvar org-id-ts-format)
 (defvar org-link-descriptive)
 (defvar org-log-done)
+(defvar org-log-into-drawer)
+(defvar org-log-redeadline)
+(defvar org-log-refile)
+(defvar org-log-repeat)
+(defvar org-log-reschedule)
 (defvar org-mode-map)
 (defvar org-outline-path-complete-in-steps)
 (defvar org-preview-latex-default-process)
@@ -40,6 +45,7 @@
 (defvar org-startup-folded)
 (defvar org-timestamp-custom-formats)
 (defvar org-timestamp-rounding-minutes)
+(defvar org-todo-keywords)
 (declare-function diary-mark-entries "diary-lib")
 (declare-function diary-view-entries "diary-lib")
 (declare-function my/org-agenda-optimize--around "my-org")
@@ -138,9 +144,34 @@
 ;; So it is better to drop it.
 (setq org-id-completion-targets '((org-id-files . t)))
 
-;;;; TODO and clock
-;; Log timestamp when a TODO is DONE.
+;;;; Logging
+;; The idea here is to make Org to always write a state-change entry, without asking for a note.
+;; To attach a note, simply to go to the state-change entry line and append " \\",
+;; and write the note on the continuation line.
+
+;; Log state-change entry into the drawer :LOGBOOK:.
+(setq org-log-into-drawer t)
+
+;; Write CLOSED in the planning when a TODO is DONE.
 (setq org-log-done 'time)
+;; Having `org-log-done' being `time' alone does not make Org to write a state-change entry.
+;; We need to attach `!' to every TODO state.
+(setq org-todo-keywords '((sequence "TODO(!)" "|" "DONE(!)")))
+
+;; Write the property LAST_REPEAT and a state-change entry.
+;; See `org-log-note-headings'.
+(setq org-log-repeat 'time)
+;; Write a state-change entry when refiling.
+;; See `org-log-note-headings'.
+(setq org-log-refile 'time)
+;; Write a state-change entry when rescheduling.
+;; See `org-log-note-headings'.
+(setq org-log-reschedule 'time)
+;; Write s state-change entry when changing deadline.
+;; See `org-log-note-headings'.
+(setq org-log-redeadline 'time)
+
+;;;; Clock
 ;; Only save the running clock.
 ;; `org-clock-persistence-insinuate' must be called in order to make this effective.
 (setq org-clock-persist 'clock)

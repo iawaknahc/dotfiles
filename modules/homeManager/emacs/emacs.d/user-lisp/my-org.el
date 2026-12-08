@@ -367,6 +367,38 @@ If `org-cycle-separator-lines' is 0, then N is taken to be 1."
          (t
           (insert (make-string n ?\n))))))))
 
+(defun my/org-lint-todo-keyword-logging (ast)
+  "Report TODO keywords that do not record a timestamp on entry.
+
+Every keyword in #+TODO, #+SEQ_TODO and #+TYP_TODO must have `!' or `@'
+before any `/', so that Org always writes a state-change entry.
+
+AST is the buffer parse tree."
+  (org-element-map ast 'keyword
+    (lambda (keyword)
+      (when (member (org-element-property :key keyword)
+                    '("TODO" "SEQ_TODO" "TYP_TODO"))
+        (let* ((todo-keywords (remove "|" (split-string (org-element-property :value keyword))))
+               (invalid-todo-keywords (seq-remove
+                                       (lambda (todo-keyword)
+                                         ;; `org-extract-log-state-settings' returns nil when `todo-keyword'
+                                         ;; contains no log state settings, like "TODO" or "TODO(t)".
+                                         ;;
+                                         ;; A list of 3-element is returned when `todo-keyword'
+                                         ;; contains some log state settings, like "TODO(!)" or "TODO(/!)".
+                                         ;; The first element is the todo keyword itself.
+                                         ;; The second element is the log state settings when the state is entered.
+                                         ;; The third element is the log state settings when the state is left.
+                                         ;;
+                                         ;; When the second element is non-nil, it must be either `time' or `note'.
+                                         ;; So checking its existence is enough.
+                                         (nth 1 (org-extract-log-state-settings todo-keyword)))
+                                       todo-keywords)))
+          (when invalid-todo-keywords
+            (list (org-element-post-affiliated keyword)
+                  (format "TODO keywords without `!' or `@' on entry: %s"
+                          (string-join invalid-todo-keywords " ")))))))))
+
 (org-lint-add-checker 'planning-timestamp-syntax
   "Report malformed timestamps in planning lines."
   #'my/org-lint-planning-timestamp-syntax
@@ -396,6 +428,11 @@ If `org-cycle-separator-lines' is 0, then N is taken to be 1."
   "Report block delimiters not written in the case Org writes them."
   #'my/org-lint-block-case
   :trust 'low)
+
+(org-lint-add-checker 'todo-keyword-logging
+  "Report TODO keywords that do not record a timestamp on entry."
+  #'my/org-lint-todo-keyword-logging
+  :trust 'high)
 
 (provide 'my-org)
 ;;; my-org.el ends here
