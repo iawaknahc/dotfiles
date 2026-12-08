@@ -5,8 +5,10 @@
 ;;;; Security
 ;; No directories are safe.
 (setq safe-local-variable-directories nil)
-;; Disable dir-local variables in remote files.
-(setq enable-remote-dir-locals nil)
+;; Allow loading `dir-locals-file' in remote directories.
+;; This is necessary in order to load .dir-locals.el in a directory
+;; accessed via TRAMP over SSH.
+(setq enable-remote-dir-locals t)
 
 ;; :safe means allow `safe-local-variable-values' and `enable-local-eval'.
 ;; If it is nil, then `enable-local-eval' is completely ignored.

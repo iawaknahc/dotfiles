@@ -23,7 +23,29 @@
 (declare-function denote-title-prompt "denote")
 
 ;;;; Options
-(setq denote-directory (format "/ssh:nas:/data/smb/%s/archive/" user-login-name))
+;; `denote-directory' has to be set to a local directory,
+;; never a directory over SSH.
+;; If set to a directory over SSH, the following will happen
+;; 1. `org-capture' invokes `org-store-link'.
+;; 2. `org-store-link' invokes `denote-link-ol-store'.
+;; 3. If the current buffer is visiting a file, `denote-link-ol-store' calls
+;;    `denote-file-is-in-denote-directory-p'.
+;; 4. `denote-file-is-in-denote-directory-p' calls `denote-directories--make-paths'.
+;;    It runs `file-directory-p' on each directory in `denote-directory'.
+;; 5. Since `file-directory-p' is called on a directory over SSH,
+;;    TRAMP will make a connection.
+;; 6. If a Yubikey is required to make the connection, the connection will fail
+;;    if the Yubikey is not plugged in when `org-capture' is run.
+;;
+;; Instead, the remote directory has a .dir-locals.el file to set
+;; `denote-directory' to a TRAMP file name.
+;; The most common use case of refiling a file to the directory is:
+;; 1. M-x `my/dired-nas'
+;; 2. Move the file to the remote directory first, with R.
+;; 3. M-x `denote-rename-file' in the remote Dired buffer.
+;;    In this directory, there is a .dir-locals.el setting `denote-directory'.
+;;    So the rename will consider the existing files in the directory.
+(setq denote-directory "~/org/")
 (setq denote-prompts '(date title keywords))
 (setq denote-date-prompt-use-org-read-date t)
 (setq denote-known-keywords nil)
@@ -137,7 +159,7 @@ Bind `my/denote--renaming' to t, and `my/denote--title' to nil."
   (dired "~")
   (split-window-right)
   (other-window 1)
-  (dired denote-directory))
+  (dired (format "/ssh:nas:/data/smb/%s/archive/" user-login-name)))
 
 ;;;; Keymaps
 (keymap-global-set "C-c d" #'my/dired-nas)
