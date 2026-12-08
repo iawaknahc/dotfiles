@@ -344,6 +344,9 @@ in
               config = {
                 Program = "${pkgs.davmail}/bin/davmail";
                 ProgramArguments = [
+                  # Ensure DavMail always run in server mode even the configuration file
+                  # cannot be loaded.
+                  "-server"
                   "${config.xdg.configHome}/davmail/${name}/davmail.properties"
                 ];
                 KeepAlive = true;
