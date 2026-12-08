@@ -71,6 +71,10 @@
 
 ;; Do not move to the next message when scrolled to the end of a message.
 (setq mu4e-view-scroll-to-next nil)
+;; FIXME: In mu4e 1.14.4, the generated HTML has CSP hard-coded to disallow loading images,
+;; regardless of the value of `gnus-blocked-images'.
+;; FIXME: In mu4e 1.14.5, migrate from `gnus-blocked-images' to `mu4e-view-remote-image-policy'.
+;; See https://github.com/djcb/mu/commit/3077400035f2330deb4def519f92960df47a4309
 ;; Load remote images.
 (setq gnus-blocked-images nil)
 ;; Show the Date: header three times, in different forms.

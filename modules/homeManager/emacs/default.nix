@@ -13,6 +13,10 @@ in
       assertion = pkgs.emacsPackages.melpaStablePackages.vulpea.version == "2.7.0";
       message = "vulpea has a newer version than 2.7.0. Read the changelog and plan the upgrade.";
     }
+    {
+      assertion = pkgs.emacsPackages.manualPackages.mu4e.version == "1.14.4";
+      message = "mu4e has a newer version than 1.14.4. Read the changelog and plan the upgrade.";
+    }
   ];
 
   home.packages = with pkgs; [
