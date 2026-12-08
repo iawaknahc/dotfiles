@@ -130,7 +130,6 @@ _: {
     ./timg.nix
     ./jq.nix
     ./syncthing.nix
-    ./smb.nix
     ./obsidian.nix
     ./jupyter.nix
     ./pdf.nix
