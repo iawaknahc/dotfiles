@@ -170,6 +170,10 @@ Apply F with ARGS."
 (keymap-set evil-inner-text-objects-map "o" 'evil-inner-word)
 (defalias 'forward-evil-word 'forward-evil-symbol)
 
+(with-eval-after-load 'project
+  (keymap-set evil-normal-state-map "SPC" project-prefix-map)
+  (keymap-set evil-motion-state-map "SPC" project-prefix-map))
+
 (add-hook 'after-init-hook #'evil-mode)
 
 (defun my/evil-after-change-major-mode-hook ()
