@@ -17,7 +17,8 @@
       cat ${
         config.sops.secrets."radicale/password".path
       } | ${pkgs.apacheHttpd}/bin/htpasswd -n -i -B -C 10 "$username" >> /etc/radicale/htpasswd
-      chown -R ${config.services.radicale.user}:${config.services.radicale.group} /etc/radicale
+      chmod 640 /etc/radicale/htpasswd
+      chown -R root:${config.services.radicale.group} /etc/radicale
     '';
   };
 
