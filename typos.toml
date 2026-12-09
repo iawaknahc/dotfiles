@@ -1,5 +1,7 @@
 [files]
 extend-exclude = [
+  # Patches contain upstream code and abbreviated hashes, e.g. `index 9ca70ba..d2aa554`.
+  "*.patch",
   "adguard.json",
   "my_porter_output.txt",
   "my_porter_voc.txt",
