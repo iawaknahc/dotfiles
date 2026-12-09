@@ -35,7 +35,7 @@
       systemctl restart radicale.service
     '';
   };
-  systemd.timers."restart-redicale" = {
+  systemd.timers."restart-radicale" = {
     wantedBy = [ "timers.target" ];
     timerConfig = {
       OnCalendar = "daily";
