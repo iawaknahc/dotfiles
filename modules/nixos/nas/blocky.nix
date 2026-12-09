@@ -29,6 +29,10 @@
       timestamp = true;
       privacy = true;
     };
+    # Disable query log to save disk space.
+    queryLog = {
+      type = "none";
+    };
 
     upstreams = {
       init = {
