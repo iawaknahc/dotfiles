@@ -2,7 +2,6 @@
 {
   home.packages = with pkgs; [
     flake-checker
-    nil
     nix-melt
     nix-tree
     nix-unit
