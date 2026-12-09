@@ -1,0 +1,12 @@
+diff --git a/crates/lsp/src/providers/completion.rs b/crates/lsp/src/providers/completion.rs
+index 9ca70ba..d2aa554 100644
+--- a/crates/lsp/src/providers/completion.rs
++++ b/crates/lsp/src/providers/completion.rs
+@@ -815,7 +815,6 @@ fn complete_account(
+ 
+     Ok(matches
+         .into_iter()
+-        .take(50)
+         .map(|(account, score)| {
+             create_completion_with_insert_replace(
+                 account,

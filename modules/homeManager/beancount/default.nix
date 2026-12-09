@@ -65,7 +65,16 @@
   ];
 
   home.packages = with pkgs; [
-    beancount-language-server
+    # complete_account truncates the ranked candidates to 50.
+    # Every account starting with the typed prefix gets the same score, so typing `Expenses`
+    # only returns the first 50 Expenses:* accounts alphabetically; the rest never reach the client.
+    # See https://github.com/polarmutex/beancount-language-server/blob/1.9.2/crates/lsp/src/providers/completion.rs#L818
+    # The cap is still present on main as of 2026-12-09 (crates/lsp/src/providers/completion/items.rs).
+    (beancount-language-server.overrideAttrs (prev: {
+      patches = (prev.patches or [ ]) ++ [
+        ./beancount-language-server-no-account-completion-limit.patch
+      ];
+    }))
 
     # Ideally, beancount2ledger should be installed as a Python package.
     # But it requires a specific version of setuptools which is incompatible with the version of setuptools on nixpkgs.
