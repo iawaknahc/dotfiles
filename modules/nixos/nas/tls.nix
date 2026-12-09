@@ -44,7 +44,7 @@ in
       } -key ${pathKey} -subj "/CN=tls" -addext "basicConstraints=critical,CA:FALSE" -addext "keyUsage=critical, digitalSignature" -addext "extendedKeyUsage=critical, serverAuth, clientAuth" -addext "subjectAltName=critical, DNS:${tailscaleFullDomain}" -days ${days} -out ${pathCert}
       chmod 644 ${pathCert}
 
-      systemctl try-restart radicale.service
+      systemctl --no-block try-restart radicale.service
     '';
   };
 
