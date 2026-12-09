@@ -9,6 +9,8 @@
    ((derived-mode-p 'conf-mode) t)
    ((derived-mode-p 'prog-mode) t)
    ((derived-mode-p 'text-mode) t)
+   ;; The default keybindings in `Man-mode' are not very useful.
+   ((derived-mode-p 'Man-mode) t)
    ((derived-mode-p 'diff-mode) nil)
    ((derived-mode-p 'special-mode) nil)
    ;; When I view a PDF file via a Dired buffer.
