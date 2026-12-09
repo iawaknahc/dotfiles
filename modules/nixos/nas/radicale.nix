@@ -21,6 +21,11 @@
     '';
   };
 
+  environment.systemPackages = with pkgs; [
+    # rsync is needed to sync radicale-data.
+    rsync
+  ];
+
   services.radicale.enable = true;
   services.radicale.user = "nixos";
   services.radicale.group = "users";
