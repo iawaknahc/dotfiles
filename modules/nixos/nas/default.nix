@@ -27,7 +27,6 @@
     ./mount.nix
     ./sops.nix
     ./restic.nix
-    ./syncthing.nix
     ./tls.nix
     ./radicale.nix
     ./blocky.nix

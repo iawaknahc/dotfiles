@@ -129,7 +129,6 @@ _: {
     ./tailscale.nix
     ./timg.nix
     ./jq.nix
-    ./syncthing.nix
     ./obsidian.nix
     ./jupyter.nix
     ./pdf.nix
