@@ -159,7 +159,7 @@ Bind `my/denote--renaming' to t, and `my/denote--title' to nil."
   (dired "~")
   (split-window-right)
   (other-window 1)
-  (dired (format "/ssh:nas:/data/smb/%s/archive/" user-login-name)))
+  (dired (format "/ssh:git@nas:/data/smb/%s/archive/" user-login-name)))
 
 ;;;; Keymaps
 (keymap-global-set "C-c d" #'my/dired-nas)

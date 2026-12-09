@@ -26,7 +26,6 @@
 
   programs.ssh.settings."nas" = lib.hm.dag.entryAfter [ "*" ] {
     Hostname = "nas.tail78d407.ts.net";
-    User = "nixos";
     SendEnv = [ "LS_COLORS" ];
   };
 }
