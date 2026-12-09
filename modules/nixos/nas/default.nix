@@ -26,7 +26,6 @@
     ./zfs.nix
     ./mount.nix
     ./sops.nix
-    ./smb.nix
     ./restic.nix
     ./syncthing.nix
     ./tls.nix
