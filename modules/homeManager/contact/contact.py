@@ -7,18 +7,15 @@
 # 3. Set the given name of N to FN.
 # 4. Remove PRODID, which is a static field included by iOS Contacts app.
 # 5. Remove CATEGORIES. I never use it.
-# 6. Normalize phone number to E.164 formats, and set parameters to a fixed set of values, and sort the phone numbers.
-# 7. For email addresses, set the parameters to a fixed of values, and sort the email addresses.
-# 8. Ensure only street and country is used in address, and set parameters to a fixed set of values, and sort the addresses.
+# 6. Normalize phone number to E.164 formats, and set parameters to a fixed set of values.
+# 7. For email addresses, set the parameters to a fixed of values.
+# 8. Ensure only street and country is used in address, and set parameters to a fixed set of values.
 # 9. Replace "\:" in note.
 # 10. Normalize bday to YYYYMMDD or --MMDD
 # 11. Derive UID from TEL or EMAIL.
-#     Since phone numbers and email addresses are sorted,
-#     the UID is stable as long as the phone numbers or email addresses do not change.
 # 12. Sort all components according to UID.
 
 import argparse
-import functools
 import glob
 import os
 import shutil
@@ -138,24 +135,6 @@ def visit_uid(
     return cast(vobject.base.ContentLine, content_lines[0])
 
 
-def cmp_phone_number_content_line(
-    a: vobject.base.ContentLine, b: vobject.base.ContentLine
-) -> int:
-    a_value: str = a.value
-    b_value: str = b.value
-    a_is_852 = a_value.startswith("+852")
-    b_is_852 = b_value.startswith("+852")
-    if a_is_852 and not b_is_852:
-        return -1
-    if not a_is_852 and b_is_852:
-        return 1
-    if a_value < b_value:
-        return -1
-    if b_value < a_value:
-        return 1
-    return 0
-
-
 def visit_tel(
     blank: vobject.base.Component, content_lines: list[vobject.base.VBase]
 ) -> vobject.base.ContentLine:
@@ -210,11 +189,7 @@ def visit_tel(
             phone_number, phonenumbers.PhoneNumberFormat.E164
         )
 
-    # Sort phone numbers, and then report the first one as UID.
-    content_lines = sorted(
-        content_lines,
-        key=functools.cmp_to_key(cmp_phone_number_content_line),
-    )  # ty: ignore[no-matching-overload]
+    # Report the first phone number as UID.
     add(blank, content_lines)
     assert isinstance(content_lines[0], vobject.base.ContentLine)
     uid_value = f"tel:{content_lines[0].value}"
@@ -241,11 +216,7 @@ def visit_email(blank: vobject.base.Component, content_lines: list[vobject.base.
             case _:
                 raise ValueError(f"unknown email params: {content_line}")
 
-    # Sort email addresses, and then report the first one as UID.
-    content_lines = sorted(
-        content_lines,
-        key=lambda content_line: cast(vobject.base.ContentLine, content_line).value,
-    )
+    # Report the first email address as UID.
     add(blank, content_lines)
     assert isinstance(content_lines[0], vobject.base.ContentLine)
     uid_value = f"mailto:{content_lines[0].value}"
@@ -287,14 +258,6 @@ def visit_address(
         # pyrefly: ignore [missing-attribute]
         assert content_line.value.country in icu.Locale.getISOCountries()  # ty:ignore[missing-attribute]
 
-    # Sort addresses.
-    content_lines = sorted(
-        content_lines,
-        # pyrefly: ignore [unnecessary-type-conversion]
-        key=lambda content_line: str(
-            cast(vobject.base.ContentLine, content_line).value
-        ),
-    )
     add(blank, content_lines)
 
 
