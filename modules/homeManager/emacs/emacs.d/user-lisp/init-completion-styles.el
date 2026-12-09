@@ -41,6 +41,15 @@ POINT is ignored."
 ;; Note that corfu-separator is left unchanged and set to SPC by default.
 (setq orderless-component-separator (rx (+ (in "- _"))))
 
+;; Make all completion styles ignore case.
+;; In particular, the completion style used by Eglot `eglot--dumb-flex' is also made
+;; to ignore case.
+;; This is necessary because otherwise, typing "expenses" in a beancount buffer
+;; will not match account names starting with "Expenses".
+(setq completion-ignore-case t)
+(setq read-buffer-completion-ignore-case t)
+(setq read-file-name-completion-ignore-case t)
+
 (with-eval-after-load 'orderless
   ;; Add `foo$` to match the end of the candidate literally.
   ;; No idea why it is not included by default while `^foo` is included.
