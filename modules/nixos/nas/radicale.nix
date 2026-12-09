@@ -27,8 +27,8 @@
   ];
 
   services.radicale.enable = true;
-  services.radicale.user = "nixos";
-  services.radicale.group = "users";
+  services.radicale.user = "radicale";
+  services.radicale.group = "radicale";
   services.radicale.settings = {
     server.hosts = [
       "127.0.0.1:5232"
@@ -38,6 +38,6 @@
     auth.type = "htpasswd";
     auth.htpasswd_filename = "/etc/radicale/htpasswd";
     auth.htpasswd_encryption = "autodetect";
-    storage.filesystem_folder = "/data/syncthing/louischan/org/radicale-data";
+    storage.filesystem_folder = "/var/lib/radicale/collections";
   };
 }
