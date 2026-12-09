@@ -2,7 +2,6 @@
   pkgs,
   config,
   tailscaleIPv4,
-  tailscaleFullDomain,
   ...
 }:
 {
@@ -22,27 +21,6 @@
     '';
   };
 
-  # Restart Radicale daily to pick up renewed TLS certificate.
-  systemd.services."restart-radicale" = {
-    description = "Restart Radicale to pick up renewed TLS certificate";
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      User = "root";
-      Group = "root";
-    };
-    script = ''
-      systemctl restart radicale.service
-    '';
-  };
-  systemd.timers."restart-radicale" = {
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnCalendar = "daily";
-      Persistent = true;
-    };
-  };
-
   services.radicale.enable = true;
   services.radicale.user = "nixos";
   services.radicale.group = "users";
@@ -52,8 +30,6 @@
       "${tailscaleIPv4}:5232"
     ];
     server.ssl = true;
-    server.certificate = config.services.nginx.virtualHosts."${tailscaleFullDomain}".sslCertificate;
-    server.key = config.services.nginx.virtualHosts."${tailscaleFullDomain}".sslCertificateKey;
     auth.type = "htpasswd";
     auth.htpasswd_filename = "/etc/radicale/htpasswd";
     auth.htpasswd_encryption = "autodetect";
