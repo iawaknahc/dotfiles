@@ -258,9 +258,6 @@ in
       nushell-ts-mode
       zig-ts-mode
     ];
-  programs.emacs.extraConfig = ''
-    (setq mu4e-attachment-dir "${config.home.homeDirectory}/Downloads")
-  '';
   home.file.".emacs.d/init.el".source = ./emacs.d/init.el;
 
   # We used to use recursive=true to copy the whole directory.

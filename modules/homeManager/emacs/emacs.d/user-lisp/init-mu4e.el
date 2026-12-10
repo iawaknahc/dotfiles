@@ -5,6 +5,7 @@
 (defvar gnus-article-date-headers)
 (defvar gnus-blocked-images)
 (defvar gnus-default-directory)
+(defvar mu4e-attachment-dir)
 (defvar mu4e-bookmarks)
 (defvar mu4e-change-filenames-when-moving)
 (defvar mu4e-compose-context-policy)
@@ -64,6 +65,8 @@
 (setq mu4e-hide-index-messages t)
 ;; Update every 5 minutes.
 (setq mu4e-update-interval 300)
+;; Save attachments to ~/Downloads/
+(setq mu4e-attachment-dir "~/Downloads/")
 
 ;; Contexts
 (setq mu4e-context-policy 'pick-first)
