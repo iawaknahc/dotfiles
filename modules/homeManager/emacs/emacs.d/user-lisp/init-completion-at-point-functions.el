@@ -7,12 +7,13 @@
 (defvar cape-file-directory)
 (defvar cape-file-prefix)
 (declare-function cape-capf-properties "cape")
+(declare-function cape-capf-super "cape")
 (declare-function cape-dabbrev "cape")
 (declare-function cape-file "cape")
 (declare-function cape-wrap-nonexclusive "cape")
 (declare-function cape-wrap-prefix-length "cape")
 (declare-function cape-wrap-properties "cape")
-(declare-function cape-wrap-super "cape")
+(declare-function cape-wrap-sort "cape")
 (declare-function cape-wrap-trigger "cape")
 (declare-function eglot-completion-at-point "eglot")
 (declare-function pcomplete-completions-at-point "pcomplete")
@@ -105,8 +106,11 @@ Always add :annotation-function to show this candidate is from pcomplete."
 
 ;;;; Dabbrev and Ispell.
 (defun my/dabbrev-ispell-capf ()
-  "Merge `cape-dabbrev' and `ispell-completion-at-point'."
-  (cape-wrap-super #'cape-dabbrev #'ispell-completion-at-point))
+  "Merge `cape-dabbrev' and `ispell-completion-at-point'.
+`cape-capf-super' forces :display-sort-function `identity'.
+`cape-wrap-sort' drops it so Corfu falls back to `corfu-sort-function',
+i.e. prescient, which learns from the words I pick."
+  (cape-wrap-sort (cape-capf-super #'cape-dabbrev #'ispell-completion-at-point)))
 
 ;;;; Hooks
 (defun my/cape-add-capfs ()

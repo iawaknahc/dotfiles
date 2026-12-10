@@ -10,7 +10,6 @@
 (defvar corfu-max-width)
 (defvar corfu-popupinfo-delay)
 (defvar corfu-preselect)
-(defvar corfu-sort-override-function)
 (defvar tempel--active)
 (declare-function consult-completion-in-region "consult")
 (declare-function corfu-complete "corfu")
@@ -18,15 +17,11 @@
 (declare-function global-corfu-mode "corfu")
 (declare-function tempel-next "tempel")
 
-(autoload 'corfu-sort-length-alpha "corfu" "Run (require corfu) to see the actual documentation")
 ;; Preselect the prompt, that is, what was typed.
 ;; Use corfu-next select the first candidate.
 (setq corfu-preselect 'prompt)
 ;; The default is 100, which is too large.
 (setq corfu-max-width 50)
-;; cape-capf-super unconditionally set :display-sort-function to identity.
-;; So we revert to use the default sort function.
-(setq corfu-sort-override-function #'corfu-sort-length-alpha)
 ;; Enable auto completion.
 (setq corfu-auto t)
 ;; FIXME: corfu-auto-delay seems to have timing issue.
