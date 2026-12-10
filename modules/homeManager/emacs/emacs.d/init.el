@@ -141,6 +141,7 @@
 (require 'init-doc-view-mode)
 (require 'init-mwheel)
 (require 'init-re-builder)
+(require 'init-kill-ring)
 
 ;; Configure folding
 (require 'init-outline-minor-mode)
