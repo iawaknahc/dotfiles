@@ -10,30 +10,55 @@ let
   listdir = path: builtins.map (s: path + ("/" + s)) (builtins.attrNames (builtins.readDir path));
 in
 {
-  programs.firefox.enable = true;
-  # It takes so long to compile pkgs.firefox from scratch.
-  # So we use pkgs.firefox-bin instead.
+  # The documentation of programs.firefox.package explains how to use an
+  # unwrapped Firefox, which we need because only an unwrapped Firefox.app keeps Mozilla's signature.
+  # See https://nix-community.github.io/home-manager/options/home-manager/programs/firefox.html#opt-programs.firefox.package
   #
-  # See the below comment on pkgs.firefox and pkgs.firefox-bin.
-  programs.firefox.package = pkgs.firefox-bin;
+  # Here are the steps we need to take.
+  # 1. Set programs.firefox.package to null, so that home-manager only manages the profile.
+  #    pkgs.firefox and pkgs.firefox-bin are wrapped by wrapFirefox,
+  #    which replaces Contents/MacOS/firefox with a shell script,
+  #    so the bundle is no longer Mozilla-signed.
+  #    The 1Password browser extension expects a Mozilla-signed Firefox.app.
+  #    See https://support.1password.com/additional-browsers/?mac
+  # 2. To install Firefox, add pkgs.firefox-bin-unwrapped to home.packages.
+  #    With targets.darwin.copyApps.enable being true (the default when stateVersion >= 25.11),
+  #    this will install a copy of Mozilla-signed Firefox.app.
+  #    See https://nix-community.github.io/home-manager/options/home-manager/targets.html#opt-targets.darwin.copyApps.enable
+  # 3. According to the documentation of programs.firefox.package, we need to
+  #    make sure when Firefox.app launches, it sees the environment variable
+  #    MOZ_LEGACY_PROFILES=1
+  #    Otherwise, Firefox will attempt to write `profiles.ini`,
+  #    which is a symlink to the Nix store.
+  #    We do this by defining a launchd agent to run
+  #    /bin/launchctl setenv MOZ_LEGACY_PROFILES 1
+  programs.firefox.package = null;
+  launchd.agents.firefox-legacy-profiles = {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        "/bin/launchctl"
+        "setenv"
+        "MOZ_LEGACY_PROFILES"
+        "1"
+      ];
+      RunAtLoad = true;
+    };
+  };
+  home.packages = with pkgs; [
+    firefox-bin-unwrapped
+  ];
+
+  programs.firefox.enable = true;
+  # On Darwin with home.stateVersion >= 26.11, the default value of programs.firefox.configPath
+  # depends on whether programs.firefox.package is null or not.
+  # We set it unconditionally to the conventional value that a stock Mozilla-signed Firefox.app expects.
+  # This will avoid surprise if we later on change programs.firefox.package to non-null.
+  # See https://github.com/nix-community/home-manager/blob/release-26.11/modules/programs/firefox/default.nix#L102
   programs.firefox.configPath = "Library/Application Support/Firefox";
 
   programs.firefox.profiles.default.extensions.packages = [
-    # On 2026-10-17, I found 1Password browser extension failed
-    # to start with a Database initialization error.
-    # I tried installing it outside Nix, and it works.
-    # So it is no longer managed by Nix.
-    #
-    # 1Password requires signed browser apps.
-    # https://support.1password.com/additional-browsers/?mac
-    #
-    # pkgs.firefox is not signed.
-    # pkgs.firefox-bin just fail to start without any error.
-    #
-    # Thus, the best we can have to just use home-manager to manage
-    # the Firefox profile.
-    # Firefox itself has to be installed with .dmg.
-    # pkgs.nur.repos.rycee.firefox-addons.onepassword-password-manager
+    pkgs.nur.repos.rycee.firefox-addons.onepassword-password-manager
     pkgs.nur.repos.rycee.firefox-addons.web-clipper-obsidian
     pkgs.nur.repos.rycee.firefox-addons.violentmonkey
     pkgs.nur.repos.rycee.firefox-addons.stylus

@@ -23,7 +23,6 @@
       { name = "alfred"; }
       { name = "claude"; }
       { name = "docker"; }
-      { name = "firefox"; }
       { name = "google-chrome"; }
       { name = "ledger-wallet"; }
       { name = "libreoffice"; }
