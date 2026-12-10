@@ -27,14 +27,15 @@ in
   programs.ssh.settings."home-openwrt router 192.168.1.1" = {
     Hostname = "home-openwrt.tail78d407.ts.net";
     User = "root";
-  } // yubikey;
+  }
+  // yubikey;
 
   programs.ssh.settings."nas" = {
     Hostname = "nas.tail78d407.ts.net";
     SendEnv = [ "LS_COLORS" ];
   };
 
-  programs.ssh.settings."Match originalhost github.com user git" = git;
-  programs.ssh.settings."Match originalhost nas user git" = git;
-  programs.ssh.settings."Match originalhost nas user nixos" = yubikey;
+  programs.ssh.settings."Match host github.com user git" = git;
+  programs.ssh.settings."Match host nas.tail78d407.ts.net user git" = git;
+  programs.ssh.settings."Match host nas.tail78d407.ts.net user nixos" = yubikey;
 }
