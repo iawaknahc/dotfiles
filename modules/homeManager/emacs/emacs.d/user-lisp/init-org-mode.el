@@ -28,6 +28,7 @@
 (defvar org-id-method)
 (defvar org-id-prefix)
 (defvar org-id-ts-format)
+(defvar org-imenu-depth)
 (defvar org-link-descriptive)
 (defvar org-log-done)
 (defvar org-log-into-drawer)
@@ -495,6 +496,21 @@ timestamp sort just before it, after all dated events."
    (js . t)
    (python . t)
    (ruby . t)))
+
+;;;; Imenu
+;; The default is 2, which is too small to be useful.
+(setq org-imenu-depth 99)
+(defun my/org-imenu--ensure-imenu-create-index-function-is-set ()
+  "Make sure `imenu-create-index-function' is `org-imenu-get-tree'.
+
+In org-compat.el, there is a `with-eval-after-load' imenu hook
+to add a hook to `org-mode-hook' to set up `imenu-create-index-function'.
+However, if a Org file is opened by imenu is loaded,
+that hook is never added.
+
+The workaround here is to load imenu in `after-init-hook'."
+  (require 'imenu))
+(add-hook 'after-init-hook #'my/org-imenu--ensure-imenu-create-index-function-is-set)
 
 (provide 'init-org-mode)
 ;;; init-org-mode.el ends here
