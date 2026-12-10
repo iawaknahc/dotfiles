@@ -14,6 +14,9 @@
     team_drive =
   '';
   services.restic.backups.data = {
+    # The wrapper is called restic-data and it is available in PATH.
+    # We are supposed to use it for administration.
+    createWrapper = true;
     rcloneConfigFile = "/run/secrets/rendered/rclone.conf";
     repository = "rclone:googledrive:restic";
     passwordFile = "/run/secrets/nas_samba/password";
