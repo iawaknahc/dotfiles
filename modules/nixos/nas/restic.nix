@@ -3,7 +3,7 @@
   sops.secrets."rclone/remotes/googledrive/client_id" = { };
   sops.secrets."rclone/remotes/googledrive/client_secret" = { };
   sops.secrets."rclone/remotes/googledrive/token" = { };
-  sops.secrets."nas_samba/password" = { };
+  sops.secrets."restic/password" = { };
   sops.templates."rclone.conf".content = ''
     [googledrive]
     type = drive
@@ -19,7 +19,7 @@
     createWrapper = true;
     rcloneConfigFile = "/run/secrets/rendered/rclone.conf";
     repository = "rclone:googledrive:restic";
-    passwordFile = "/run/secrets/nas_samba/password";
+    passwordFile = "/run/secrets/restic/password";
     initialize = true;
     paths = [
       "/data"
