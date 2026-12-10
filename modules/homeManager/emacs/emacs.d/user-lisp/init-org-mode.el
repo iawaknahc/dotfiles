@@ -60,6 +60,8 @@
 (declare-function org-datetree-find-date-create "org-datetree")
 (declare-function org-element-property "org-element-ast" t t)
 (declare-function org-entry-get "org")
+(declare-function org-entry-is-done-p "org")
+(declare-function org-entry-is-todo-p "org")
 (declare-function org-find-olp "org")
 (declare-function org-get-heading "org")
 (declare-function org-insert-link-global "ol")
@@ -421,8 +423,13 @@ The datetree entry is taken from the start of that timestamp."
         ;; Collect first, because refiling moves headlines around.
         (org-map-entries
          (lambda ()
+           ;; 1. The entry has a timestamp.
            (when-let* ((timestamp (my/org-event--timestamp))
+                       ;; 2. The entry is not a TODO, or it is done.
+                       (_ (or (not (org-entry-is-todo-p)) (org-entry-is-done-p)))
+                       ;; 3. The entry is not the headline Archive.
                        (_ (/= (point) archive))
+                       ;; 4. The timestamp is in the past.
                        (_ (my/org-event--past-p timestamp)))
              (push (cons (point-marker) timestamp) events)))
          "LEVEL=1")
