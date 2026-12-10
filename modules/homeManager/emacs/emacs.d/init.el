@@ -2,6 +2,18 @@
 ;;; Commentary:
 ;;; Code:
 
+;;;; Native compilation
+
+;; ~/.emacs.d/native-lisp contains the native-compiled packages in ~/.emacs.d/elpa.
+;; It is managed by Nix, see modules/homeManager/emacs/default.nix
+;; Keep the first directory first, as it is the writable one.
+;; This must happen before any package is loaded.
+(when (native-comp-available-p)
+  (setq native-comp-eln-load-path
+        (append (list (car native-comp-eln-load-path))
+                (list (expand-file-name "native-lisp/" user-emacs-directory))
+                (cdr native-comp-eln-load-path))))
+
 ;;;; Security
 ;; No directories are safe.
 (setq safe-local-variable-directories nil)

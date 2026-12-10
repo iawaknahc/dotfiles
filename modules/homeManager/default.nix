@@ -8,6 +8,24 @@ _: {
     home.stateVersion = "26.11";
     programs.home-manager.enable = true;
 
+    # The App Management check runs `tccutil reset SystemPolicyAppBundles` without a bundle ID
+    # when the app running the switch lacks the permission,
+    # which revokes App Management from every app, not only that one.
+    # See https://github.com/nix-community/home-manager/blob/release-26.11/modules/targets/darwin/copyapps.nix
+    #
+    # Setting this to false can prevent the following from happening:
+    # 1. Assume targets.darwin.copyApps.enableChecks is true.
+    # 2. Run `nh home switch .` in Ghostel (Emacs), observe a failure due to missing App Management permission.
+    # 3. Grant the permission to Emacs and re-run. Emacs can now run `nh home switch .` without a problem.
+    # 4. Run `nh home switch .` in Ghostty, which does not have the permission yet, observe a failure.
+    # 5. The check revokes the App Management permissions of all apps, including Emacs.
+    # 6. Grant the permission to Ghostty and re-run. Ghostty can now run `nh home switch .` without a problem.
+    # 7. We are back to Step 2.
+    #
+    # Without the check, a switch from an app without the permission fails with "Operation not permitted",
+    # and the permission has to be granted in System Settings > Privacy & Security > App Management.
+    targets.darwin.copyApps.enableChecks = false;
+
     # It may be tempting to set XDG_*_HOME, in order to "correct"
     # the behavior of some CLI programs written in Rust, using the library
     # https://github.com/dirs-dev/directories-rs

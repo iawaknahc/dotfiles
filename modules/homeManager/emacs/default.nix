@@ -6,9 +6,19 @@
 }:
 let
   ghostel = pkgs.emacsPackages.manualPackages.ghostel;
+
+  # The packages built from programs.emacs.overrides and programs.emacs.extraPackages,
+  # in the same way as the home-manager module would do, but without the wrapper.
+  # See https://github.com/nix-community/home-manager/blob/release-26.11/modules/programs/emacs.nix
+  emacsPackages = (pkgs.emacsPackagesFor config.programs.emacs.package).overrideScope config.programs.emacs.overrides;
+  inherit (emacsPackages.emacsWithPackages config.programs.emacs.extraPackages) deps;
 in
 {
   assertions = [
+    {
+      assertion = config.programs.emacs.extraConfig == "";
+      message = "programs.emacs.extraConfig is ignored because programs.emacs.enable is false. Move it to ~/.emacs.d/user-lisp.";
+    }
     {
       assertion = pkgs.emacsPackages.melpaStablePackages.vulpea.version == "2.7.0";
       message = "vulpea has a newer version than 2.7.0. Read the changelog and plan the upgrade.";
@@ -22,6 +32,7 @@ in
   home.packages = with pkgs; [
     # fswatch is required by vulpea
     fswatch
+    config.programs.emacs.package
   ];
 
   # Official shell integration snippets
@@ -41,7 +52,27 @@ in
     source "${ghostel}/share/emacs/site-lisp/elpa/ghostel-${ghostel.version}/etc/shell/ghostel.nu"
   '';
 
-  programs.emacs.enable = true;
+  # We install the unwrapped Emacs instead of programs.emacs.finalPackage.
+  # The wrapper sets up the packages with environment variables,
+  # but Emacs.app launched by macOS does not go through the wrapper's environment.
+  # The wrapper is also the main executable of Emacs.app,
+  # whose ad-hoc signature changes whenever the set of packages changes,
+  # making macOS TCC forget the permissions granted to Emacs.app.
+  # See https://github.com/NixOS/nixpkgs/issues/571894
+  #
+  # Instead, we follow the conventions of Emacs:
+  # - The packages are in ~/.emacs.d/elpa, the default of `package-user-dir`.
+  #   package-activate-all activates them at startup.
+  # - The tree-sitter grammars are in ~/.emacs.d/tree-sitter,
+  #   which is searched after treesit-extra-load-path.
+  # - The native-compiled packages are in ~/.emacs.d/native-lisp,
+  #   which init.el adds to native-comp-eln-load-path.
+  #
+  # The options programs.emacs.* below are still used to build the packages.
+  programs.emacs.enable = false;
+  home.file.".emacs.d/elpa".source = "${deps}/share/emacs/site-lisp/elpa";
+  home.file.".emacs.d/tree-sitter".source = "${deps}/lib";
+  home.file.".emacs.d/native-lisp".source = "${deps}/share/emacs/native-lisp";
   programs.emacs.package =
     # Use NS build on macOS, and PGTK build on Linux.
     if pkgs.stdenv.hostPlatform.isLinux then pkgs.emacs31-pgtk else pkgs.emacs31;
