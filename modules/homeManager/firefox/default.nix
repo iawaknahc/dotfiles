@@ -32,6 +32,21 @@ in
   #    which is a symlink to the Nix store.
   #    We do this by defining a launchd agent to run
   #    /bin/launchctl setenv MOZ_LEGACY_PROFILES 1
+  # 4. Set programs.firefox.policies.DisableAppUpdate to true.
+  #    The copy of Firefox.app made by copyApps is writable, so Firefox can update
+  #    itself.
+  #    Nothing else disables updates for us:
+  #    pkgs.firefox-bin-unwrapped adds a policies.json with DisableAppUpdate only on
+  #    Linux,
+  #    and wrapFirefox disables updates by adding Contents/Resources/is-packaged-app,
+  #    which would break the signature.
+  #    With programs.firefox.package being null, home-manager writes the policies
+  #    to the macOS user defaults domain org.mozilla.firefox, which Firefox reads,
+  #    so the app bundle is left untouched.
+  #    If Firefox did update itself, the next home-manager switch would replace the
+  #    app bundle with the older version in the Nix store.
+  #    Firefox refuses by default to open a profile last used by a newer version,
+  #    and offers to create a new profile instead.
   programs.firefox.package = null;
   launchd.agents.firefox-legacy-profiles = {
     enable = true;
@@ -48,6 +63,7 @@ in
   home.packages = with pkgs; [
     firefox-bin-unwrapped
   ];
+  programs.firefox.policies.DisableAppUpdate = true;
 
   programs.firefox.enable = true;
   # On Darwin with home.stateVersion >= 26.11, the default value of programs.firefox.configPath
