@@ -1,8 +1,8 @@
 {
-  trivialBuild,
+  melpaBuild,
   fetchFromGitHub,
 }:
-trivialBuild {
+melpaBuild {
   pname = "ecard";
   version = "0-unstable-2026-04-28";
   src = fetchFromGitHub {
