@@ -8,7 +8,7 @@
 (declare-function ghostel-project "ghostel-project")
 (declare-function ghostel-project-new "ghostel-project")
 (declare-function magit-project-status "magit-extras")
-(declare-function my/project-find-regexp "init-grep-mode")
+(declare-function my/project-find-regexp "my-grep-mode")
 (declare-function project-name "project")
 
 (with-eval-after-load 'project
