@@ -58,8 +58,12 @@
 
 ;; Teach `elisp-flymake-byte-compile' on how to load my Elisp files.
 (setq elisp-flymake-byte-compile-load-path
-      '("./"
-        "~/dotfiles/modules/homeManager/emacs/emacs.d/user-lisp/"))
+      (append (list
+               "./"
+               "~/dotfiles/modules/homeManager/emacs/emacs.d/user-lisp/")
+              (seq-filter (lambda (dir)
+                            (string-prefix-p (expand-file-name "elpa/" user-emacs-directory) dir))
+                          load-path)))
 
 ;;;; Other configurations
 
