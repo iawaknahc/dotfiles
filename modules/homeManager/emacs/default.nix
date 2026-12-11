@@ -289,6 +289,7 @@ in
       nushell-ts-mode
       zig-ts-mode
     ];
+  home.file.".emacs.d/early-init.el".source = ./emacs.d/early-init.el;
   home.file.".emacs.d/init.el".source = ./emacs.d/init.el;
 
   # We used to use recursive=true to copy the whole directory.
