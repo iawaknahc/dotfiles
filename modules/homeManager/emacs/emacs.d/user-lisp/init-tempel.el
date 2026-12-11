@@ -29,8 +29,11 @@
 (setq
  tempel-template-sources
  nil)
-(add-hook 'emacs-lisp-mode-hook (lambda ()
-                                  (add-hook 'tempel-template-sources 'my/tempel-templates-elisp nil t)))
+
+(defun my/tempel--add-my/tempel-templates-elisp-to-tempel-template-sources ()
+  "Add `my/tempel-templates-elisp' to `tempel-template-sources'."
+  (add-hook 'tempel-template-sources 'my/tempel-templates-elisp nil t))
+(add-hook 'emacs-lisp-mode-hook #'my/tempel--add-my/tempel-templates-elisp-to-tempel-template-sources)
 
 ;; We have configured the integration between tempel and `completion-at-point-functions'.
 ;; tempel has configured `exit-function' so we do not need to bind `tempel-complete' or `tempel-expand'.

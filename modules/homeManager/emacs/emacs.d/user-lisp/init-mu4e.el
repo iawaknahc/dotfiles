@@ -222,7 +222,10 @@ Otherwise, bury the buffer."
 
 ;; Start mu4e in background so that the update timer starts
 ;; running along with Emacs.
-(add-hook 'emacs-startup-hook (lambda () (mu4e t)))
+(defun my/mu4e-start-in-background ()
+  "Start mu4e in background."
+  (mu4e t))
+(add-hook 'emacs-startup-hook #'my/mu4e-start-in-background)
 
 (provide 'init-mu4e)
 ;;; init-mu4e.el ends here

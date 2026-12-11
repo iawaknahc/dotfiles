@@ -382,8 +382,11 @@ REPORT-FN is respected."
                    (diag (flymake-make-diagnostic source beg end :error info)))
         (push diag diags)))
     (funcall report-fn (nreverse diags))))
-(add-hook 'org-mode-hook (lambda ()
-                           (add-hook 'flymake-diagnostic-functions #'my/flymake-org-lint nil t)))
+
+(defun my/flymake-org-lint--add-to-flymake-diagnostic-functions ()
+  "Add `my/flymake-org-lint' to `flymake-diagnostic-functions'."
+  (add-hook 'flymake-diagnostic-functions #'my/flymake-org-lint nil t))
+(add-hook 'org-mode-hook #'my/flymake-org-lint--add-to-flymake-diagnostic-functions)
 
 (with-eval-after-load 'org-lint
   ;; Register the checkers defined there.
