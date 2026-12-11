@@ -66,29 +66,6 @@ The return value is in UTC and no DTS is in effect."
   (format-time-string "%G-W%V" (encode-time (my/calendar-gregorian-to-decode-time date)) t))
 
 ;;;###autoload
-(defun my/calendar-count-days-region ()
-  "A variant of `calendar-count-days-region' that prints mark and point."
-  (interactive)
-  (when-let* ((mark (car calendar-mark-ring))
-              (cursor (calendar-cursor-to-date))
-              (mark-abs (calendar-absolute-from-gregorian mark))
-              (cursor-abs (calendar-absolute-from-gregorian cursor))
-              (days (- cursor-abs mark-abs)))
-    (let* (beg end)
-      (if (< days 0)
-          (progn
-            (setq days (abs days))
-            (setq beg cursor)
-            (setq end mark))
-        (setq beg mark)
-        (setq end cursor))
-      (setq days (1+ days))
-      (message "Region [%s]--[%s] has %d days (inclusive)"
-               (my/calendar-gregorian-to-org-string beg)
-               (my/calendar-gregorian-to-org-string end)
-               days))))
-
-;;;###autoload
 (defun my/calendar-date< (date1 date2)
   "Return non-nil if DATE1 < DATE2."
   (< (calendar-absolute-from-gregorian date1) (calendar-absolute-from-gregorian date2)))
@@ -137,17 +114,17 @@ The holidays are defined in variable `my/calendar-business-day-holidays'."
                     collect holiday)))
     (sort holidays :key #'car :lessp #'my/calendar-date<)))
 
-;;;###autoload
-(defun my/calendar-count-business-days-region ()
-  "Print the number of business days between mark and point.
+(defun my/calendar--count-business-days-region ()
+  "Return the number of business days between mark and point.
+
+Return nil if there is no mark.
 
 Holidays are defined by variable `my/calendar-business-day-holidays'."
-  (interactive)
   (when-let* ((mark (car calendar-mark-ring))
               (cursor (calendar-cursor-to-date))
               (mark-abs (calendar-absolute-from-gregorian mark))
               (cursor-abs (calendar-absolute-from-gregorian cursor)))
-    (let* (beg end beg-abs end-abs holidays holidays-hash (days 0))
+    (let* (beg end beg-abs end-abs (holidays-count 0) days)
       (if (< (- cursor-abs mark-abs) 0)
           (progn
             (setq beg cursor)
@@ -158,22 +135,46 @@ Holidays are defined by variable `my/calendar-business-day-holidays'."
         (setq end cursor)
         (setq beg-abs mark-abs)
         (setq end-abs cursor-abs))
-      (setq holidays (my/calendar-business-day-holidays beg end))
-      (setq holidays-hash (cl-loop
-                           with table = (make-hash-table :test #'eql)
-                           for holiday in holidays
-                           for holiday-date = (car holiday)
-                           for holiday-abs = (calendar-absolute-from-gregorian holiday-date)
-                           do (puthash holiday-abs t table)
-                           finally return table))
-      (cl-loop
-       for day-number from beg-abs to end-abs
-       do (unless (gethash day-number holidays-hash)
-            (setq days (1+ days))))
-      (message "Region [%s]--[%s] has %d business days (inclusive)"
-               (my/calendar-gregorian-to-org-string beg)
-               (my/calendar-gregorian-to-org-string end)
-               days))))
+      (let (last-seen-holiday)
+        (pcase-dolist (`(,holiday ,_) (my/calendar-business-day-holidays beg end))
+          (when (or (null last-seen-holiday) (not (calendar-date-equal last-seen-holiday holiday)))
+            (setq holidays-count (1+ holidays-count))
+            (setq last-seen-holiday holiday))))
+      (setq days (1+ (- end-abs beg-abs)))
+      (setq days (- days holidays-count))
+      days)))
+
+(defun my/calendar--count-days-region ()
+  "Return the number of days between mark and point.
+
+Return nil if there is no mark."
+  (when-let* ((mark (car calendar-mark-ring))
+              (cursor (calendar-cursor-to-date))
+              (mark-abs (calendar-absolute-from-gregorian mark))
+              (cursor-abs (calendar-absolute-from-gregorian cursor))
+              (days (- cursor-abs mark-abs)))
+    (1+ (abs days))))
+
+;;;###autoload
+(defun my/calendar-count-days-region ()
+  "Print the number of days and business days between mark and point."
+  (interactive)
+  (when-let* ((beg (car calendar-mark-ring))
+              (end (calendar-cursor-to-date))
+              (days (my/calendar--count-days-region))
+              (business-days (my/calendar--count-business-days-region)))
+    (when (my/calendar-date< end beg)
+      (cl-rotatef beg end))
+    (let* ((beg-str (my/calendar-gregorian-to-org-string beg))
+           (end-str (my/calendar-gregorian-to-org-string end)))
+      (message "[%s]--[%s] has %d days (inclusive)
+[%s]--[%s] has %d business days (inclusive)"
+               beg-str
+               end-str
+               days
+               beg-str
+               end-str
+               business-days))))
 
 ;;;###autoload
 (cl-defun my/calendar-gregorian-add (date &key (years 0) (months 0) (weeks 0) (days 0))
