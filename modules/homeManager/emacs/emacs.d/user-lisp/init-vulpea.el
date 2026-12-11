@@ -24,20 +24,11 @@
 (defvar vulpea-select-describe-fn)
 (defvar vulpea-select-match-ids)
 (defvar vulpea-ui-fast-parse)
-(declare-function my/holiday-birth-and-death "my-holidays")
-(declare-function my/holiday-sort "my-holidays")
 (declare-function org-id-description "org-id")
-(declare-function org-id-get-create "org-id")
-(declare-function org-parse-time-string "org-macs")
-(declare-function url-path-and-query "url-parse")
 (declare-function vulpea-db-autosync-mode "vulpea-db-sync")
 (declare-function vulpea-db-get-by-id "vulpea-db-query")
-(declare-function vulpea-db-query "vulpea-db-query")
 (declare-function vulpea-find "vulpea")
-(declare-function vulpea-note-meta-get "vulpea-note")
-(declare-function vulpea-note-tagged-any-p "vulpea-note")
 (declare-function vulpea-note-title "vulpea-note" t t)
-(declare-function vulpea-schema-applies-p "vulpea-schema")
 (declare-function vulpea-schema-flymake-mode "vulpea-schema-flymake")
 (declare-function vulpea-select-describe-outline-full "vulpea-select")
 (declare-function vulpea-ui-sidebar-toggle "vulpea-ui")
@@ -113,111 +104,7 @@ TITLE will be processed by Denote."
   t)
 (add-hook 'org-ctrl-c-ctrl-c-final-hook #'my/vulpea-ctrl-c-ctrl-c-toggle-sidebar)
 
-;;;; Integration with calendar
-(defun my/vulpea--note-get-date (note name)
-  "Get a Gregorian date from NOTE at meta NAME.
-
-Return nil if NAME is unavailable.
-Return (MONTH DAY nil) if YEAR is 1583.
-Return (MONTH DAY YEAR) otherwise."
-  (when-let* ((value (vulpea-note-meta-get note name))
-              (decoded-time (org-parse-time-string value))
-              (year (nth 5 decoded-time))
-              (month (nth 4 decoded-time))
-              (day (nth 3 decoded-time)))
-    (list month day (if (eql year 1583) nil year))))
-
-(defun my/vulpea-holiday-birth-and-death ()
-  "A holiday expression that fetches contacts from the vulpea database."
-  (let* ((notes (vulpea-db-query (lambda (note)
-                                   (and (vulpea-note-tagged-any-p note "contact")
-                                        (or (vulpea-note-meta-get note "birthday")
-                                            (vulpea-note-meta-get note "death_date"))))))
-         (persons (seq-map (lambda (note)
-                             (let* ((name (vulpea-note-title note))
-                                    (birthday (my/vulpea--note-get-date note "birthday"))
-                                    (death-date (my/vulpea--note-get-date note "death_date")))
-                               (list :name name :birthday birthday :death-date death-date)))
-                           notes))
-         (holidays (seq-mapcat (lambda (person)
-                                 (my/holiday-birth-and-death
-                                  (plist-get person :name)
-                                  (plist-get person :birthday)
-                                  (plist-get person :death-date)))
-                               persons)))
-    (my/holiday-sort holidays)))
-
-;;;; Integration with MapLibre GL
-(defun my/vulpea-location-to-geojson-feature (note)
-  "Convert NOTE into a GeoJSON Feature."
-  `(:type
-    "Feature"
-    :geometry
-    (:type
-     "Point"
-     :coordinates
-     [,(vulpea-note-meta-get note "longitude" 'number)
-      ,(vulpea-note-meta-get note "latitude" 'number)])
-    :properties
-    (:title
-     ,(vulpea-note-title note)
-     :kind
-     ,(vulpea-note-meta-get note "location_kind"))))
-
-(defun my/vulpea-geojson ()
-  "Convert notes into a GeoJSON FeatureCollection."
-  (let* ((notes (vulpea-db-query (lambda (note)
-                                   (vulpea-schema-applies-p note 'location))))
-         (features (seq-map #'my/vulpea-location-to-geojson-feature notes))
-         (features (seq-into features 'vector))
-         (feature-collection `(:type
-                               "FeatureCollection"
-                               :features
-                               ,features)))
-    (json-serialize feature-collection)))
-
-(defun my/vulpea-google-map-json-to-location ()
-  "Convert the region into a location.
-
-The region must be a JSON object with the following properties
-- title
-- formattedAddress
-- url
-
-The URL must be a Google Map place URL, in this format
-\"https://www.google.com/maps/place/TITLE/@LATITUDE,LONGITUDE,ZOOMz/...\"."
-  (interactive)
-  (unless (region-active-p)
-    (user-error "This command must work on an active region"))
-  (when (region-noncontiguous-p)
-    (user-error "This command must work on a contiguous region"))
-  (let* ((beg (region-beginning))
-         (region-text (buffer-substring-no-properties (region-beginning) (region-end)))
-         (plist (json-parse-string region-text :object-type 'plist))
-         (title (plist-get plist :title))
-         (location (plist-get plist :formattedAddress))
-         (url (plist-get plist :url))
-         (url-struct (url-generic-parse-url url))
-         (path-and-query (url-path-and-query url-struct))
-         (path (car path-and-query))
-         (components (file-name-split path))
-         (latitude-longitude-zoom (string-split (substring (nth 4 components) 1 -1) ","))
-         (latitude (nth 0 latitude-longitude-zoom))
-         (longitude (nth 1 latitude-longitude-zoom)))
-    (replace-region-contents
-     (region-beginning)
-     (region-end)
-     (format "* %s :location:
-- location :: %s
-- url :: %s
-- latitude :: %s
-- longitude :: %s
-- location_kind :: landmark" title location url latitude longitude))
-    (goto-char beg)
-    (org-id-get-create)))
-
 ;;;; Work around some Org bugs
-
 (defun my/org-id-description (link desc)
   "Replace the buggy implementation of `org-id-description'.
 The bug is that `org-id-description' will error if ID is a file-level ID.

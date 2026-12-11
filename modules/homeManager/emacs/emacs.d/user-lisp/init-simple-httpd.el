@@ -6,7 +6,7 @@
 
 (defvar calendar-latitude)
 (defvar calendar-longitude)
-(declare-function my/vulpea-geojson "init-vulpea")
+(declare-function my/vulpea-geojson "my-vulpea")
 
 ;; Bind to loopback interface only.
 (setq httpd-host "127.0.0.1")
