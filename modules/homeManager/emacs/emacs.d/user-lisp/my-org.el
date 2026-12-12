@@ -12,6 +12,9 @@
 (defvar org-agenda-buffer)
 (defvar org-agenda-current-date)
 (declare-function org-agenda-span-to-ndays "org-agenda")
+(declare-function my/calendar-count-business-days "my-calendar")
+(declare-function my/calendar-count-days "my-calendar")
+(declare-function my/calendar-date< "my-calendar")
 (declare-function my/calendar-gregorian-to-org-inactive "my-calendar")
 
 (defvar my/org-calendar-holiday--cache-key nil
@@ -147,43 +150,37 @@ Return nil if point is not on a date."
 
 ;;;###autoload
 (defun my/org-element-timestamp-count-days ()
-  "Print the number of days between the Gregorian date at point and today.
+  "Print the number of days and business days between date at point and today.
 
 Do nothing if there is no Gregorian date at point.
 Always return nil."
   (interactive)
   (when-let* ((date (my/org-element-timestamp-date-at-point))
               (today (calendar-current-date))
-              (date-abs (calendar-absolute-from-gregorian date))
-              (today-abs (calendar-absolute-from-gregorian today))
-              (difference (- date-abs today-abs))
               (date-str (my/calendar-gregorian-to-org-inactive date))
-              (today-str (my/calendar-gregorian-to-org-inactive today)))
-    (cond
-     ((> difference 0)
+              (today-str (my/calendar-gregorian-to-org-inactive today))
+              (days (my/calendar-count-days date today))
+              (business-days (my/calendar-count-business-days date today)))
+    (pcase-let* ((`(,beg-str
+                    ,beg-label
+                    ,beg-face
+                    ,end-str
+                    ,end-label
+                    ,end-face)
+                  (if (my/calendar-date< date today)
+                      (list date-str "Point" 'dired-marked today-str "Today" 'calendar-today)
+                    (list today-str "Today" 'calendar-today date-str "Point" 'dired-marked))))
       (message "%-16s  %-16s
-%s--%s has %d days (inclusive)"
-               "Today"
-               "Point"
-               (propertize today-str 'face 'calendar-today)
-               (propertize date-str 'face 'dired-marked)
-               (1+ difference)))
-     ((< difference 0)
-      (message "%-16s  %-16s
-%s--%s has %d days (inclusive)"
-               "Point"
-               "Today"
-               (propertize date-str 'face 'dired-marked)
-               (propertize today-str 'face 'calendar-today)
-               (1+ (abs difference))))
-     (t
-      (message "%-16s  %-16s
-%s--%s has %d days (inclusive)"
-               "Today"
-               "Point"
-               (propertize today-str 'face 'calendar-today)
-               (propertize date-str 'face 'dired-marked)
-               (1+ difference)))))
+%s--%s has %d days (inclusive)
+%s--%s has %d business days (inclusive)"
+               beg-label
+               end-label
+               (propertize beg-str 'face beg-face)
+               (propertize end-str 'face end-face)
+               days
+               (propertize beg-str 'face beg-face)
+               (propertize end-str 'face end-face)
+               business-days)))
   nil)
 
 ;;;###autoload

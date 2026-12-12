@@ -124,6 +124,36 @@ The holidays are defined in variable `my/calendar-business-day-holidays'."
                     collect holiday)))
     (sort holidays :key #'car :lessp #'my/calendar-date<)))
 
+;;;###autoload
+(defun my/calendar-count-business-days (a b)
+  "Return the number of business days between Gregorian date A and B inclusively."
+  (let* ((a-abs (calendar-absolute-from-gregorian a))
+         (b-abs (calendar-absolute-from-gregorian b))
+         beg
+         end
+         beg-abs
+         end-abs
+         (holidays-count 0)
+         days)
+    (if (< (- b-abs a-abs) 0)
+        (progn
+          (setq beg b)
+          (setq end a)
+          (setq beg-abs b-abs)
+          (setq end-abs a-abs))
+      (setq beg a)
+      (setq end b)
+      (setq beg-abs a-abs)
+      (setq end-abs b-abs))
+    (let (last-seen-holiday)
+      (pcase-dolist (`(,holiday ,_) (my/calendar-business-day-holidays beg end))
+        (when (or (null last-seen-holiday) (not (calendar-date-equal last-seen-holiday holiday)))
+          (setq holidays-count (1+ holidays-count))
+          (setq last-seen-holiday holiday))))
+    (setq days (1+ (- end-abs beg-abs)))
+    (setq days (- days holidays-count))
+    days))
+
 (defun my/calendar--count-business-days-region ()
   "Return the number of business days between mark and point.
 
@@ -131,39 +161,23 @@ Return nil if there is no mark.
 
 Holidays are defined by variable `my/calendar-business-day-holidays'."
   (when-let* ((mark (car calendar-mark-ring))
-              (cursor (calendar-cursor-to-date))
-              (mark-abs (calendar-absolute-from-gregorian mark))
-              (cursor-abs (calendar-absolute-from-gregorian cursor)))
-    (let* (beg end beg-abs end-abs (holidays-count 0) days)
-      (if (< (- cursor-abs mark-abs) 0)
-          (progn
-            (setq beg cursor)
-            (setq end mark)
-            (setq beg-abs cursor-abs)
-            (setq end-abs mark-abs))
-        (setq beg mark)
-        (setq end cursor)
-        (setq beg-abs mark-abs)
-        (setq end-abs cursor-abs))
-      (let (last-seen-holiday)
-        (pcase-dolist (`(,holiday ,_) (my/calendar-business-day-holidays beg end))
-          (when (or (null last-seen-holiday) (not (calendar-date-equal last-seen-holiday holiday)))
-            (setq holidays-count (1+ holidays-count))
-            (setq last-seen-holiday holiday))))
-      (setq days (1+ (- end-abs beg-abs)))
-      (setq days (- days holidays-count))
-      days)))
+              (cursor (calendar-cursor-to-date)))
+    (my/calendar-count-business-days mark cursor)))
+
+;;;###autoload
+(defun my/calendar-count-days (a b)
+  "Return the number of days between Gregorian date A and B inclusively."
+  (let* ((a-abs (calendar-absolute-from-gregorian a))
+         (b-abs (calendar-absolute-from-gregorian b)))
+    (1+ (abs (- b-abs a-abs)))))
 
 (defun my/calendar--count-days-region ()
   "Return the number of days between mark and point.
 
 Return nil if there is no mark."
   (when-let* ((mark (car calendar-mark-ring))
-              (cursor (calendar-cursor-to-date))
-              (mark-abs (calendar-absolute-from-gregorian mark))
-              (cursor-abs (calendar-absolute-from-gregorian cursor))
-              (days (- cursor-abs mark-abs)))
-    (1+ (abs days))))
+              (cursor (calendar-cursor-to-date)))
+    (my/calendar-count-days mark cursor)))
 
 ;;;###autoload
 (defun my/calendar-count-days-region ()
