@@ -12,7 +12,7 @@
 (defvar org-agenda-buffer)
 (defvar org-agenda-current-date)
 (declare-function org-agenda-span-to-ndays "org-agenda")
-(declare-function my/calendar-gregorian-to-org-string "my-calendar")
+(declare-function my/calendar-gregorian-to-org-inactive "my-calendar")
 
 (defvar my/org-calendar-holiday--cache-key nil
   "(`org-starting-day' . `org-agenda-current-span').")
@@ -146,8 +146,8 @@ Return nil if point is not on a date."
                 (org-element-property :year-start timestamp))))))))
 
 ;;;###autoload
-(defun my/org-element-timestamp-print-human-readable-difference-in-days ()
-  "Print the difference between the Gregorian date at point and today.
+(defun my/org-element-timestamp-count-days ()
+  "Print the number of days between the Gregorian date at point and today.
 
 Do nothing if there is no Gregorian date at point.
 Always return nil."
@@ -157,14 +157,33 @@ Always return nil."
               (date-abs (calendar-absolute-from-gregorian date))
               (today-abs (calendar-absolute-from-gregorian today))
               (difference (- date-abs today-abs))
-              (formatted-date (my/calendar-gregorian-to-org-string date)))
+              (date-str (my/calendar-gregorian-to-org-inactive date))
+              (today-str (my/calendar-gregorian-to-org-inactive today)))
     (cond
      ((> difference 0)
-      (message "%d day(s) until %s" difference formatted-date))
+      (message "%-16s  %-16s
+%s--%s has %d days (inclusive)"
+               "Today"
+               "Point"
+               (propertize today-str 'face 'calendar-today)
+               (propertize date-str 'face 'dired-marked)
+               (1+ difference)))
      ((< difference 0)
-      (message "%d day(s) since %s" (abs difference) formatted-date))
+      (message "%-16s  %-16s
+%s--%s has %d days (inclusive)"
+               "Point"
+               "Today"
+               (propertize date-str 'face 'dired-marked)
+               (propertize today-str 'face 'calendar-today)
+               (1+ (abs difference))))
      (t
-      (message "Today is %s" formatted-date))))
+      (message "%-16s  %-16s
+%s--%s has %d days (inclusive)"
+               "Today"
+               "Point"
+               (propertize today-str 'face 'calendar-today)
+               (propertize date-str 'face 'dired-marked)
+               (1+ difference)))))
   nil)
 
 ;;;###autoload
