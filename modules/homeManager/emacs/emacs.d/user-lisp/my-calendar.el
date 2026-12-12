@@ -56,6 +56,16 @@ The return value is in UTC and no DTS is in effect."
   (format-time-string "%Y-%m-%d %a" (encode-time (my/calendar-gregorian-to-decode-time date)) t))
 
 ;;;###autoload
+(defun my/calendar-gregorian-to-org-active (date)
+  "Format Gregorian date DATE to a inactive Org timestamp string."
+  (format-time-string "<%Y-%m-%d %a>" (encode-time (my/calendar-gregorian-to-decode-time date)) t))
+
+;;;###autoload
+(defun my/calendar-gregorian-to-org-inactive (date)
+  "Format Gregorian date DATE to a inactive Org timestamp string."
+  (format-time-string "[%Y-%m-%d %a]" (encode-time (my/calendar-gregorian-to-decode-time date)) t))
+
+;;;###autoload
 (defun my/calendar-gregorian-iso8601-date-string (date)
   "Format Gregorian date DATE to a ISO8601 date string."
   (format-time-string "%Y-%m-%d" (encode-time (my/calendar-gregorian-to-decode-time date)) t))
@@ -161,14 +171,19 @@ Return nil if there is no mark."
   (interactive)
   (when-let* ((beg (car calendar-mark-ring))
               (end (calendar-cursor-to-date))
+              (beg-is-mark t)
               (days (my/calendar--count-days-region))
               (business-days (my/calendar--count-business-days-region)))
     (when (my/calendar-date< end beg)
-      (cl-rotatef beg end))
-    (let* ((beg-str (my/calendar-gregorian-to-org-string beg))
-           (end-str (my/calendar-gregorian-to-org-string end)))
-      (message "[%s]--[%s] has %d days (inclusive)
-[%s]--[%s] has %d business days (inclusive)"
+      (cl-rotatef beg end)
+      (setq beg-is-mark nil))
+    (let* ((beg-str (my/calendar-gregorian-to-org-inactive beg))
+           (end-str (my/calendar-gregorian-to-org-inactive end)))
+      (if beg-is-mark
+          (setq beg-str (propertize beg-str 'face 'dired-marked))
+        (setq end-str (propertize end-str 'face 'dired-marked)))
+      (message "%s--%s has %d days (inclusive)
+%s--%s has %d business days (inclusive)"
                beg-str
                end-str
                days
