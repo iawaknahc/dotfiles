@@ -241,3 +241,19 @@ update-trivial-packages:
     nix-update rime-cangjie --flake --version branch=master
     nix-update rime-cantonese --flake --version branch=main
     nix-update emacs-ecard --flake --version branch=main
+
+# Generate a Rime directory for uploading to 倉輸入法 or 元書輸入法
+prepare-rime-directory:
+    rsync \
+    --archive \
+    --checksum \
+    --delete \
+    --delete-excluded \
+    --copy-links \
+    --exclude "*.userdb/" \
+    --exclude .DS_Store \
+    --exclude build/ \
+    --exclude installation.yaml \
+    --exclude sync/ \
+    ~/Library/Rime/ \
+    ./runtime/
