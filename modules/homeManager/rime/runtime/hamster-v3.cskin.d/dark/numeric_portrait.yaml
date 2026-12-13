@@ -1,0 +1,389 @@
+preeditHeight: 0
+preeditStyle: {}
+
+toolbarHeight: 40
+toolbarStyle: {}
+toolbarLayout: []
+
+horizontalCandidatesStyle: {}
+horizontalCandidatesLayout:
+- HStack:
+    subviews:
+    - Cell: horizontalCandidates
+    - Cell: button_expand
+
+horizontalCandidates:
+  type: horizontalCandidates
+  candidateStyle: candidateCellStyle
+  insets: { top: 4, right: 6, bottom: 4, left: 6 }
+
+candidateCellStyle:
+  commentColor: "#FFFFFF"
+  commentFontSize: 14
+  highlightBackgroundColor: "#555456"
+  indexColor: "#FFFFFF"
+  indexFontSize: 12
+  preferredBackgroundColor: "#555456"
+  preferredCommentColor: "#FFFFFF"
+  preferredIndexColor: "#FFFFFF"
+  preferredTextColor: "#FFFFFF"
+  textColor: "#FFFFFF"
+  textFontSize: 20
+
+button_expand:
+  size: { width: 44 }
+  action: { shortcut: '#candidateFilterPanelToggle' }
+  foregroundStyle: button_foregroundStyle_expand
+
+button_foregroundStyle_expand:
+  buttonStyleType: systemImage
+  fontSize: 20
+  highlightColor: '#FFFFFF'
+  normalColor: '#FFFFFF'
+  systemImageName: chevron.forward
+
+keyboardHeight: 216
+keyboardStyle:
+  insets: { left: 4, right: 4 }
+keyboardLayout:
+- HStack:
+    subviews:
+    - Cell: button_1
+    - Cell: button_2
+    - Cell: button_3
+    - Cell: button_4
+    - Cell: button_5
+    - Cell: button_6
+    - Cell: button_7
+    - Cell: button_8
+    - Cell: button_9
+    - Cell: button_0
+- HStack:
+    subviews:
+    - Cell: button_hyphen
+    - Cell: button_slash
+    - Cell: button_fullwidth_colon
+    - Cell: button_fullwidth_semicolon
+    - Cell: button_fullwidth_left_parenthesis
+    - Cell: button_fullwidth_right_parenthesis
+    - Cell: button_dollar
+    - Cell: button_at
+    - Cell: button_left_corner_bracket
+    - Cell: button_right_corner_bracket
+- HStack:
+    subviews:
+    - Cell: button_symbolic_keyboard
+    - Cell: button_ideographic_full_stop
+    - Cell: button_fullwidth_comma
+    - Cell: button_ideographic_comma
+    - Cell: button_fullwidth_question_mark
+    - Cell: button_fullwidth_exclamation_mark
+    - Cell: button_full_stop
+    - Cell: button_backspace
+- HStack:
+    subviews:
+    - Cell: button_pinyin_keyboard
+    - Cell: button_space
+    - Cell: button_alphabetic_keyboard
+    - Cell: button_return
+
+button_backgroundStyle:
+  buttonStyleType: geometry
+  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  cornerRadius: 8.5
+  normalColor: "#555456"
+  highlightColor: "#767676"
+
+button_backgroundStyle_blue:
+  buttonStyleType: geometry
+  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  cornerRadius: 8.5
+  normalColor: "#0279FE"
+  highlightColor: "#555456"
+
+button_backgroundStyle_blue_disabled:
+  buttonStyleType: geometry
+  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  cornerRadius: 8.5
+  normalColor: "#868688"
+  highlightColor: "#868688"
+
+button_foregroundStyle: &button_foregroundStyle
+  buttonStyleType: text
+  fontSize: 20
+  highlightColor: '#FFFFFF'
+  normalColor: '#FFFFFF'
+
+button_1:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_1
+  action: { character: "1" }
+button_foregroundStyle_1: { <<: *button_foregroundStyle, text: "1" }
+
+button_2:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_2
+  action: { character: "2" }
+button_foregroundStyle_2: { <<: *button_foregroundStyle, text: "2" }
+
+button_3:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_3
+  action: { character: "3" }
+button_foregroundStyle_3: { <<: *button_foregroundStyle, text: "3" }
+
+button_4:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_4
+  action: { character: "4" }
+button_foregroundStyle_4: { <<: *button_foregroundStyle, text: "4" }
+
+button_5:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_5
+  action: { character: "5" }
+button_foregroundStyle_5: { <<: *button_foregroundStyle, text: "5" }
+
+button_6:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_6
+  action: { character: "6" }
+button_foregroundStyle_6: { <<: *button_foregroundStyle, text: "6" }
+
+button_7:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_7
+  action: { character: "7" }
+button_foregroundStyle_7: { <<: *button_foregroundStyle, text: "7" }
+
+button_8:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_8
+  action: { character: "8" }
+button_foregroundStyle_8: { <<: *button_foregroundStyle, text: "8" }
+
+button_9:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_9
+  action: { character: "9" }
+button_foregroundStyle_9: { <<: *button_foregroundStyle, text: "9" }
+
+button_0:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_0
+  action: { character: "0" }
+button_foregroundStyle_0: { <<: *button_foregroundStyle, text: "0" }
+
+button_hyphen:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_hyphen
+  action: { symbol: "-" }
+button_foregroundStyle_hyphen: { <<: *button_foregroundStyle, text: "-" }
+
+button_slash:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_slash
+  action: { symbol: "/" }
+button_foregroundStyle_slash: { <<: *button_foregroundStyle, text: "/" }
+
+button_fullwidth_colon:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_fullwidth_colon
+  action: { symbol: "：" }
+button_foregroundStyle_fullwidth_colon: { <<: *button_foregroundStyle, text: "：" }
+
+button_fullwidth_semicolon:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_fullwidth_semicolon
+  action: { symbol: "；" }
+button_foregroundStyle_fullwidth_semicolon: { <<: *button_foregroundStyle, text: "；" }
+
+button_fullwidth_left_parenthesis:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_fullwidth_left_parenthesis
+  action: { symbol: "（" }
+button_foregroundStyle_fullwidth_left_parenthesis: { <<: *button_foregroundStyle, text: "（" }
+
+button_fullwidth_right_parenthesis:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_fullwidth_right_parenthesis
+  action: { symbol: "）" }
+button_foregroundStyle_fullwidth_right_parenthesis: { <<: *button_foregroundStyle, text: "）" }
+
+button_dollar:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_dollar
+  action: { symbol: "$" }
+button_foregroundStyle_dollar: { <<: *button_foregroundStyle, text: "$" }
+
+button_at:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_at
+  action: { symbol: "@" }
+button_foregroundStyle_at: { <<: *button_foregroundStyle, text: "@" }
+
+button_left_corner_bracket:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_left_corner_bracket
+  action: { symbol: "「" }
+button_foregroundStyle_left_corner_bracket: { <<: *button_foregroundStyle, text: "「" }
+
+button_right_corner_bracket:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_right_corner_bracket
+  action: { symbol: "」" }
+button_foregroundStyle_right_corner_bracket: { <<: *button_foregroundStyle, text: "」" }
+
+button_symbolic_keyboard:
+  size: { width: "225/1125" }
+  bounds: { alignment: "left", width: "168.75/225"}
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_symbolic_keyboard
+  action: { keyboardType: "numeric_symbolic" }
+button_foregroundStyle_symbolic_keyboard:
+  buttonStyleType: text
+  fontSize: 16
+  highlightColor: "#FFFFFF"
+  normalColor: "#FFFFFF"
+  text: "#+="
+
+button_ideographic_full_stop:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_ideographic_full_stop
+  action: { symbol: "。" }
+button_foregroundStyle_ideographic_full_stop: { <<: *button_foregroundStyle, text: "。" }
+
+button_fullwidth_comma:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_fullwidth_comma
+  action: { symbol: "，" }
+button_foregroundStyle_fullwidth_comma: { <<: *button_foregroundStyle, text: "，" }
+
+button_ideographic_comma:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_ideographic_comma
+  action: { symbol: "、" }
+button_foregroundStyle_ideographic_comma: { <<: *button_foregroundStyle, text: "、" }
+
+button_fullwidth_question_mark:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_fullwidth_question_mark
+  action: { symbol: "？" }
+button_foregroundStyle_fullwidth_question_mark: { <<: *button_foregroundStyle, text: "？" }
+
+button_fullwidth_exclamation_mark:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_fullwidth_exclamation_mark
+  action: { symbol: "！" }
+button_foregroundStyle_fullwidth_exclamation_mark: { <<: *button_foregroundStyle, text: "！" }
+
+button_full_stop:
+  size: { width: "112.5/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_full_stop
+  action: { symbol: "." }
+button_foregroundStyle_full_stop: { <<: *button_foregroundStyle, text: "." }
+
+button_backspace:
+  size: { width: "225/1125" }
+  bounds: { alignment: "right", width: "168.75/225"}
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_backspace
+  action: backspace
+  repeatAction: backspace
+button_foregroundStyle_backspace:
+  buttonStyleType: systemImage
+  fontSize: 20
+  normalColor: "#FFFFFF"
+  systemImageName: delete.left
+  highlightColor: "#FFFFFF"
+  highlightSystemImageName: delete.left.fill
+
+button_space:
+  action: space
+  backgroundStyle: button_backgroundStyle
+
+button_return:
+  size: { width: "168.75/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_return
+  states:
+  - when:
+      returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    backgroundStyle: button_backgroundStyle_blue
+    foregroundStyle: button_foregroundStyle_return_blue
+  - when:
+      returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      returnKeyEnabled: false
+    disabled: true
+    backgroundStyle: button_backgroundStyle_blue_disabled
+    foregroundStyle: button_foregroundStyle_return_blue_disabled
+  action: enter
+  repeatAction: enter
+button_foregroundStyle_return:
+  buttonStyleType: text
+  fontSize: 16
+  highlightColor: "#FFFFFF"
+  normalColor: "#FFFFFF"
+  text: "$returnKeyType"
+button_foregroundStyle_return_blue:
+  buttonStyleType: text
+  fontSize: 16
+  highlightColor: "#FFFFFF"
+  normalColor: "#FFFFFF"
+  text: "$returnKeyType"
+button_foregroundStyle_return_blue_disabled:
+  buttonStyleType: text
+  fontSize: 16
+  highlightColor: "#969698"
+  normalColor: "#969698"
+  text: "$returnKeyType"
+
+button_pinyin_keyboard:
+  size: { width: "168.75/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_pinyin_keyboard
+  action: { keyboardType: "pinyin" }
+button_foregroundStyle_pinyin_keyboard:
+  buttonStyleType: text
+  fontSize: 16
+  highlightColor: "#FFFFFF"
+  normalColor: "#FFFFFF"
+  text: "倉"
+
+button_alphabetic_keyboard:
+  size: { width: "168.75/1125" }
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_alphabetic_keyboard
+  action: { keyboardType: "alphabetic" }
+button_foregroundStyle_alphabetic_keyboard:
+  buttonStyleType: text
+  fontSize: 16
+  highlightColor: "#FFFFFF"
+  normalColor: "#FFFFFF"
+  text: "粵"

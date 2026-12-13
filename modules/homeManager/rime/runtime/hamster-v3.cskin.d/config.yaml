@@ -1,0 +1,27 @@
+schemaVersion: 2
+pinyin:
+  phone:
+    portrait: pinyin_portrait
+    landscape: pinyin_portrait
+alphabetic:
+  phone:
+    portrait: alphabetic_portrait
+    landscape: alphabetic_portrait
+numeric:
+  phone:
+    portrait: numeric_portrait
+    landscape: numeric_portrait
+symbolic:
+  phone:
+    portrait: symbolic_portrait
+    landscape: symbolic_portrait
+# The built-in keyboard types include "pinyin", "alphabetic", "numeric", "symbolic", and "numberPad".
+# 設定 -> 輸入行為 -> 返回主鍵盤 applies to all keyboard types except "symbolic".
+# This means pressing any keys in "symbolic" keyboard always return to "pinyin".
+# We do not want that behavior.
+# So we duplicate "symbolic" as "numeric_symbolic".
+# The intended behavior is that pressing any keys in any keyboard will not switch keyboard type.
+numeric_symbolic:
+  phone:
+    portrait: symbolic_portrait
+    landscape: symbolic_portrait
