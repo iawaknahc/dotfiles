@@ -5,6 +5,11 @@
   programs.ghostty.installBatSyntax = false;
   programs.ghostty.installVimSyntax = false;
 
+  # Install the terminfo to ~/.terminfo so that Emacs.app can read it.
+  # This is necessary if we want to run `emacsclient -t` in Ghostty.
+  home.file.".terminfo/78/xterm-ghostty".source =
+    "${config.programs.ghostty.package.terminfo}/share/terminfo/78/xterm-ghostty";
+
   # Ghostty sets MANPATH.
   # See https://github.com/ghostty-org/ghostty/blob/v1.3.1/src/termio/Exec.zig#L722
   # But the explicit setting of MANPATH is problematic.
