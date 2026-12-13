@@ -6,18 +6,25 @@ local FTSIndex = require("my_full_text_search")
 local UnicodeCodepointIndex = require("my_unicode_codepoint_index")
 
 -- Get the path to the Rime user directory.
--- Tested it works on macOS and Hamster.
+-- Tested it works on macOS, Hamster, Hamster v3.
 ---@return string|nil
 local function get_rime_home()
-  ---@type string|nil
-  local home = nil
   for path in string.gmatch(package.path, "([^;]+)") do
-    local suffix = "/Rime/lua/?.lua"
-    if string.sub(path, -#suffix) == suffix then
-      home = string.sub(path, 1, -#suffix - 1) .. "/Rime"
+    local macos_or_hamster_suffix = "/Rime/lua/?.lua"
+    if string.sub(path, -#macos_or_hamster_suffix) == macos_or_hamster_suffix then
+      return string.sub(path, 1, -#macos_or_hamster_suffix - 1) .. "/Rime"
+    end
+
+    local hamster_v3_substring = "/RimeUserData/"
+    local hamster_v3_suffix = "/lua/?/init.lua"
+    if string.find(path, hamster_v3_substring) then
+      if string.sub(path, -#hamster_v3_suffix) == hamster_v3_suffix then
+        return string.sub(path, 1, -#hamster_v3_suffix - 1)
+      end
     end
   end
-  return home
+
+  return nil
 end
 
 ---@param str string
