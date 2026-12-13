@@ -11,8 +11,6 @@
      (list (read-string (format-prompt "Info apropos" sym) nil nil sym))))
   (info-apropos s))
 
-(keymap-global-set "C-c i" #'my/info-apropos)
-
 ;; Make all Info manuals installed in the Nix profile available in Emacs.
 (with-eval-after-load 'info
   (add-to-list 'Info-directory-list "~/.nix-profile/share/info"))

@@ -85,22 +85,17 @@ Apply F with ARGS."
 ;; Since C-u does not scroll,
 ;; C-d should not scroll.
 (setopt evil-want-C-d-scroll nil)
-;; We will rebind `evil-jump-forward' below.
-;; Thus, the default binding can be reset.
+
+;; C-i and TAB is the same thing.
+;; TAB is `org-cycle', `outline-cycle', `indent-for-tab-command', etc.
+;; So TAB is better left unbound by evil-mode.
 (setopt evil-want-C-i-jump nil)
+(keymap-set evil-motion-state-map "C-c i" #'evil-jump-forward)
+
 ;; This matches the behavior of Neovim.
 (setopt evil-want-Y-yank-to-eol t)
 ;; Make CTRL-r work.
 (setopt evil-undo-system 'undo-redo)
-
-;; Rebind `evil-jump-forward' to `<control-i>'.
-;; This only makes sense if the physical control-i and the physical tab are made separate,
-;; otherwise, it is a no-op because `<tab>' is mapped to `[9]' in `function-key-map'.
-;; The separation is done in `init-keymap.el'.
-;; The motivation of this rebinding is to reserve TAB for org-mode `org-cycle'.
-;; In addition, it is very nice to have `<control-i>' to jump forward, and
-;; `C-o' to jump backward.
-(keymap-set evil-motion-state-map "<control-i>" #'evil-jump-forward)
 
 ;; I do not use `evil-scroll-page-down' or `evil-scroll-page-up',
 ;; so replace their bindings to scroll half page.

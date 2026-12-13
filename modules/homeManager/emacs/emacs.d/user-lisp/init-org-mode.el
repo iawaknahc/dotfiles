@@ -235,8 +235,7 @@
 (keymap-global-set "C-c C-o" #'org-open-at-point-global)
 (with-eval-after-load 'org
   ;; The default "C-c C-x C-t" is too long.
-  (keymap-set org-mode-map "C-c t" #'org-toggle-timestamp-overlays)
-  (keymap-set org-mode-map "C-c C-x <control-i>" #'org-clock-in))
+  (keymap-set org-mode-map "C-c t" #'org-toggle-timestamp-overlays))
 
 
 ;;;; Agenda
