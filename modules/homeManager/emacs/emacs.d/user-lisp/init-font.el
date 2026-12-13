@@ -166,41 +166,45 @@ Last updated for Unicode 18.0.0")
         ("Apple Color Emoji" . 0.94117647)))
 
 ;; Assign the faces to their fontsets.
-(set-face-attribute
- 'default
- nil
- :font "fontset-default"
- ;; :fontset is an undocumented feature.
- :fontset "fontset-default"
- :height 130
- ;; Emacs does not support per-font normal and bold weight selection.
- ;; So we pick use the weight of the latin font as the main weight.
- :weight 'light)
-(set-face-attribute
- 'variable-pitch
- nil
- :font "fontset-proportional"
- ;; :fontset is an undocumented feature.
- :fontset "fontset-proportional"
- :height 160
- :weight 'regular)
-;; Make face `fixed-pitch' inherit face `default'.
-;; Themes like Modus expect `fixed-pitch' to be configured by the user.
-(set-face-attribute
- 'fixed-pitch
- nil
- :family 'unspecified
- :inherit 'default)
-(set-face-attribute
- 'fixed-pitch-serif
- nil
- :font "fontset-serif"
- ;; :fontset is an undocumented feature.
- :fontset "fontset-serif"
- :width 'unspecified
- :height 'unspecified
- :weight 'unspecified
- :slant 'unspecified)
+;; `emacs -nw` will fail if `set-face-attribute' is called with
+;; :font or :fontset.
+;; So we only run the assignments in GUI.
+(when (display-graphic-p)
+  (set-face-attribute
+   'default
+   nil
+   :font "fontset-default"
+   ;; :fontset is an undocumented feature.
+   :fontset "fontset-default"
+   :height 130
+   ;; Emacs does not support per-font normal and bold weight selection.
+   ;; So we pick use the weight of the latin font as the main weight.
+   :weight 'light)
+  (set-face-attribute
+   'variable-pitch
+   nil
+   :font "fontset-proportional"
+   ;; :fontset is an undocumented feature.
+   :fontset "fontset-proportional"
+   :height 160
+   :weight 'regular)
+  ;; Make face `fixed-pitch' inherit face `default'.
+  ;; Themes like Modus expect `fixed-pitch' to be configured by the user.
+  (set-face-attribute
+   'fixed-pitch
+   nil
+   :family 'unspecified
+   :inherit 'default)
+  (set-face-attribute
+   'fixed-pitch-serif
+   nil
+   :font "fontset-serif"
+   ;; :fontset is an undocumented feature.
+   :fontset "fontset-serif"
+   :width 'unspecified
+   :height 'unspecified
+   :weight 'unspecified
+   :slant 'unspecified))
 
 (provide 'init-font)
 ;;; init-font.el ends here
