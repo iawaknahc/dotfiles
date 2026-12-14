@@ -8,6 +8,7 @@
 (declare-function diff-hl-margin-mode "diff-hl-margin")
 (declare-function diff-hl-update "diff-hl")
 (declare-function global-diff-hl-mode "diff-hl")
+(declare-function diff-hl-dired-mode "diff-hl-dired")
 
 (setq diff-hl-flydiff-delay 0.1)
 
@@ -15,6 +16,8 @@
 (add-hook 'after-init-hook #'diff-hl-flydiff-mode)
 ;; Use margin instead of fringe
 (add-hook 'after-init-hook #'diff-hl-margin-mode)
+;; Enable diff-hl in Dired buffers.
+(add-hook 'dired-mode-hook #'diff-hl-dired-mode)
 
 (with-eval-after-load 'magit
   (add-hook 'magit-post-refresh-hook #'diff-hl-magit-post-refresh))
