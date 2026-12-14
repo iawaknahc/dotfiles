@@ -39,23 +39,26 @@
 (with-eval-after-load 'eglot
   (add-hook 'eglot-managed-mode-hook #'my/eglot-managed-mode-hook))
 
-(cl-defun my/eglot-rass (&key logic-class primary-contact secondary-contacts exclude-harper exclude-typos extra)
-  "Generate a contact.
+(defun my/eglot-rass--resolve (contact interactive project)
+  "Resolve CONTACT into a list of strings.
 
-LOGIC-CLASS should either be nil, or
-a string of the qualified class name of the logic class.
-If it is nil, no --logic-class flag is passed to rass.
+CONTACT is either a list of strings, or a function that returns one.
+The function is called like `eglot' calls a function in
+`eglot-server-programs': with INTERACTIVE, and also with PROJECT
+if it accepts two arguments."
+  (let* ((resolved (if (functionp contact)
+                       (pcase (cdr (func-arity contact))
+                         (1 (funcall contact interactive))
+                         (_ (funcall contact interactive project)))
+                     contact)))
+    (unless (and (consp resolved) (seq-every-p #'stringp resolved))
+      (error "Expected a non-empty list of strings, but got %S from %S" resolved contact))
+    resolved))
 
-PRIMARY-CONTACT should be a list of strings.
-
-SECONDARY-CONTACTS should be a list of lists of strings.
-They are placed after PRIMARY-CONTACT, and before harper-ls and typos-lsp.
-
-If EXCLUDE-HARPER is non-nil, harper-ls is not included.
-
-If EXCLUDE-TYPOS is non-nil, typos-lsp is not included.
-
-If EXTRA is non-nil, it will be appended to the end of the contact."
+(cl-defun my/eglot-rass--build (&key logic-class primary-contact secondary-contacts exclude-harper exclude-typos extra)
+  "Build the rass contact from lists of strings.
+See `my/eglot-rass' for LOGIC-CLASS, PRIMARY-CONTACT, SECONDARY-CONTACTS,
+EXCLUDE-HARPER, EXCLUDE-TYPOS and EXTRA."
   (let* ((contact (list "rass")))
     (when logic-class
       (setq contact (append contact (list "--logic-class" logic-class))))
@@ -70,6 +73,50 @@ If EXTRA is non-nil, it will be appended to the end of the contact."
       (setq contact (append contact extra nil)))
     contact))
 
+(cl-defun my/eglot-rass (&key logic-class primary-contact secondary-contacts exclude-harper exclude-typos extra)
+  "Generate a contact.
+
+LOGIC-CLASS should either be nil, or
+a string of the qualified class name of the logic class.
+If it is nil, no --logic-class flag is passed to rass.
+
+PRIMARY-CONTACT should be a list of strings,
+or a function that returns a list of strings.
+The function takes the arguments of a function in `eglot-server-programs'.
+
+SECONDARY-CONTACTS should be a list.
+Each element takes the same form as PRIMARY-CONTACT.
+They are placed after PRIMARY-CONTACT, and before harper-ls and typos-lsp.
+
+If EXCLUDE-HARPER is non-nil, harper-ls is not included.
+
+If EXCLUDE-TYPOS is non-nil, typos-lsp is not included.
+
+If EXTRA is non-nil, it will be appended to the end of the contact.
+
+If PRIMARY-CONTACT or any of SECONDARY-CONTACTS is a function,
+return a function that `eglot-server-programs' accepts.
+Otherwise, return a list."
+  (if (or (functionp primary-contact)
+          (seq-some #'functionp secondary-contacts))
+      (lambda (interactive project)
+        (my/eglot-rass
+         :logic-class logic-class
+         :primary-contact (my/eglot-rass--resolve primary-contact interactive project)
+         :secondary-contacts (seq-map (lambda (contact)
+                                        (my/eglot-rass--resolve contact interactive project))
+                                      secondary-contacts)
+         :exclude-harper exclude-harper
+         :exclude-typos exclude-typos
+         :extra extra))
+    (my/eglot-rass--build
+     :logic-class logic-class
+     :primary-contact primary-contact
+     :secondary-contacts secondary-contacts
+     :exclude-harper exclude-harper
+     :exclude-typos exclude-typos
+     :extra extra)))
+
 (defun my/eglot-beancount-language-server-contact (_interactive project)
   "Return a configuration for PROJECT."
   (let* (init-options)
@@ -80,11 +127,30 @@ If EXTRA is non-nil, it will be appended to the end of the contact."
       (setq init-options `(:initializationOptions (:journal_file ,main))))
     (my/eglot-rass :primary-contact '("beancount-language-server" "--stdio") :exclude-harper t :extra init-options)))
 
+(defun my/eglot-jdtls-contact (_interactive project)
+  "Return a jdtls command with a -data workspace unique to PROJECT.
+
+jdtls needs a writable workspace directory, which is locked by
+the running instance.
+Without -data, the jdtls launcher derives the workspace from
+the basename of the working directory,
+so two projects with the same directory name share one workspace.
+Here the workspace is derived from the full path of the project root."
+  (unless project
+    (error "Cannot derive a jdtls workspace without a project"))
+  (let* ((root (directory-file-name (expand-file-name (project-root project))))
+         ;; The same cache directory as the jdtls launcher uses by default.
+         (cache-dir (if (eq system-type 'darwin) "~/Library/Caches/jdtls" "~/.cache/jdtls"))
+         (data (expand-file-name (concat "jdtls-" (secure-hash 'sha1 root)) cache-dir)))
+    (list "jdtls" "-data" data)))
+
 (defconst my/eglot-configurations
   `(
     (:major-modes
      (lua-ts-mode)
-     :contact ,(my/eglot-rass :logic-class "my_rass.common.HarperLogicClass" :primary-contact '("emmylua_ls"))
+     :contact ,(my/eglot-rass
+                :logic-class "my_rass.common.HarperLogicClass"
+                :primary-contact '("emmylua_ls"))
      :root-markers (".emmyrc.json"))
     (:major-modes
      (beancount-ts-mode)
@@ -92,20 +158,27 @@ If EXTRA is non-nil, it will be appended to the end of the contact."
      :eglot-stay-out-of (imenu))
     (:major-modes
      (go-ts-mode)
-     :contact ,(my/eglot-rass :logic-class "my_rass.common.HarperLogicClass" :primary-contact '("gopls"))
+     :contact ,(my/eglot-rass
+                :logic-class "my_rass.common.HarperLogicClass"
+                :primary-contact '("gopls"))
      :format-buffer-in-before-save-hook t)
     (:major-modes
      (python-ts-mode)
-     :contact ,(my/eglot-rass :logic-class "my_rass.common.HarperLogicClass"
-                              :primary-contact '("pyrefly" "lsp")
-                              :secondary-contacts '(("ty" "server") ("ruff" "server"))))
+     :contact ,(my/eglot-rass
+                :logic-class "my_rass.common.HarperLogicClass"
+                :primary-contact '("pyrefly" "lsp")
+                :secondary-contacts '(("ty" "server") ("ruff" "server"))))
     (:major-modes
      (fish-mode)
-     :contact ,(my/eglot-rass :primary-contact '("fish-lsp" "start") :exclude-harper t)
+     :contact ,(my/eglot-rass
+                :primary-contact '("fish-lsp" "start")
+                :exclude-harper t)
      :format-buffer-in-before-save-hook t)
     (:major-modes
      (nushell-ts-mode)
-     :contact ,(my/eglot-rass :primary-contact '("nu" "--lsp") :exclude-harper t))
+     :contact ,(my/eglot-rass
+                :primary-contact '("nu" "--lsp")
+                :exclude-harper t))
     (:major-modes
      (typescript-ts-mode js-ts-mode)
      ;; tsc supports pull diagnostics only.
@@ -117,8 +190,9 @@ If EXTRA is non-nil, it will be appended to the end of the contact."
      :contact ("tsc" "--lsp" "--stdio"))
     (:major-modes
      (html-ts-mode mhtml-ts-mode)
-     :contact ,(my/eglot-rass :logic-class "my_rass.common.HarperLogicClass"
-                              :primary-contact '("vscode-html-language-server" "--stdio")))
+     :contact ,(my/eglot-rass
+                :logic-class "my_rass.common.HarperLogicClass"
+                :primary-contact '("vscode-html-language-server" "--stdio")))
     (:major-modes
      (nix-ts-mode)
      ;; We no longer use https://github.com/oxalica/nil because
@@ -139,8 +213,52 @@ If EXTRA is non-nil, it will be appended to the end of the contact."
      ;; 5. It was observed that Eglot exited in Emacs.
      ;;
      ;; By not using nil, the problem was worked around.
-     :contact ,(my/eglot-rass :logic-class "my_rass.common.NixdLogicClass" :primary-contact '("nixd"))
-     :format-buffer-in-before-save-hook t))
+     :contact ,(my/eglot-rass
+                :logic-class "my_rass.common.NixdLogicClass"
+                :primary-contact '("nixd"))
+     :format-buffer-in-before-save-hook t)
+    (:major-modes
+     (rust-ts-mode)
+     :contact ,(my/eglot-rass
+                :logic-class "my_rass.common.HarperLogicClass"
+                :primary-contact '("rust-analyzer"))
+     :format-buffer-in-before-save-hook t)
+    (:major-modes
+     (java-ts-mode)
+     :contact ,(my/eglot-rass
+                :logic-class "my_rass.common.HarperLogicClass"
+                :primary-contact #'my/eglot-jdtls-contact))
+    (:major-modes
+     (zig-ts-mode)
+     :contact ,(my/eglot-rass
+                :logic-class "my_rass.common.HarperLogicClass"
+                :primary-contact '("zls"))
+     :format-buffer-in-before-save-hook t)
+    (:major-modes
+     (toml-ts-mode)
+     :contact ,(my/eglot-rass
+                :logic-class "my_rass.common.HarperLogicClass"
+                :primary-contact '("taplo" "lsp" "stdio")))
+    (:major-modes
+     (fennel-mode)
+     :contact ,(my/eglot-rass
+                :primary-contact '("fennel-ls")
+                :exclude-harper t))
+    (:major-modes
+     (yaml-ts-mode)
+     :contact ,(my/eglot-rass
+                :primary-contact '("yaml-language-server" "--stdio")
+                :exclude-harper t))
+    (:major-modes
+     (json-ts-mode)
+     :contact ,(my/eglot-rass
+                :primary-contact '("vscode-json-language-server" "--stdio")
+                :exclude-harper t))
+    (:major-modes
+     (css-ts-mode)
+     :contact ,(my/eglot-rass
+                :primary-contact '("vscode-css-language-server" "--stdio")
+                :exclude-harper t)))
   "A list of configurations.
 
 Each configuration is a plist with the following properties:
