@@ -15,14 +15,13 @@ list-tracked *fd_arguments:
 # Clean up any generated files
 clean:
     rm -rf ./node_modules/
-    rm -f ./modules/homeManager/neovim/config/nvim/.emmyrc.json
 
 # Run `npm install`
 npm-install:
     npm install
 
 # Run necessary recipes.
-setup: clean generate-emmyrc-json npm-install
+setup: clean npm-install
 
 # Run all checkers. Pyright and Basedpyright are not run because they are not turned on in Neovim.
 check: harper typos codespell test elisp-checkdoc emacs-byte-compile shellcheck stylua-check ruff-check shfmt-check ruff-format-check nufmt-check pyrefly ty tsc-check
@@ -158,10 +157,6 @@ emacs-byte-compile:
           --eval '(setq byte-compile-dest-file-function (lambda (_) (make-temp-file "emacs-byte-compile-")))' \
           --eval '(setq byte-compile-error-on-warn t)' \
           --funcall batch-byte-compile
-
-# Generate `./modules/homeManager/neovim/config/nvim/.emmyrc.json`
-generate-emmyrc-json:
-    ./modules/homeManager/neovim/config/nvim/emmyrc.py
 
 # Update `flake.lock` without touching `android-nixpkgs`
 flake-update:
