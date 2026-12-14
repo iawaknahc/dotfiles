@@ -6,6 +6,7 @@
 (defvar outline-minor-mode-highlight)
 (defvar outline-minor-mode-map)
 (defvar outline-minor-mode-use-buttons)
+(defvar outline-blank-line)
 (declare-function outline-demote "outline")
 (declare-function outline-move-subtree-down "outline")
 (declare-function outline-move-subtree-up "outline")
@@ -22,6 +23,12 @@
 (setq outline-minor-mode-highlight nil)
 ;; Show an indicator on Outline headings.
 (setq outline-minor-mode-use-buttons 'in-margins)
+;; Leave the blank line before the next heading visible when folding.
+;; Otherwise the fold ends at that blank line's beginning, and margin
+;; indicators of overlays there (e.g. diff-hl) show on the folded heading's line,
+;; breaking the assumption that diff-hl should only occupy at most 1 column
+;; in the left margin.
+(setq outline-blank-line t)
 
 ;; Muscle memory from org-mode.
 (with-eval-after-load 'outline
