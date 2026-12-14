@@ -268,11 +268,28 @@ Here the workspace is derived from the full path of the project root."
      (css-ts-mode)
      :contact ,(my/eglot-rass
                 :primary-contact '("vscode-css-language-server" "--stdio")
+                :exclude-harper t))
+    (:major-modes
+     (markdown-ts-mode)
+     ;; There is no language server for prose, so harper-ls is the primary.
+     :contact ,(my/eglot-rass
+                :logic-class "my_rass.common.HarperLogicClass"
+                :primary-contact '("harper-ls" "--stdio")
+                :exclude-harper t))
+    (:major-modes
+     ;; Git commit messages. See `git-commit-major-mode' in init-magit.el.
+     ;; harper-ls has a dedicated language ID "gitcommit" for commit messages,
+     ;; for example, the comment lines are not checked.
+     ((git-commit-elisp-text-mode :language-id "gitcommit"))
+     :contact ,(my/eglot-rass
+                :logic-class "my_rass.common.HarperLogicClass"
+                :primary-contact '("harper-ls" "--stdio")
                 :exclude-harper t)))
   "A list of configurations.
 
 Each configuration is a plist with the following properties:
-- :major-modes a list of major modes.
+- :major-modes a list.  Each element is either a major mode,
+  or a list (MODE :language-id ID), as in `eglot-server-programs'.
 - :contact See `eglot-server-programs'.
 - :root-markers a list of root markers.
 - :eglot-stay-out-of `eglot-stay-out-of' to be set as buffer-local variable.
@@ -280,6 +297,11 @@ Each configuration is a plist with the following properties:
   in `before-save-hook'.
 
 :major-modes and :contact are required, others are optional.")
+
+(defun my/eglot--mode-symbol (spec)
+  "Return the major mode of SPEC, an element of :major-modes.
+SPEC is either a major mode, or a list (MODE :language-id ID)."
+  (if (consp spec) (car spec) spec))
 
 (setq eglot-server-programs nil)
 (dolist (plist my/eglot-configurations)
@@ -291,8 +313,8 @@ Each configuration is a plist with the following properties:
     ;; Teach eglot how to launch the LSP server.
     (push (cons major-modes contact) eglot-server-programs)
 
-    (dolist (major-mode major-modes)
-      (let* ((major-mode-hook (intern (format "%S-hook" major-mode))))
+    (dolist (spec major-modes)
+      (let* ((major-mode-hook (intern (format "%S-hook" (my/eglot--mode-symbol spec)))))
         (add-hook major-mode-hook (lambda ()
                                     ;; Respect :eglot-stay-out-of
                                     (when stay-out-of
@@ -315,7 +337,7 @@ The root markers are defined in `my/eglot-configurations'."
               (markers (plist-get (seq-find
                                    (lambda (plist)
                                      (let* ((major-modes (plist-get plist :major-modes)))
-                                       (derived-mode-p major-modes)))
+                                       (derived-mode-p (seq-map #'my/eglot--mode-symbol major-modes))))
                                    my/eglot-configurations)
                                   :root-markers))
               ;; Search upward from DIR to find a directory containing one of the markers.

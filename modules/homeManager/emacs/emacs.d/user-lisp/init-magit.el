@@ -2,8 +2,17 @@
 ;;; Commentary:
 ;;; Code:
 
+(defvar git-commit-major-mode)
 (declare-function git-commit-collapse-diff "git-commit")
+(declare-function git-commit-elisp-text-mode "git-commit")
 (declare-function git-commit-setup-capf "git-commit")
+
+;; Edit commit messages in a major mode that no other mode derives from,
+;; so that Eglot can start harper-ls for commit messages only.
+;; With the default `text-mode', the server would also take over every other
+;; `text-mode' derivative in the project, such as `yaml-ts-mode'.
+;; See init-eglot.el.
+(setq git-commit-major-mode #'git-commit-elisp-text-mode)
 
 (with-eval-after-load 'git-commit
   ;; Since Magit 4.6.0, the diff in gitcommit is folded by Magit by default.
