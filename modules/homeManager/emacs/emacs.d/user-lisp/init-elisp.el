@@ -21,6 +21,23 @@
 
 (add-hook 'emacs-lisp-mode-hook #'my/elisp-eldoc-configure-eldoc-documentation-functions)
 
+;;;; Outline
+;; FIXME: Revisit Elisp outline in Emacs 32.
+(defun my/elisp-outline-level ()
+  "See `my/elisp-outline-configure'."
+  (- (match-end 1) (match-beginning 1)))
+
+(defun my/elisp-outline-configure ()
+  "Set `outline-regexp', variable `outline-level', `outline-search-function'.
+
+Inspired by https://github.com/emacs-mirror/emacs/commit/f03523c1eb3c2e886e1c9e15e93bfb378f216333"
+  (setq-local outline-regexp (rx (or
+                                  (seq ";;; " (group-n 1 (+ "*")))
+                                  (seq ";;" (group-n 1 (+ ";")) " " (not (any " \t\n"))))))
+  (setq-local outline-level #'my/elisp-outline-level)
+  (setq-local outline-search-function nil))
+(add-hook 'emacs-lisp-mode-hook #'my/elisp-outline-configure)
+
 ;;;; Completions
 (defun my/elisp-completion-at-point-annotation-function (candidate)
   "Annotation function for `elisp-completion-at-point'.
