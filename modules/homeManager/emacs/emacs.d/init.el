@@ -95,6 +95,7 @@
 (require 'init-backup-files)
 (require 'init-interlocking)
 (require 'init-macos)
+(require 'init-xterm)
 (require 'init-bell)
 (require 'init-tool-bar-mode)
 (require 'init-startup-screen)
@@ -146,8 +147,6 @@
 (require 'init-mwheel)
 (require 'init-re-builder)
 (require 'init-kill-ring)
-
-;; Configure Elisp
 (require 'init-elisp)
 
 ;; Configure folding
