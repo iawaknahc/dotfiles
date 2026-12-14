@@ -3,7 +3,9 @@
 ;;; Code:
 
 (defvar outline-minor-mode-cycle)
+(defvar outline-minor-mode-highlight)
 (defvar outline-minor-mode-map)
+(defvar outline-minor-mode-use-buttons)
 (declare-function outline-demote "outline")
 (declare-function outline-move-subtree-down "outline")
 (declare-function outline-move-subtree-up "outline")
@@ -11,6 +13,15 @@
 
 ;; Bind TAB and <backtab> in `outline-minor-mode-cycle-map'.
 (setq outline-minor-mode-cycle t)
+;; The possible values are nil, t, append, and override.
+;; In a Elisp buffer,
+;; - override will override the major mode font lock, so it is bad.
+;; - append will highlight all defuns, so it is bad.
+;; - t will have no effect because the major mode font lock is in effect.
+;; So the only sensible value is nil, which is also the default.
+(setq outline-minor-mode-highlight nil)
+;; Show an indicator on Outline headings.
+(setq outline-minor-mode-use-buttons 'in-margins)
 
 ;; Muscle memory from org-mode.
 (with-eval-after-load 'outline
