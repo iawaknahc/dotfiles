@@ -4,6 +4,7 @@
 
 (defvar flymake-autoresize-margins)
 (defvar flymake-indicator-type)
+(defvar flymake-margin-indicator-position)
 (defvar flymake-margin-indicators-string)
 (defvar flymake-show-diagnostics-at-end-of-line)
 (defvar flymake-suppress-zero-counters)
@@ -17,8 +18,9 @@
 (add-hook 'prog-mode-hook #'flymake-mode)
 (add-hook 'text-mode-hook #'flymake-mode)
 
-;; Use margin instead of fringe.
+;; Use the left margin instead of fringe.
 (setq flymake-indicator-type 'margins)
+(setq flymake-margin-indicator-position 'left-margin)
 ;; This variable is for flymake-margin-indicators-string.
 ;; It does not consider existing things in the margin.
 (setq flymake-autoresize-margins nil)
