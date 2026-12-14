@@ -12,7 +12,7 @@
   },
   "workspace": {
     "library": [
-      "$VIMRUNTIME",
+      "~/.nix-profile/share/nvim/runtime",
       "~/.local/share/nvim/site/pack/hm/opt/",
       "~/.local/share/nvim/site/pack/hm/start/"
     ]
