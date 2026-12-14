@@ -7,6 +7,7 @@
 ;; Collapse minor modes that do not report additional information in the mode line.
 (setq mode-line-collapse-minor-modes '(apheleia-mode
                                        auto-revert-mode
+                                       dired-click-to-select-mode
                                        eldoc-mode
                                        flyspell-mode
                                        outline-minor-mode
