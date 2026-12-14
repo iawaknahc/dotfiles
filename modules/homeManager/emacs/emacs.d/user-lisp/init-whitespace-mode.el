@@ -57,14 +57,23 @@
         ;;big-indent
         ))
 
-;; cleanup means cleanup bogus whitespace when `whitespace-mode' is turned on.
+;; `cleanup' means cleanup bogus whitespace when `whitespace-mode' is turned on.
 ;; It is not included because the Git commit message buffer is in `text-mode'.
 ;; The buffer begins with an empty line.
-;; Having cleanup will strip the the empty line.
+;; Having cleanup will strip the empty line.
 ;;
-;; auto-cleanup means cleanup bogus whitespace when the buffer is written.
+;; `auto-cleanup' means cleanup bogus whitespace when the buffer is written.
 ;; It handles read-only buffers gracefully.
-(setq whitespace-action '(auto-cleanup))
+;; It is not included because `whitespace-cleanup' ignores syntax.
+;; Meaningful trailing whitespace would be stripped, for example:
+;; 1. The space in the "-- " signature in `message-mode'.
+;; 2. The trailing spaces in Org verse/example blocks.
+;; 3. The trailing spaces in multiline string literals in `prog-mode'.
+;;
+;; `report-on-bogus' is not included neither.
+;; It pops up a report window when composing an email ("-- "), or
+;; a Git commit (leading empty line).
+(setq whitespace-action nil)
 
 (provide 'init-whitespace-mode)
 ;;; init-whitespace-mode.el ends here
