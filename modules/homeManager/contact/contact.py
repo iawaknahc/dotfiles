@@ -448,7 +448,7 @@ _FILENAME_SAFE_CHARACTERS = frozenset(
 
 def encode_uid_to_filename_stem(uid: str) -> str:
     # Percent-encoding with % replaced by _.
-    encoded = []
+    encoded: list[str] = []
     for byte in uid.encode("utf-8"):
         char = chr(byte)
         if char in _FILENAME_SAFE_CHARACTERS:

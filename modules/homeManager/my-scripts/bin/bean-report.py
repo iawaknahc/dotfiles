@@ -271,14 +271,14 @@ class InputWithPeriodStartEnd:
                         start = datetime.date.today()
                         end = start + datetime.timedelta(days=1)
                     case (None, end_str):
-                        end = datetime.date.fromisoformat(cast(str, end_str))  # ty:ignore[redundant-cast]
+                        end = datetime.date.fromisoformat(end_str)
                         start = end + datetime.timedelta(days=-1)
                     case (start_str, None):
-                        start = datetime.date.fromisoformat(cast(str, start_str))  # ty:ignore[redundant-cast]
+                        start = datetime.date.fromisoformat(start_str)
                         end = start + datetime.timedelta(days=1)
                     case (start_str, end_str):
-                        start = datetime.date.fromisoformat(cast(str, start_str))  # ty:ignore[redundant-cast]
-                        end = datetime.date.fromisoformat(cast(str, end_str))  # ty:ignore[redundant-cast]
+                        start = datetime.date.fromisoformat(start_str)
+                        end = datetime.date.fromisoformat(end_str)
                         if start >= end:
                             raise ValueError("--start must be strictly less than --end")
                     case _:
@@ -300,7 +300,7 @@ class InputWithPeriodStartEnd:
                         end = start + datetime.timedelta(weeks=1)
                     case (None, end_str):
                         end = datetime.date.strptime(
-                            cast(str, end_str) + "-1",  # ty:ignore[redundant-cast]
+                            end_str + "-1",
                             "%G-W%V-%u",
                         )
                         assert end.weekday() == 0
@@ -308,7 +308,7 @@ class InputWithPeriodStartEnd:
                         assert start.weekday() == 0
                     case (start_str, None):
                         start = datetime.date.strptime(
-                            cast(str, start_str) + "-1",  # ty:ignore[redundant-cast]
+                            start_str + "-1",
                             "%G-W%V-%u",
                         )
                         assert start.weekday() == 0
@@ -316,11 +316,11 @@ class InputWithPeriodStartEnd:
                         assert end.weekday() == 0
                     case (start_str, end_str):
                         start = datetime.date.strptime(
-                            cast(str, start_str) + "-1",  # ty:ignore[redundant-cast]
+                            start_str + "-1",
                             "%G-W%V-%u",
                         )
                         end = datetime.date.strptime(
-                            cast(str, end_str) + "-1",  # ty:ignore[redundant-cast]
+                            end_str + "-1",
                             "%G-W%V-%u",
                         )
                         assert start.weekday() == 0
@@ -344,18 +344,14 @@ class InputWithPeriodStartEnd:
                         start = start_of_month(today)
                         end = next_month(start)
                     case (None, end_str):
-                        end = datetime.date.fromisoformat(cast(str, end_str) + "-01")  # ty:ignore[redundant-cast]
+                        end = datetime.date.fromisoformat(end_str + "-01")
                         start = previous_month(end)
                     case (start_str, None):
-                        start = datetime.date.fromisoformat(
-                            cast(str, start_str) + "-01"  # ty:ignore[redundant-cast]
-                        )
+                        start = datetime.date.fromisoformat(start_str + "-01")
                         end = next_month(start)
                     case (start_str, end_str):
-                        start = datetime.date.fromisoformat(
-                            cast(str, start_str) + "-01"  # ty:ignore[redundant-cast]
-                        )
-                        end = datetime.date.fromisoformat(cast(str, end_str) + "-01")  # ty:ignore[redundant-cast]
+                        start = datetime.date.fromisoformat(start_str + "-01")
+                        end = datetime.date.fromisoformat(end_str + "-01")
                         if start >= end:
                             raise ValueError("--start must be strictly less than --end")
                     case _:
@@ -375,14 +371,14 @@ class InputWithPeriodStartEnd:
                         start = start_of_quarter(today)
                         end = next_quarter(start)
                     case (None, end_str):
-                        end = parse_quarter_notation(cast(str, end_str))  # ty:ignore[redundant-cast]
+                        end = parse_quarter_notation(end_str)
                         start = previous_quarter(end)
                     case (start_str, None):
-                        start = parse_quarter_notation(cast(str, start_str))  # ty:ignore[redundant-cast]
+                        start = parse_quarter_notation(start_str)
                         end = next_quarter(start)
                     case (start_str, end_str):
-                        start = parse_quarter_notation(cast(str, start_str))  # ty:ignore[redundant-cast]
-                        end = parse_quarter_notation(cast(str, end_str))  # ty:ignore[redundant-cast]
+                        start = parse_quarter_notation(start_str)
+                        end = parse_quarter_notation(end_str)
                         if start >= end:
                             raise ValueError("--start must be strictly less than --end")
                     case _:
@@ -402,14 +398,14 @@ class InputWithPeriodStartEnd:
                         start = start_of_year(today)
                         end = next_year(start)
                     case (None, end_str):
-                        end = parse_year_notation(cast(str, end_str))  # ty:ignore[redundant-cast]
+                        end = parse_year_notation(end_str)
                         start = previous_year(end)
                     case (start_str, None):
-                        start = parse_year_notation(cast(str, start_str))  # ty:ignore[redundant-cast]
+                        start = parse_year_notation(start_str)
                         end = next_year(start)
                     case (start_str, end_str):
-                        start = parse_year_notation(cast(str, start_str))  # ty:ignore[redundant-cast]
-                        end = parse_year_notation(cast(str, end_str))  # ty:ignore[redundant-cast]
+                        start = parse_year_notation(start_str)
+                        end = parse_year_notation(end_str)
                         if start >= end:
                             raise ValueError("--start must be strictly less than --end")
                     case _:
@@ -429,14 +425,14 @@ class InputWithPeriodStartEnd:
                         start = start_of_hong_kong(today)
                         end = next_year(start)
                     case (None, end_str):
-                        end = parse_hong_kong(cast(str, end_str))  # ty:ignore[redundant-cast]
+                        end = parse_hong_kong(end_str)
                         start = previous_year(end)
                     case (start_str, None):
-                        start = parse_hong_kong(cast(str, start_str))  # ty:ignore[redundant-cast]
+                        start = parse_hong_kong(start_str)
                         end = next_year(start)
                     case (start_str, end_str):
-                        start = parse_hong_kong(cast(str, start_str))  # ty:ignore[redundant-cast]
-                        end = parse_hong_kong(cast(str, end_str))  # ty:ignore[redundant-cast]
+                        start = parse_hong_kong(start_str)
+                        end = parse_hong_kong(end_str)
                         if start >= end:
                             raise ValueError("--start must be strictly less than --end")
                     case _:
@@ -466,7 +462,7 @@ def account_meta(
 ) -> data.Meta | object | None:
     accounts = cast(
         dict[str, tuple[data.Open | None, data.Close | None]],
-        context.tables["accounts"].accounts,  # pyright: ignore[reportArgumentType, reportAttributeAccessIssue]  # ty:ignore[missing-attribute]
+        context.tables["accounts"].accounts,  # pyright: ignore[reportArgumentType, reportAttributeAccessIssue]  # ty:ignore[missing-attribute]  # pyrefly: ignore[bad-index, missing-attribute]
     )
     try:
         open_directive, _ = accounts[account]
@@ -878,8 +874,7 @@ class CashFlowInventories:
 
     def add_to_data_points(self, range: Range, data_points: list[DataPoint]):
         def append(account: str, inventory: Inventory):
-            for position_ in iter(inventory):
-                position = cast(Position, position_)
+            for position in iter(inventory):
                 data_points.append(
                     DataPoint(account=account, position=position, range=range)
                 )

@@ -87,7 +87,7 @@ basedpyright:
 
 # Run checker `pyrefly`
 pyrefly:
-    pyrefly check
+    pyrefly check --preset default --min-severity=info
 
 # Run checker `ty`
 ty:

@@ -8,6 +8,7 @@
 (defvar eglot-code-action-indicator)
 (defvar eglot-documentation-renderer)
 (defvar eglot-server-programs)
+(defvar eglot-workspace-configuration)
 (declare-function eglot-format-buffer "eglot")
 (declare-function eglot-inlay-hints-mode "eglot")
 (declare-function eglot-semantic-tokens-mode "eglot")
@@ -38,6 +39,15 @@
   )
 (with-eval-after-load 'eglot
   (add-hook 'eglot-managed-mode-hook #'my/eglot-managed-mode-hook))
+
+;; Answers to workspace/configuration requests, keyed by section.
+(setq-default
+ eglot-workspace-configuration
+ '(
+   ;; By default, Pyrefly does not emit diagnostics for files not explicitly listed in the configuration file.
+   ;; By setting this flag, we can have Pyrefly work with its own default configuration file.
+   ;; See https://pyrefly.org/en/docs/IDE/#pythonpyreflydisplaytypeerrors
+   :python (:pyrefly (:displayTypeErrors "force-on"))))
 
 (defun my/eglot-rass--resolve (contact interactive project)
   "Resolve CONTACT into a list of strings.

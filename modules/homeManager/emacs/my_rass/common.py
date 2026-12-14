@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 from rassumfrassum.frassum import LspLogic, Server
 from rassumfrassum.json import JSON
@@ -65,12 +65,19 @@ def make_logic_class_for_static_configuration(
             self,
             method: str,
             request_params: JSON,
-            response_payload: JSON,
+            # rassumfrassum annotates this as JSON, which is dict[str, Any].
+            # But the result of a response can be any JSON value,
+            # for example, the result of workspace/configuration is a list.
+            response_payload: Any,
             is_error: bool,
             server: Server,
         ) -> None:
             if method == "workspace/configuration" and not is_error:
-                response_payload = cast(Any, response_payload)
+                if not isinstance(response_payload, list):
+                    raise TypeError(
+                        f"Expected a list for workspace/configuration, but got {response_payload!r}"
+                    )
+                # rassumfrassum forwards this list to the server, so it is modified in place.
                 for i, item in enumerate(response_payload):
                     if item is None:
                         item = {}
