@@ -4,6 +4,15 @@
   programs.ghostty.package = pkgs.ghostty-bin;
   programs.ghostty.installBatSyntax = false;
   programs.ghostty.installVimSyntax = false;
+  # shell-integration = "detect" does not work because
+  # nix-darwin overwrites `XDG_DATA_DIRS` set by Ghostty before fish can read it.
+  programs.ghostty.enableBashIntegration = true;
+  programs.ghostty.enableFishIntegration = true;
+  # FIXME: Enable programs.ghostty.enableNushellIntegration
+  # This feature was landed 2026-12-07.
+  # See https://github.com/nix-community/home-manager/pull/8367
+  # programs.ghostty.enableNushellIntegration = true;
+  programs.ghostty.enableZshIntegration = true;
 
   # Install the terminfo to ~/.terminfo so that Emacs.app can read it.
   # This is necessary if we want to run `emacsclient -t` in Ghostty.
@@ -73,10 +82,9 @@
     # And then we use `exec nu` to switch to Nushell WITHOUT adding SHLVL.
     #command = "${config.home.profileDirectory}/bin/bash -c 'exec nu --login --interactive'";
 
-    # In preparation for using neovim as default terminal program,
-    # we disable vi mode in shell.
-    # Thus, the cursor should look like a bar.
-    cursor-style = "bar";
+    # We keep cursor-style unset.
+    # The default is block, which also matches the default of Emacs.
+    # cursor-style = "block";
     cursor-style-blink = false;
     # It is better not to set cursor-color and cursor-text.
     #
@@ -85,7 +93,8 @@
     # If we set it to "cell-background", it will be indistinguishable from the cell background.
     # If we set it to "cell-foreground", it will not always be the same easy-to-locate color.
 
-    shell-integration = "none";
+    shell-integration = "detect";
+    shell-integration-features = "cursor,no-sudo,title,ssh-env,ssh-terminfo,no-path";
 
     macos-titlebar-style = "transparent"; # "transparent" is the default value.
     window-padding-balance = true; # window-padding-color has no visual effects if window-padding-balance is false.
