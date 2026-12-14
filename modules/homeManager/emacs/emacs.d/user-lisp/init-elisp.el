@@ -1,9 +1,13 @@
-;;; init-elisp-completion-at-point.el --- init-elisp-completion-at-point.el -*- lexical-binding: t -*-
+;;; init-elisp.el --- init-elisp.el -*- lexical-binding: t -*-
 ;;; Commentary:
 ;;; Code:
 
 (require 'marginalia)
 
+;;;; Options
+(setq elisp-fontify-semantically t)
+
+;;;; Completions
 (defun my/elisp-completion-at-point-annotation-function (candidate)
   "Annotation function for `elisp-completion-at-point'.
 CANDIDATE is used as usual."
@@ -52,5 +56,5 @@ The improvements are:
 
 (advice-add 'elisp-completion-at-point :around #'my/elisp-completion-at-point--around)
 
-(provide 'init-elisp-completion-at-point)
-;;; init-elisp-completion-at-point.el ends here
+(provide 'init-elisp)
+;;; init-elisp.el ends here

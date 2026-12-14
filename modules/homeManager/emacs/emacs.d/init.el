@@ -147,6 +147,9 @@
 (require 'init-re-builder)
 (require 'init-kill-ring)
 
+;; Configure Elisp
+(require 'init-elisp)
+
 ;; Configure folding
 (require 'init-outline-minor-mode)
 (require 'init-hideshow)
@@ -158,7 +161,6 @@
 (require 'init-completion-styles)
 (require 'init-annotation-function)
 (require 'init-display-sort-function)
-(require 'init-elisp-completion-at-point)
 (require 'init-embark)
 (require 'init-consult)
 
