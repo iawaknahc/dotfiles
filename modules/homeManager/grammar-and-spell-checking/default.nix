@@ -18,11 +18,13 @@ let
     "ExpandTimeShorthands" # The shorthands are fine.
     "LongSentences" # A text file with a word on each line is considered long sentences, which is nonsense.
     "MoreAdjective" # See https://github.com/Automattic/harper/issues/2705
+    "NumericRangeEnDash" # Stop Harper from complaining Org time ranges like 06:00-12:00.
     "OrthographicConsistency" # Allow us to spell a word in lowercase.
     "SentenceCapitalization" # Allow us to start a sentence with a lowercase character.
     "Spaces" # Allow us to write something like "Read ./this/file.". The dot before the slash confuses Harper.
     "SpellCheck" # Harper does not even know common words like "docker". Its spellchecking gives too many false positives.
     "SplitWords" # Stop Harper from complaining "textDocument" should be spelled as "text document".
+    "ToDoHyphen" # TODO is an Org keyword.
     "UnclosedQuotes" # It is common to have a lone '"' character.
     "UseTitleCase" # See https://github.com/Automattic/harper/issues/2640
   ];
