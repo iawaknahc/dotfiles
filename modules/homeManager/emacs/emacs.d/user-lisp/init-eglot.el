@@ -9,6 +9,10 @@
 (defvar eglot-documentation-renderer)
 (defvar eglot-server-programs)
 (defvar eglot-workspace-configuration)
+(defvar eglot-stay-out-of)
+(declare-function eglot-flymake-backend "eglot")
+(declare-function eglot-managed-p "eglot")
+(declare-function flymake-mode "flymake")
 (declare-function eglot-format-buffer "eglot")
 (declare-function eglot-inlay-hints-mode "eglot")
 (declare-function eglot-semantic-tokens-mode "eglot")
@@ -30,13 +34,28 @@
 (setq eglot-code-action-indications '(eldoc-hint mode-line))
 (setq eglot-documentation-renderer #'markdown-ts-view-mode)
 
+;; By default, Eglot replaces `flymake-diagnostic-functions' with its own backend,
+;; which discards the other backends, such as `flymake-codespell'.
+;; Stay out of Flymake, and add the backend of Eglot in `my/eglot-managed-mode-hook' instead.
+(setq eglot-stay-out-of '(flymake))
+
 (defun my/eglot-managed-mode-hook ()
-  "Disable inlay hints and semantic tokens by default."
+  "Disable inlay hints and semantic tokens by default.
+
+Add `eglot-flymake-backend' to `flymake-diagnostic-functions' while Eglot
+manages the buffer, because Eglot stays out of Flymake.
+See `eglot-stay-out-of'."
   (eglot-inlay-hints-mode -1)
   (eglot-semantic-tokens-mode -1)
   ;; It was used to enable inlay hint mode for in beancount-mode,
   ;; but the inlay hints may interfere with editing.
-  )
+  (if (eglot-managed-p)
+      (progn
+        (add-hook 'flymake-diagnostic-functions #'eglot-flymake-backend nil t)
+        ;; Same as what Eglot does when it does not stay out of Flymake.
+        ;; It is fine if `flymake-mode' is already on: it starts a check with the backend added.
+        (flymake-mode 1))
+    (remove-hook 'flymake-diagnostic-functions #'eglot-flymake-backend t)))
 (with-eval-after-load 'eglot
   (add-hook 'eglot-managed-mode-hook #'my/eglot-managed-mode-hook))
 
@@ -292,7 +311,7 @@ Each configuration is a plist with the following properties:
   or a list (MODE :language-id ID), as in `eglot-server-programs'.
 - :contact See `eglot-server-programs'.
 - :root-markers a list of root markers.
-- :eglot-stay-out-of `eglot-stay-out-of' to be set as buffer-local variable.
+- :eglot-stay-out-of a list to be added to `eglot-stay-out-of' buffer-locally.
 - :format-buffer-in-before-save-hook whether to run `eglot-format-buffer'
   in `before-save-hook'.
 
@@ -318,7 +337,7 @@ SPEC is either a major mode, or a list (MODE :language-id ID)."
         (add-hook major-mode-hook (lambda ()
                                     ;; Respect :eglot-stay-out-of
                                     (when stay-out-of
-                                      (setq-local eglot-stay-out-of stay-out-of))
+                                      (setq-local eglot-stay-out-of (append stay-out-of eglot-stay-out-of)))
                                     ;; Respect :format-buffer-in-before-save-hook
                                     (when format-buffer-in-before-save-hook
                                       (add-hook 'before-save-hook #'eglot-format-buffer nil t))
