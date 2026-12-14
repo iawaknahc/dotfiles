@@ -2,6 +2,8 @@
 ;;; Commentary:
 ;;; Code:
 
+(require 'cl-lib)
+
 (defvar eglot-code-action-indications)
 (defvar eglot-code-action-indicator)
 (defvar eglot-documentation-renderer)
@@ -37,6 +39,37 @@
 (with-eval-after-load 'eglot
   (add-hook 'eglot-managed-mode-hook #'my/eglot-managed-mode-hook))
 
+(cl-defun my/eglot-rass (&key logic-class primary-contact secondary-contacts exclude-harper exclude-typos extra)
+  "Generate a contact.
+
+LOGIC-CLASS should either be nil, or
+a string of the qualified class name of the logic class.
+If it is nil, no --logic-class flag is passed to rass.
+
+PRIMARY-CONTACT should be a list of strings.
+
+SECONDARY-CONTACTS should be a list of lists of strings.
+They are placed after PRIMARY-CONTACT, and before harper-ls and typos-lsp.
+
+If EXCLUDE-HARPER is non-nil, harper-ls is not included.
+
+If EXCLUDE-TYPOS is non-nil, typos-lsp is not included.
+
+If EXTRA is non-nil, it will be appended to the end of the contact."
+  (let* ((contact (list "rass")))
+    (when logic-class
+      (setq contact (append contact (list "--logic-class" logic-class))))
+    (setq contact (append contact (list "--") primary-contact nil))
+    (dolist (secondary-contact secondary-contacts)
+      (setq contact (append contact (list "--") secondary-contact nil)))
+    (unless exclude-harper
+      (setq contact (append contact (list "--" "harper-ls" "--stdio"))))
+    (unless exclude-typos
+      (setq contact (append contact (list "--" "typos-lsp"))))
+    (when extra
+      (setq contact (append contact extra nil)))
+    contact))
+
 (defun my/eglot-beancount-language-server-contact (_interactive project)
   "Return a configuration for PROJECT."
   (let* (init-options)
@@ -45,14 +78,13 @@
                 (main (expand-file-name "./main.beancount" proj-root))
                 (_ (file-readable-p main)))
       (setq init-options `(:initializationOptions (:journal_file ,main))))
-    (message "init-options: %S" init-options)
-    `("rass" "beancount" ,@init-options)))
+    (my/eglot-rass :primary-contact '("beancount-language-server" "--stdio") :exclude-harper t :extra init-options)))
 
 (defconst my/eglot-configurations
-  '(
+  `(
     (:major-modes
      (lua-ts-mode)
-     :contact ("rass" "lua")
+     :contact ,(my/eglot-rass :logic-class "my_rass.common.HarperLogicClass" :primary-contact '("emmylua_ls"))
      :root-markers (".emmyrc.json"))
     (:major-modes
      (beancount-ts-mode)
@@ -60,18 +92,20 @@
      :eglot-stay-out-of (imenu))
     (:major-modes
      (go-ts-mode)
-     :contact ("rass" "go")
+     :contact ,(my/eglot-rass :logic-class "my_rass.common.HarperLogicClass" :primary-contact '("gopls"))
      :format-buffer-in-before-save-hook t)
     (:major-modes
      (python-ts-mode)
-     :contact ("rass" "python"))
+     :contact ,(my/eglot-rass :logic-class "my_rass.common.HarperLogicClass"
+                              :primary-contact '("pyrefly" "lsp")
+                              :secondary-contacts '(("ty" "server") ("ruff" "server"))))
     (:major-modes
      (fish-mode)
-     :contact ("rass" "fish")
+     :contact ,(my/eglot-rass :primary-contact '("fish-lsp" "start") :exclude-harper t)
      :format-buffer-in-before-save-hook t)
     (:major-modes
      (nushell-ts-mode)
-     :contact ("rass" "nushell"))
+     :contact ,(my/eglot-rass :primary-contact '("nu" "--lsp") :exclude-harper t))
     (:major-modes
      (typescript-ts-mode js-ts-mode)
      ;; tsc supports pull diagnostics only.
@@ -83,10 +117,29 @@
      :contact ("tsc" "--lsp" "--stdio"))
     (:major-modes
      (html-ts-mode mhtml-ts-mode)
-     :contact ("rass" "html"))
+     :contact ,(my/eglot-rass :logic-class "my_rass.common.HarperLogicClass"
+                              :primary-contact '("vscode-html-language-server" "--stdio")))
     (:major-modes
      (nix-ts-mode)
-     :contact ("rass" "nix")
+     ;; We no longer use https://github.com/oxalica/nil because
+     ;; on 2026-12-09, a bug was discovered.
+     ;; 1. nixd advertises save but does not handle textDocument/didSave.
+     ;;    See https://github.com/nix-community/nixd/blob/2.9.5/nixd/lib/Controller/LifeTime.cpp#L96
+     ;;    See https://github.com/nix-community/nixd/blob/2.9.5/nixd/lib/Controller/Support.cpp#L80-L86
+     ;; 2. rass is buggy that it sends textDocument/didSave to all servers, not just the one who
+     ;;    advertised save.
+     ;;    See https://github.com/joaotavora/rassumfrassum/blob/v0.3.5/src/rassumfrassum/frassum.py#L298-L305
+     ;; 3. nil, upon receiving the notification, will crash.
+     ;;    nil does not handle textDocument/didSave, and the default handler of async-lsp breaks the main loop.
+     ;;    See https://github.com/oxalica/async-lsp/blob/v0.2.4/src/router.rs#L64-L73
+     ;;    See https://github.com/oxalica/nil/blob/2026-07-23/crates/nil/src/main.rs#L112-L113
+     ;; 4. rass will crash because it does not know how to handle the crash of nil.
+     ;;    See https://github.com/joaotavora/rassumfrassum/blob/v0.3.5/src/rassumfrassum/rassum.py#L586-L589
+     ;;    See https://github.com/joaotavora/rassumfrassum/blob/v0.3.5/src/rassumfrassum/rassum.py#L717-L719
+     ;; 5. It was observed that Eglot exited in Emacs.
+     ;;
+     ;; By not using nil, the problem was worked around.
+     :contact ,(my/eglot-rass :logic-class "my_rass.common.NixdLogicClass" :primary-contact '("nixd"))
      :format-buffer-in-before-save-hook t))
   "A list of configurations.
 

@@ -6,15 +6,6 @@ from rassumfrassum.frassum import LspLogic, Server
 from rassumfrassum.json import JSON
 from rassumfrassum.util import dmerge
 
-
-def harper() -> list[str]:
-    return ["harper-ls", "--stdio"]
-
-
-def typos() -> list[str]:
-    return ["typos-lsp"]
-
-
 with open(
     Path.home() / ".config" / "rassumfrassum" / "harper-ls_configuration.json"
 ) as f:
@@ -97,8 +88,7 @@ def make_logic_class_for_static_configuration(
                 method, request_params, response_payload, is_error, server
             )
 
-    # rassumfrassum is programmed to import class,
-    # even we are returning the actual class object in `logic_class` function.
+    # rassumfrassum loads the logic class by its qualified name, given by --logic-class.
     # In order to let rassumfrassum being able to load the class,
     # we have to make this dynamically generated class a real member of the module.
     # 3 steps are needed:

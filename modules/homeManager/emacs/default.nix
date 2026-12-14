@@ -369,10 +369,6 @@ in
       ]
     )
   ];
-  xdg.configFile."rassumfrassum" = {
-    source = ./rassumfrassum;
-    recursive = true;
-  };
 
   sops.secrets."emacs_osm_maptiler/api_key" = { };
   sops.templates.".authinfo" = {
