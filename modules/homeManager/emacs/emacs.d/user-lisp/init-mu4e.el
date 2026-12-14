@@ -32,6 +32,7 @@
 (declare-function mu4e-action-view-in-xwidget "mu4e-view")
 (declare-function mu4e-message-at-point "mu4e-message")
 (declare-function mu4e-quit "mu4e")
+(declare-function my/message-prompt-missing-multipart "my-email")
 (declare-function sendmail-send-it "sendmail")
 
 ;; Use `sendmail-program' to send emails.
@@ -226,6 +227,9 @@ Otherwise, bury the buffer."
   "Start mu4e in background."
   (mu4e t))
 (add-hook 'emacs-startup-hook #'my/mu4e-start-in-background)
+
+;; Ask myself if I really want to send a message without HTML.
+(add-hook 'message-send-hook #'my/message-prompt-missing-multipart)
 
 (provide 'init-mu4e)
 ;;; init-mu4e.el ends here
