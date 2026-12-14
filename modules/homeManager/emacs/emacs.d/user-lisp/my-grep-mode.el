@@ -136,11 +136,13 @@ Return nil."
                                   nil))))
        (list regexp directory filename-patterns))))
   (let* ((proj (project-current t (or directory default-directory)))
-         (proj-root (expand-file-name (project-root proj))))
+         ;; Bind `default-directory' to project root so that the created xref buffer
+         ;; belongs to the correct project.
+         (default-directory (expand-file-name (project-root proj))))
     (when (string-empty-p regexp)
       (user-error "An empty regexp matches everything, which may not be what you want"))
     (unless directory
-      (setq directory proj-root))
+      (setq directory default-directory))
     ;; Assume FILENAME-PATTERNS is ("elisp" "*.el" "ts")
     ;; ("elisp" "*.el" "ts") => ("*.el" "*.el" "*.ts *.tsx")
     (let* ((filename-patterns (seq-map (lambda (pattern)
