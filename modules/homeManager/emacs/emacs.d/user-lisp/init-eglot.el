@@ -23,10 +23,8 @@
 ;; So we set it to a printable ASCII character.
 ;; "A" stands for action.
 (setq eglot-code-action-indicator "A")
-;; The default is '(eldoc-hint margin)
-;; We already have the indicator in the margin,
-;; the indicator of eldoc is just redundant and takes up precious space.
-(setq eglot-code-action-indications '(margin))
+;; Reserve the margin for features that can only write to the margin.
+(setq eglot-code-action-indications '(eldoc-hint mode-line))
 (setq eglot-documentation-renderer #'markdown-ts-view-mode)
 
 (defun my/eglot-managed-mode-hook ()
