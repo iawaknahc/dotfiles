@@ -7,6 +7,20 @@
 ;;;; Options
 (setq elisp-fontify-semantically t)
 
+;;;; Eldoc
+(defun my/elisp-eldoc-configure-eldoc-documentation-functions ()
+  "Use the new Eldoc functions."
+  (remove-hook 'eldoc-documentation-functions #'elisp-eldoc-funcall t)
+  (add-hook 'eldoc-documentation-functions #'elisp-eldoc-funcall-with-docstring nil t)
+  ;; There is no options to control the length of the documentation.
+  ;; `elisp-eldoc-var-docstring-with-value' outputs a big chunk of the documentation on the variable.
+  ;; So even it is newer than `elisp-eldoc-var-docstring', it is not used.
+  ;; (remove-hook 'eldoc-documentation-functions #'elisp-eldoc-var-docstring t)
+  ;; (add-hook 'eldoc-documentation-functions #'elisp-eldoc-var-docstring-with-value nil t)
+  )
+
+(add-hook 'emacs-lisp-mode-hook #'my/elisp-eldoc-configure-eldoc-documentation-functions)
+
 ;;;; Completions
 (defun my/elisp-completion-at-point-annotation-function (candidate)
   "Annotation function for `elisp-completion-at-point'.
