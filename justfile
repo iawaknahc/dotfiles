@@ -93,9 +93,11 @@ pyrefly:
 ty:
     ty check
 
-# Run checker `tsc --noEmit`
+# --force is needed because tsc 7.0.2 reuses a stale tsconfig.tsbuildinfo
+# even when tsconfig.json was modified.
+# Run checker `tsc --build --force`
 tsc-check:
-    tsc --noEmit
+    tsc --build --force
 
 # Run all formatters
 format: shfmt stylua-fmt nufmt ruff-format ruff-isort

@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "checkJs": true,
+    "skipLibCheck": true,
+    "lib": ["DOM", "ES2025"],
+    "types": ["@violentmonkey/types"]
+  }
+}

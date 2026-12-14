@@ -6,6 +6,10 @@ const TIP = 7; // how far the tip extends below the circle
 const PAD = 6; // room for the shadow on the top and sides; keep >= shadowBlur + shadowOffsetY
 const RATIO = 2; // draw at 2x so it stays sharp on Retina
 
+/**
+ * @param {string} emoji
+ * @returns {ImageData}
+ */
 function pinWithEmoji(emoji) {
   const w = 2 * (R + PAD);
   const h = PAD + 2 * R + TIP; // the tip is at the very bottom edge
@@ -13,6 +17,9 @@ function pinWithEmoji(emoji) {
   canvas.width = w * RATIO;
   canvas.height = h * RATIO;
   const ctx = canvas.getContext("2d");
+  if (ctx == null) {
+    throw new Error("2D context is expected to be always available");
+  }
   ctx.scale(RATIO, RATIO);
 
   const cx = w / 2;

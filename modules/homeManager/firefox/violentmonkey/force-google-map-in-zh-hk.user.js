@@ -12,6 +12,6 @@
     const params = url.searchParams;
     params.set("hl", "zh-HK");
     url.search = "?" + params.toString();
-    window.location = url.toString();
+    window.location.href = url.toString();
   }
 })();

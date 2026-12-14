@@ -8,6 +8,9 @@
 // We have to exclude docs.google.com, otherwise copy is broken in Google Docs.
 
 (() => {
+  /**
+   * @param {ClipboardEvent} e
+   */
   function copy(e) {
     e.stopPropagation();
   }

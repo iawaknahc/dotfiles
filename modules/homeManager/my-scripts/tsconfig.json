@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "lib": ["ES2025"],
+    "types": ["@types/node"]
+  }
+}

@@ -14,7 +14,7 @@ VM.observe(document.body, () => {
 
   const anchors = document.querySelectorAll("a[href]");
   for (const a of anchors) {
-    if (regex.test(a.href)) {
+    if (a instanceof HTMLAnchorElement && regex.test(a.href)) {
       a.href = a.href.replace(regex, replacement);
     }
   }

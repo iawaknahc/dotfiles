@@ -12,6 +12,6 @@
 
   if (regexp.test(url.pathname)) {
     url.pathname = url.pathname.replace(regexp, replacement);
-    window.location = url.toString();
+    window.location.href = url.toString();
   }
 })();

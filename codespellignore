@@ -1,3 +1,4 @@
 **/firefox/*.json
 my_porter_output.txt
 my_porter_voc.txt
+package-lock.json
