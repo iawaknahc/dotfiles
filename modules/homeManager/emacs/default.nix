@@ -88,6 +88,7 @@ in
     ghostel = self.manualPackages.ghostel;
 
     # melpaPackages
+    eglot-templ = self.melpaPackages.eglot-templ;
     # The latest release on NonGNU ELPA is 1.15.0 which was released in 2024.
     # The latest release on MELPA stable is 1.14.2 which is even older.
     evil = self.melpaPackages.evil.overrideAttrs (prev: {
@@ -199,6 +200,7 @@ in
 
       # Snippet
       tempel
+      eglot-tempel
 
       # Reading
       olivetti

@@ -168,6 +168,7 @@
 
 ;; Configure snippet.
 (require 'init-tempel)
+(require 'init-eglot-tempel)
 
 ;; Configure treesitter.
 (require 'init-treesitter)

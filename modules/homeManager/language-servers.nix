@@ -3,6 +3,11 @@
   home.packages = with pkgs; [
     tailwindcss-language-server # Tailwind
     taplo # TOML
-    vscode-langservers-extracted # HTML and CSS
+    # It provides the following executables:
+    # - vscode-css-language-server
+    # - vscode-eslint-language-server
+    # - vscode-html-language-server
+    # - vscode-json-language-server
+    vscode-langservers-extracted
   ];
 }
