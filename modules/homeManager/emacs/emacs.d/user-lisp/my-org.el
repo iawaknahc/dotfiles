@@ -357,6 +357,7 @@ This function works according to the following rules.
 
 N is the absolute value of `org-cycle-separator-lines'.
 If `org-cycle-separator-lines' is 0, then N is taken to be 1."
+  (interactive)
   (let ((n (max (abs org-cycle-separator-lines) 1)))
     ;; Edit in reverse order so that the positions are valid as
     ;; we make changes to the buffer.
