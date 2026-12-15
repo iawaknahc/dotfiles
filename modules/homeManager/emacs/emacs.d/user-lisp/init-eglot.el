@@ -4,12 +4,13 @@
 
 (require 'cl-lib)
 
+(defvar eglot--last-inserted-char)
 (defvar eglot-code-action-indications)
 (defvar eglot-code-action-indicator)
 (defvar eglot-documentation-renderer)
 (defvar eglot-server-programs)
-(defvar eglot-workspace-configuration)
 (defvar eglot-stay-out-of)
+(defvar eglot-workspace-configuration)
 (declare-function eglot-flymake-backend "eglot")
 (declare-function eglot-managed-p "eglot")
 (declare-function flymake-mode "flymake")
@@ -371,6 +372,47 @@ The root markers are defined in `my/eglot-configurations'."
     (cons 'transient root)))
 (with-eval-after-load 'project
   (add-hook 'project-find-functions #'my/eglot-project-root-marker))
+
+(defun my/eglot-capf-fix-company-prefix-length (result)
+  "Correct :company-prefix-length in RESULT of `eglot-completion-at-point'.
+
+Eglot sets it to t whenever the character before the symbol is a trigger
+character of the server, even if the user did not just type it.
+
+Here are the steps to reproduce the issue:
+1. Open a Lua buffer.
+2. Assume the buffer has Eglot enabled, and emmylua_ls is the LSP server.
+   emmylua_ls has SPC as a completion trigger character.
+3. Go to a top-level function.
+4. In the function body, open a new line.
+   The line should now have 2 spaces before point.
+5. Type \"if\".
+6. See 1 completion candidate \"if\".
+7. Hit backspace twice.
+   We are back to Step 4.
+8. Type \"if\" again.
+9. See a lot of completion candidates irrelevant to \"if\".
+
+Eglot tracks what the user just typed in `eglot--last-inserted-char',
+but ignores it when computing :company-prefix-length.
+
+In the fix, we check the following:
+1. beg is equal to end.
+   This means the symbol is empty.
+2. The character before the symbol was not inserted by the last command.
+3. Eglot did set :company-prefix-length to t (the bug).
+If all of the above hold, we reset :company-prefix-length to nil."
+  (pcase result
+    (`(,beg ,end ,table . ,plist)
+     (if (and (= beg end)
+              (plist-get plist :company-prefix-length)
+              (not (eq (char-before beg) eglot--last-inserted-char)))
+         `(,beg ,end ,table ,@(plist-put (copy-sequence plist) :company-prefix-length nil))
+       result))
+    (_ result)))
+
+(with-eval-after-load 'eglot
+  (advice-add 'eglot-completion-at-point :filter-return #'my/eglot-capf-fix-company-prefix-length))
 
 (provide 'init-eglot)
 ;;; init-eglot.el ends here
