@@ -30,7 +30,23 @@
      :doc "Elisp file header"))
   "Templates for Elisp.")
 
-(setq tempel-template-sources '(my/tempel-templates-source--elisp))
+(defconst
+  my/tempel-templates-source--comment
+  '((/**
+     "/**" n
+     "*" n
+     "*/" >
+     :post (progn
+             (forward-line -1)
+             (indent-according-to-mode)
+             (end-of-line)
+             (insert " "))
+     :ann "C-style doc comment"
+     :doc "C-style doc comment"))
+  "Templates for inserting comments.")
+
+(setq tempel-template-sources '(my/tempel-templates-source--elisp
+                                my/tempel-templates-source--comment))
 
 ;; We have configured the integration between tempel and `completion-at-point-functions'.
 ;; tempel has configured `exit-function' so we do not need to bind `tempel-complete' or `tempel-expand'.
