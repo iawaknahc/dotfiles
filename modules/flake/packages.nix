@@ -12,6 +12,8 @@ let
 
   nu_plugin_dt = { callPackage }: callPackage ../../packages/nu_plugin_dt.nix { };
   nu_plugin_regex = { callPackage }: callPackage ../../packages/nu_plugin_regex.nix { };
+  beanfmt = { callPackage }: callPackage ../../packages/beanfmt.nix { };
+  beancount-format = { callPackage }: callPackage ../../packages/beancount-format.nix { };
   alfred-workflow-switch-appearance =
     { callPackage }: callPackage ../../packages/alfred-workflow-switch-appearance.nix { };
   EmmyLua_spoon = { callPackage }: callPackage ../../packages/EmmyLua_spoon.nix { };
@@ -69,6 +71,8 @@ in
 
         nu_plugin_dt = nu_plugin_dt { callPackage = pkgs.callPackage; };
         nu_plugin_regex = nu_plugin_regex { callPackage = pkgs.callPackage; };
+        beanfmt = beanfmt { callPackage = pkgs.callPackage; };
+        beancount-format = beancount-format { callPackage = pkgs.callPackage; };
         alfred-workflow-switch-appearance = alfred-workflow-switch-appearance {
           callPackage = pkgs.callPackage;
         };
@@ -159,6 +163,9 @@ in
 
         nu_plugin_dt = config.packages.nu_plugin_dt;
         nu_plugin_regex = config.packages.nu_plugin_regex;
+
+        beanfmt = config.packages.beanfmt;
+        beancount-format = config.packages.beancount-format;
 
         alfred-workflow-switch-appearance = config.packages.alfred-workflow-switch-appearance;
 

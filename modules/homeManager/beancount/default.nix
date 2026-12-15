@@ -10,7 +10,7 @@
 
         autobean_refactor
         # I tried autobean_format on 2026-06-05, but it was just too slow.
-        # autobean_format
+        autobean_format
 
         # I replaced beanprice with pricehist with a custom script to invoke it.
         # See pricehist-bean.py
@@ -79,5 +79,8 @@
     # Ideally, beancount2ledger should be installed as a Python package.
     # But it requires a specific version of setuptools which is incompatible with the version of setuptools on nixpkgs.
     config.mypython.pythonPackages.beancount2ledger
+
+    beancount-format
+    beanfmt
   ];
 }
