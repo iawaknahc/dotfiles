@@ -1,0 +1,20 @@
+#:schema https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/rumdl.json
+
+[per-file-ignores]
+"./modules/homeManager/tldr/config/tealdeer/pages/*.patch.md" = [
+  # These markdown files are supposed to have no level-1 headings.
+  # See https://rumdl.dev/md041/
+  # See https://docs.tealdeer.org/stable/usage_custom_pages.html#custom-patches
+  "MD041",
+]
+"./modules/homeManager/tldr/config/tealdeer/pages/*.md" = [
+  # Tealdeer requires command example to be a one-line inline code block.
+  # See https://rumdl.dev/md013/
+  "MD013",
+]
+"./modules/homeManager/ascii/ascii.md" = [
+  # The multiple level-1 headings are required to let pandoc
+  # to generate a correct man page.
+  # See https://rumdl.dev/md025/
+  "MD025"
+]

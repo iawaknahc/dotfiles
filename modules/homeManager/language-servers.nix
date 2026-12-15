@@ -11,5 +11,7 @@
     # - vscode-html-language-server
     # - vscode-json-language-server
     vscode-langservers-extracted
+    # A language server for Markdown.
+    rumdl
   ];
 }

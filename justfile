@@ -24,7 +24,7 @@ npm-install:
 setup: clean npm-install
 
 # Run all checkers. Pyright and Basedpyright are not run because they are not turned on in Neovim.
-check: harper typos codespell test elisp-checkdoc emacs-byte-compile shellcheck stylua-check ruff-check shfmt-check ruff-format-check nufmt-check pyrefly ty tsc-check prettier-json-check yamlfmt-lint tombi-format-check
+check: harper typos codespell test elisp-checkdoc emacs-byte-compile shellcheck stylua-check ruff-check shfmt-check ruff-format-check nufmt-check pyrefly ty tsc-check prettier-json-check yamlfmt-lint tombi-format-check rumdl-check
 
 # Run checker `elisp-checkdoc`
 elisp-checkdoc:
@@ -111,8 +111,12 @@ yamlfmt-lint:
 tombi-format-check:
     just list-tracked --extension toml | xargs tombi format --check
 
+# Run checker `rumdl check`
+rumdl-check:
+    rumdl check .
+
 # Run all formatters
-format: shfmt stylua-fmt nufmt ruff-format ruff-isort prettier-json yamlfmt tombi-format
+format: shfmt stylua-fmt nufmt ruff-format ruff-isort prettier-json yamlfmt tombi-format rumdl-format
 
 # Run formatter `shfmt --write --list`
 shfmt:
@@ -145,6 +149,10 @@ yamlfmt:
 # Run formatter `tombi format`
 tombi-format:
     just list-tracked --extension toml | xargs tombi format
+
+# Run formatter `rumdl format`
+rumdl-format:
+    rumdl format .
 
 # Copy the current config of Alfred to here for git-diff
 alfred-rsync:

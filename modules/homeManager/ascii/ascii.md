@@ -6,13 +6,11 @@ header: "Miscellaneous Information Manual"
 footer: ""
 ---
 
-# ASCII
-
-## NAME
+# NAME
 
 ascii - A replacement of the builtin `man ascii`.
 
-## TABLE
+# TABLE
 
 | Dec | Hex  | Oct   | Notation | Symbol | C     | Name                      |
 | --- | ---  | ---   | -------- | ------ | ----- | ------------------------- |

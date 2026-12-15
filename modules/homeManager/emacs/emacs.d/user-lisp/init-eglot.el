@@ -291,11 +291,10 @@ Here the workspace is derived from the full path of the project root."
                 :exclude-harper t))
     (:major-modes
      (markdown-ts-mode)
-     ;; There is no language server for prose, so harper-ls is the primary.
      :contact ,(my/eglot-rass
                 :logic-class "my_rass.common.HarperLogicClass"
-                :primary-contact '("harper-ls" "--stdio")
-                :exclude-harper t))
+                :primary-contact '("rumdl" "server"))
+     :format-buffer-in-before-save-hook t)
     (:major-modes
      ;; Git commit messages. See `git-commit-major-mode' in init-magit.el.
      ;; harper-ls has a dedicated language ID "gitcommit" for commit messages,
