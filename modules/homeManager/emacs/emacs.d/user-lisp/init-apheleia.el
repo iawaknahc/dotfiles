@@ -107,6 +107,8 @@ Format SCRATCH, and then invoke CALLBACK."
   ;; But it actually supports reading from stdin directly.
   (setf (alist-get 'bean-format apheleia-formatters)
         '("bean-format" "-"))
+  (setf (alist-get 'bean-trim apheleia-formatters)
+        '("bean-trim.py"))
 
   (setf (alist-get 'my/org-fmt apheleia-formatters) #'my/org-fmt)
 
@@ -137,7 +139,7 @@ Format SCRATCH, and then invoke CALLBACK."
      ;; Fennel
      (fennel-mode . fnlfmt)
      ;; Beancount
-     (beancount-ts-mode . bean-format)
+     (beancount-ts-mode . (bean-format bean-trim))
      ;; Lua
      (lua-mode . stylua)
      (lua-ts-mode . stylua)

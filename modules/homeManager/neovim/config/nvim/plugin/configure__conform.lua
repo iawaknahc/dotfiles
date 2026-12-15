@@ -1,5 +1,11 @@
 local prettier = { "prettierd", "prettier", stop_after_first = true }
 require("conform").setup({
+  formatters = {
+    ["bean-trim.py"] = {
+      command = "bean-trim.py",
+      stdin = true,
+    },
+  },
   format_on_save = {},
   formatters_by_ft = {
     -- Organize imports appears as a code action,
@@ -16,8 +22,7 @@ require("conform").setup({
     -- One caveat of using cljfmt to format Elisp is that the comma in backtick quote forms will be deleted.
     swift = { "swiftformat" },
     nu = { "nufmt" },
-    -- FIXME: Ideally we should use beancount-language-server to do the formatting. But there is a bug https://github.com/polarmutex/beancount-language-server/issues/874
-    beancount = { "bean-format" },
+    beancount = { "bean-format", "bean-trim.py" },
     -- FIXME: Stylua, when running as an LSP server, behaves differently from running as a CLI command.
     -- Since our Git hooks run the CLI version of Stylua, we use Stylua via CLI.
     -- See https://github.com/JohnnyMorganz/StyLua/issues/1122
