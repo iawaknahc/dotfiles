@@ -15,7 +15,7 @@ horizontalCandidatesLayout:
 horizontalCandidates:
   type: horizontalCandidates
   candidateStyle: candidateCellStyle
-  insets: { top: 4, right: 6, bottom: 4, left: 6 }
+  insets: {top: 4, right: 6, bottom: 4, left: 6}
 
 candidateCellStyle:
   commentColor: "#000000"
@@ -31,8 +31,8 @@ candidateCellStyle:
   textFontSize: 20
 
 button_expand:
-  size: { width: 44 }
-  action: { shortcut: '#candidateFilterPanelToggle' }
+  size: {width: 44}
+  action: {shortcut: "#candidateFilterPanelToggle"}
   foregroundStyle: button_foregroundStyle_expand
 
 button_foregroundStyle_expand:
@@ -44,7 +44,7 @@ button_foregroundStyle_expand:
 
 keyboardHeight: 216
 keyboardStyle:
-  insets: { left: 4, right: 4 }
+  insets: {left: 4, right: 4}
 keyboardLayout:
 - HStack:
     subviews:
@@ -89,21 +89,21 @@ keyboardLayout:
 
 button_backgroundStyle:
   buttonStyleType: geometry
-  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  insets: {top: 4, left: 3, bottom: 4, right: 3}
   cornerRadius: 8.5
   normalColor: "#FFFFFF"
   highlightColor: "#E5E7EA"
 
 button_backgroundStyle_blue:
   buttonStyleType: geometry
-  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  insets: {top: 4, left: 3, bottom: 4, right: 3}
   cornerRadius: 8.5
   normalColor: "#0279FE"
   highlightColor: "#FFFFFF"
 
 button_backgroundStyle_blue_disabled:
   buttonStyleType: geometry
-  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  insets: {top: 4, left: 3, bottom: 4, right: 3}
   cornerRadius: 8.5
   normalColor: "#BFC1C4"
   highlightColor: "#BFC1C4"
@@ -119,257 +119,257 @@ button_foregroundStyle_small: &button_foregroundStyle_small
   fontSize: 8
   normalColor: "#C6C8C9"
   highlightColor: "#C6C8C9"
-  center: { y: 0.2 }
+  center: {y: 0.2}
 
 button_foregroundStyle_hint: &button_foregroundStyle_hint
   buttonStyleType: text
   fontSize: 8
   normalColor: "#C6C8C9"
   highlightColor: "#C6C8C9"
-  center: { y: 0.8 }
+  center: {y: 0.8}
 
 button_q:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_q, button_foregroundStyle_small_1, button_foregroundStyle_hint_q]
-  action: { character: "q" }
+  action: {character: "q"}
   uppercased:
-    action: { character: "Q" }
+    action: {character: "Q"}
     foregroundStyle: [button_foregroundStyle_q_uppercased, button_foregroundStyle_small_1, button_foregroundStyle_hint_q]
-button_foregroundStyle_q: { <<: *button_foregroundStyle, text: "q" }
-button_foregroundStyle_small_1: { <<: *button_foregroundStyle_small, text: "1" }
-button_foregroundStyle_q_uppercased: { <<: *button_foregroundStyle, text: "Q" }
-button_foregroundStyle_hint_q: { <<: *button_foregroundStyle_hint, text: "手" }
+button_foregroundStyle_q: {<<: *button_foregroundStyle, text: "q"}
+button_foregroundStyle_small_1: {<<: *button_foregroundStyle_small, text: "1"}
+button_foregroundStyle_q_uppercased: {<<: *button_foregroundStyle, text: "Q"}
+button_foregroundStyle_hint_q: {<<: *button_foregroundStyle_hint, text: "手"}
 
 button_w:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_w, button_foregroundStyle_small_2, button_foregroundStyle_hint_w]
-  action: { character: "w" }
+  action: {character: "w"}
   uppercased:
-    action: { character: "W" }
+    action: {character: "W"}
     foregroundStyle: [button_foregroundStyle_w_uppercased, button_foregroundStyle_small_2, button_foregroundStyle_hint_w]
-button_foregroundStyle_w: { <<: *button_foregroundStyle, text: "w" }
-button_foregroundStyle_small_2: { <<: *button_foregroundStyle_small, text: "2" }
-button_foregroundStyle_w_uppercased: { <<: *button_foregroundStyle, text: "W" }
-button_foregroundStyle_hint_w: { <<: *button_foregroundStyle_hint, text: "田" }
+button_foregroundStyle_w: {<<: *button_foregroundStyle, text: "w"}
+button_foregroundStyle_small_2: {<<: *button_foregroundStyle_small, text: "2"}
+button_foregroundStyle_w_uppercased: {<<: *button_foregroundStyle, text: "W"}
+button_foregroundStyle_hint_w: {<<: *button_foregroundStyle_hint, text: "田"}
 
 button_e:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_e, button_foregroundStyle_small_3, button_foregroundStyle_hint_e]
-  action: { character: "e" }
+  action: {character: "e"}
   uppercased:
-    action: { character: "E" }
+    action: {character: "E"}
     foregroundStyle: [button_foregroundStyle_e_uppercased, button_foregroundStyle_small_3, button_foregroundStyle_hint_e]
-button_foregroundStyle_e: { <<: *button_foregroundStyle, text: "e" }
-button_foregroundStyle_small_3: { <<: *button_foregroundStyle_small, text: "3" }
-button_foregroundStyle_e_uppercased: { <<: *button_foregroundStyle, text: "E" }
-button_foregroundStyle_hint_e: { <<: *button_foregroundStyle_hint, text: "水" }
+button_foregroundStyle_e: {<<: *button_foregroundStyle, text: "e"}
+button_foregroundStyle_small_3: {<<: *button_foregroundStyle_small, text: "3"}
+button_foregroundStyle_e_uppercased: {<<: *button_foregroundStyle, text: "E"}
+button_foregroundStyle_hint_e: {<<: *button_foregroundStyle_hint, text: "水"}
 
 button_r:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_r, button_foregroundStyle_small_4, button_foregroundStyle_hint_r]
-  action: { character: "r" }
+  action: {character: "r"}
   uppercased:
-    action: { character: "R" }
+    action: {character: "R"}
     foregroundStyle: [button_foregroundStyle_r_uppercased, button_foregroundStyle_small_4, button_foregroundStyle_hint_r]
-button_foregroundStyle_r: { <<: *button_foregroundStyle, text: "r" }
-button_foregroundStyle_small_4: { <<: *button_foregroundStyle_small, text: "4" }
-button_foregroundStyle_r_uppercased: { <<: *button_foregroundStyle, text: "R" }
-button_foregroundStyle_hint_r: { <<: *button_foregroundStyle_hint, text: "口" }
+button_foregroundStyle_r: {<<: *button_foregroundStyle, text: "r"}
+button_foregroundStyle_small_4: {<<: *button_foregroundStyle_small, text: "4"}
+button_foregroundStyle_r_uppercased: {<<: *button_foregroundStyle, text: "R"}
+button_foregroundStyle_hint_r: {<<: *button_foregroundStyle_hint, text: "口"}
 
 button_t:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_t, button_foregroundStyle_small_5, button_foregroundStyle_hint_t]
-  action: { character: "t" }
+  action: {character: "t"}
   uppercased:
-    action: { character: "T" }
+    action: {character: "T"}
     foregroundStyle: [button_foregroundStyle_t_uppercased, button_foregroundStyle_small_5, button_foregroundStyle_hint_t]
-button_foregroundStyle_t: { <<: *button_foregroundStyle, text: "t" }
-button_foregroundStyle_small_5: { <<: *button_foregroundStyle_small, text: "5" }
-button_foregroundStyle_t_uppercased: { <<: *button_foregroundStyle, text: "T" }
-button_foregroundStyle_hint_t: { <<: *button_foregroundStyle_hint, text: "廿" }
+button_foregroundStyle_t: {<<: *button_foregroundStyle, text: "t"}
+button_foregroundStyle_small_5: {<<: *button_foregroundStyle_small, text: "5"}
+button_foregroundStyle_t_uppercased: {<<: *button_foregroundStyle, text: "T"}
+button_foregroundStyle_hint_t: {<<: *button_foregroundStyle_hint, text: "廿"}
 
 button_y:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_y, button_foregroundStyle_small_6, button_foregroundStyle_hint_y]
-  action: { character: "y" }
+  action: {character: "y"}
   uppercased:
-    action: { character: "Y" }
+    action: {character: "Y"}
     foregroundStyle: [button_foregroundStyle_y_uppercased, button_foregroundStyle_small_6, button_foregroundStyle_hint_y]
-button_foregroundStyle_y: { <<: *button_foregroundStyle, text: "y" }
-button_foregroundStyle_small_6: { <<: *button_foregroundStyle_small, text: "6" }
-button_foregroundStyle_y_uppercased: { <<: *button_foregroundStyle, text: "Y" }
-button_foregroundStyle_hint_y: { <<: *button_foregroundStyle_hint, text: "卜" }
+button_foregroundStyle_y: {<<: *button_foregroundStyle, text: "y"}
+button_foregroundStyle_small_6: {<<: *button_foregroundStyle_small, text: "6"}
+button_foregroundStyle_y_uppercased: {<<: *button_foregroundStyle, text: "Y"}
+button_foregroundStyle_hint_y: {<<: *button_foregroundStyle_hint, text: "卜"}
 
 button_u:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_u, button_foregroundStyle_small_7, button_foregroundStyle_hint_u]
-  action: { character: "u" }
+  action: {character: "u"}
   uppercased:
-    action: { character: "U" }
+    action: {character: "U"}
     foregroundStyle: [button_foregroundStyle_u_uppercased, button_foregroundStyle_small_7, button_foregroundStyle_hint_u]
-button_foregroundStyle_u: { <<: *button_foregroundStyle, text: "u" }
-button_foregroundStyle_small_7: { <<: *button_foregroundStyle_small, text: "7" }
-button_foregroundStyle_u_uppercased: { <<: *button_foregroundStyle, text: "U" }
-button_foregroundStyle_hint_u: { <<: *button_foregroundStyle_hint, text: "山" }
+button_foregroundStyle_u: {<<: *button_foregroundStyle, text: "u"}
+button_foregroundStyle_small_7: {<<: *button_foregroundStyle_small, text: "7"}
+button_foregroundStyle_u_uppercased: {<<: *button_foregroundStyle, text: "U"}
+button_foregroundStyle_hint_u: {<<: *button_foregroundStyle_hint, text: "山"}
 
 button_i:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_i, button_foregroundStyle_small_8, button_foregroundStyle_hint_i]
-  action: { character: "i" }
+  action: {character: "i"}
   uppercased:
-    action: { character: "I" }
+    action: {character: "I"}
     foregroundStyle: [button_foregroundStyle_i_uppercased, button_foregroundStyle_small_8, button_foregroundStyle_hint_i]
-button_foregroundStyle_i: { <<: *button_foregroundStyle, text: "i" }
-button_foregroundStyle_small_8: { <<: *button_foregroundStyle_small, text: "8" }
-button_foregroundStyle_i_uppercased: { <<: *button_foregroundStyle, text: "I" }
-button_foregroundStyle_hint_i: { <<: *button_foregroundStyle_hint, text: "戈" }
+button_foregroundStyle_i: {<<: *button_foregroundStyle, text: "i"}
+button_foregroundStyle_small_8: {<<: *button_foregroundStyle_small, text: "8"}
+button_foregroundStyle_i_uppercased: {<<: *button_foregroundStyle, text: "I"}
+button_foregroundStyle_hint_i: {<<: *button_foregroundStyle_hint, text: "戈"}
 
 button_o:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_o, button_foregroundStyle_small_9, button_foregroundStyle_hint_o]
-  action: { character: "o" }
+  action: {character: "o"}
   uppercased:
-    action: { character: "O" }
+    action: {character: "O"}
     foregroundStyle: [button_foregroundStyle_o_uppercased, button_foregroundStyle_small_9, button_foregroundStyle_hint_o]
-button_foregroundStyle_o: { <<: *button_foregroundStyle, text: "o" }
-button_foregroundStyle_small_9: { <<: *button_foregroundStyle_small, text: "9" }
-button_foregroundStyle_o_uppercased: { <<: *button_foregroundStyle, text: "O" }
-button_foregroundStyle_hint_o: { <<: *button_foregroundStyle_hint, text: "人" }
+button_foregroundStyle_o: {<<: *button_foregroundStyle, text: "o"}
+button_foregroundStyle_small_9: {<<: *button_foregroundStyle_small, text: "9"}
+button_foregroundStyle_o_uppercased: {<<: *button_foregroundStyle, text: "O"}
+button_foregroundStyle_hint_o: {<<: *button_foregroundStyle_hint, text: "人"}
 
 button_p:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_p, button_foregroundStyle_small_0, button_foregroundStyle_hint_p]
-  action: { character: "p" }
+  action: {character: "p"}
   uppercased:
-    action: { character: "P" }
+    action: {character: "P"}
     foregroundStyle: [button_foregroundStyle_p_uppercased, button_foregroundStyle_small_0, button_foregroundStyle_hint_p]
-button_foregroundStyle_p: { <<: *button_foregroundStyle, text: "p" }
-button_foregroundStyle_small_0: { <<: *button_foregroundStyle_small, text: "0" }
-button_foregroundStyle_p_uppercased: { <<: *button_foregroundStyle, text: "P" }
-button_foregroundStyle_hint_p: { <<: *button_foregroundStyle_hint, text: "心" }
+button_foregroundStyle_p: {<<: *button_foregroundStyle, text: "p"}
+button_foregroundStyle_small_0: {<<: *button_foregroundStyle_small, text: "0"}
+button_foregroundStyle_p_uppercased: {<<: *button_foregroundStyle, text: "P"}
+button_foregroundStyle_hint_p: {<<: *button_foregroundStyle_hint, text: "心"}
 
 button_a:
-  size: { width: "168.75/1125" }
+  size: {width: "168.75/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_a, button_foregroundStyle_hint_a]
-  bounds: { alignment: right, width: "112.5/168.75" }
-  action: { character: "a" }
+  bounds: {alignment: right, width: "112.5/168.75"}
+  action: {character: "a"}
   uppercased:
-    action: { character: "A" }
+    action: {character: "A"}
     foregroundStyle: [button_foregroundStyle_a_uppercased, button_foregroundStyle_hint_a]
-button_foregroundStyle_a: { <<: *button_foregroundStyle, text: "a" }
-button_foregroundStyle_a_uppercased: { <<: *button_foregroundStyle, text: "A" }
-button_foregroundStyle_hint_a: { <<: *button_foregroundStyle_hint, text: "日" }
+button_foregroundStyle_a: {<<: *button_foregroundStyle, text: "a"}
+button_foregroundStyle_a_uppercased: {<<: *button_foregroundStyle, text: "A"}
+button_foregroundStyle_hint_a: {<<: *button_foregroundStyle_hint, text: "日"}
 
 button_s:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_s, button_foregroundStyle_hint_s]
-  action: { character: "s" }
+  action: {character: "s"}
   uppercased:
-    action: { character: "S" }
+    action: {character: "S"}
     foregroundStyle: [button_foregroundStyle_s_uppercased, button_foregroundStyle_hint_s]
-button_foregroundStyle_s: { <<: *button_foregroundStyle, text: "s" }
-button_foregroundStyle_s_uppercased: { <<: *button_foregroundStyle, text: "S" }
-button_foregroundStyle_hint_s: { <<: *button_foregroundStyle_hint, text: "尸" }
+button_foregroundStyle_s: {<<: *button_foregroundStyle, text: "s"}
+button_foregroundStyle_s_uppercased: {<<: *button_foregroundStyle, text: "S"}
+button_foregroundStyle_hint_s: {<<: *button_foregroundStyle_hint, text: "尸"}
 
 button_d:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_d, button_foregroundStyle_hint_d]
-  action: { character: "d" }
+  action: {character: "d"}
   uppercased:
-    action: { character: "D" }
+    action: {character: "D"}
     foregroundStyle: [button_foregroundStyle_d_uppercased, button_foregroundStyle_hint_d]
-button_foregroundStyle_d: { <<: *button_foregroundStyle, text: "d" }
-button_foregroundStyle_d_uppercased: { <<: *button_foregroundStyle, text: "D" }
-button_foregroundStyle_hint_d: { <<: *button_foregroundStyle_hint, text: "木" }
+button_foregroundStyle_d: {<<: *button_foregroundStyle, text: "d"}
+button_foregroundStyle_d_uppercased: {<<: *button_foregroundStyle, text: "D"}
+button_foregroundStyle_hint_d: {<<: *button_foregroundStyle_hint, text: "木"}
 
 button_f:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_f, button_foregroundStyle_hint_f]
-  action: { character: "f" }
+  action: {character: "f"}
   uppercased:
-    action: { character: "F" }
+    action: {character: "F"}
     foregroundStyle: [button_foregroundStyle_f_uppercased, button_foregroundStyle_hint_f]
-button_foregroundStyle_f: { <<: *button_foregroundStyle, text: "f" }
-button_foregroundStyle_f_uppercased: { <<: *button_foregroundStyle, text: "F" }
-button_foregroundStyle_hint_f: { <<: *button_foregroundStyle_hint, text: "火" }
+button_foregroundStyle_f: {<<: *button_foregroundStyle, text: "f"}
+button_foregroundStyle_f_uppercased: {<<: *button_foregroundStyle, text: "F"}
+button_foregroundStyle_hint_f: {<<: *button_foregroundStyle_hint, text: "火"}
 
 button_g:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_g, button_foregroundStyle_hint_g]
-  action: { character: "g" }
+  action: {character: "g"}
   uppercased:
-    action: { character: "G" }
+    action: {character: "G"}
     foregroundStyle: [button_foregroundStyle_g_uppercased, button_foregroundStyle_hint_g]
-button_foregroundStyle_g: { <<: *button_foregroundStyle, text: "g" }
-button_foregroundStyle_g_uppercased: { <<: *button_foregroundStyle, text: "G" }
-button_foregroundStyle_hint_g: { <<: *button_foregroundStyle_hint, text: "土" }
+button_foregroundStyle_g: {<<: *button_foregroundStyle, text: "g"}
+button_foregroundStyle_g_uppercased: {<<: *button_foregroundStyle, text: "G"}
+button_foregroundStyle_hint_g: {<<: *button_foregroundStyle_hint, text: "土"}
 
 button_h:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_h, button_foregroundStyle_hint_h]
-  action: { character: "h" }
+  action: {character: "h"}
   uppercased:
-    action: { character: "H" }
+    action: {character: "H"}
     foregroundStyle: [button_foregroundStyle_h_uppercased, button_foregroundStyle_hint_h]
-button_foregroundStyle_h: { <<: *button_foregroundStyle, text: "h" }
-button_foregroundStyle_h_uppercased: { <<: *button_foregroundStyle, text: "H" }
-button_foregroundStyle_hint_h: { <<: *button_foregroundStyle_hint, text: "竹" }
+button_foregroundStyle_h: {<<: *button_foregroundStyle, text: "h"}
+button_foregroundStyle_h_uppercased: {<<: *button_foregroundStyle, text: "H"}
+button_foregroundStyle_hint_h: {<<: *button_foregroundStyle_hint, text: "竹"}
 
 button_j:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_j, button_foregroundStyle_hint_j]
-  action: { character: "j" }
+  action: {character: "j"}
   uppercased:
-    action: { character: "J" }
+    action: {character: "J"}
     foregroundStyle: [button_foregroundStyle_j_uppercased, button_foregroundStyle_hint_j]
-button_foregroundStyle_j: { <<: *button_foregroundStyle, text: "j" }
-button_foregroundStyle_j_uppercased: { <<: *button_foregroundStyle, text: "J" }
-button_foregroundStyle_hint_j: { <<: *button_foregroundStyle_hint, text: "十" }
+button_foregroundStyle_j: {<<: *button_foregroundStyle, text: "j"}
+button_foregroundStyle_j_uppercased: {<<: *button_foregroundStyle, text: "J"}
+button_foregroundStyle_hint_j: {<<: *button_foregroundStyle_hint, text: "十"}
 
 button_k:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_k, button_foregroundStyle_hint_k]
-  action: { character: "k" }
+  action: {character: "k"}
   uppercased:
-    action: { character: "K" }
+    action: {character: "K"}
     foregroundStyle: [button_foregroundStyle_k_uppercased, button_foregroundStyle_hint_k]
-button_foregroundStyle_k: { <<: *button_foregroundStyle, text: "k" }
-button_foregroundStyle_k_uppercased: { <<: *button_foregroundStyle, text: "K" }
-button_foregroundStyle_hint_k: { <<: *button_foregroundStyle_hint, text: "大" }
+button_foregroundStyle_k: {<<: *button_foregroundStyle, text: "k"}
+button_foregroundStyle_k_uppercased: {<<: *button_foregroundStyle, text: "K"}
+button_foregroundStyle_hint_k: {<<: *button_foregroundStyle_hint, text: "大"}
 
 button_l:
-  size: { width: "168.75/1125" }
+  size: {width: "168.75/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_l, button_foregroundStyle_hint_l]
-  bounds: { alignment: left, width: "112.5/168.75" }
-  action: { character: "l" }
+  bounds: {alignment: left, width: "112.5/168.75"}
+  action: {character: "l"}
   uppercased:
-    action: { character: "L" }
+    action: {character: "L"}
     foregroundStyle: [button_foregroundStyle_l_uppercased, button_foregroundStyle_hint_l]
-button_foregroundStyle_l: { <<: *button_foregroundStyle, text: "l" }
-button_foregroundStyle_l_uppercased: { <<: *button_foregroundStyle, text: "L" }
-button_foregroundStyle_hint_l: { <<: *button_foregroundStyle_hint, text: "中" }
+button_foregroundStyle_l: {<<: *button_foregroundStyle, text: "l"}
+button_foregroundStyle_l_uppercased: {<<: *button_foregroundStyle, text: "L"}
+button_foregroundStyle_hint_l: {<<: *button_foregroundStyle_hint, text: "中"}
 
 button_shift:
-  size: { width: "168.75/1125" }
+  size: {width: "168.75/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_shift
   action: shift
@@ -389,91 +389,91 @@ button_foregroundStyle_shift_fill:
   systemImageName: shift.fill
 
 button_z:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_z, button_foregroundStyle_hint_z]
-  action: { character: "z" }
+  action: {character: "z"}
   uppercased:
-    action: { character: "Z" }
+    action: {character: "Z"}
     foregroundStyle: [button_foregroundStyle_z_uppercased, button_foregroundStyle_hint_z]
-button_foregroundStyle_z: { <<: *button_foregroundStyle, text: "z" }
-button_foregroundStyle_z_uppercased: { <<: *button_foregroundStyle, text: "Z" }
-button_foregroundStyle_hint_z: { <<: *button_foregroundStyle_hint, text: "重" }
+button_foregroundStyle_z: {<<: *button_foregroundStyle, text: "z"}
+button_foregroundStyle_z_uppercased: {<<: *button_foregroundStyle, text: "Z"}
+button_foregroundStyle_hint_z: {<<: *button_foregroundStyle_hint, text: "重"}
 
 button_x:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_x, button_foregroundStyle_hint_x]
-  action: { character: "x" }
+  action: {character: "x"}
   uppercased:
-    action: { character: "X" }
+    action: {character: "X"}
     foregroundStyle: [button_foregroundStyle_x_uppercased, button_foregroundStyle_hint_x]
-button_foregroundStyle_x: { <<: *button_foregroundStyle, text: "x" }
-button_foregroundStyle_x_uppercased: { <<: *button_foregroundStyle, text: "X" }
-button_foregroundStyle_hint_x: { <<: *button_foregroundStyle_hint, text: "難" }
+button_foregroundStyle_x: {<<: *button_foregroundStyle, text: "x"}
+button_foregroundStyle_x_uppercased: {<<: *button_foregroundStyle, text: "X"}
+button_foregroundStyle_hint_x: {<<: *button_foregroundStyle_hint, text: "難"}
 
 button_c:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_c, button_foregroundStyle_hint_c]
-  action: { character: "c" }
+  action: {character: "c"}
   uppercased:
-    action: { character: "C" }
+    action: {character: "C"}
     foregroundStyle: [button_foregroundStyle_c_uppercased, button_foregroundStyle_hint_c]
-button_foregroundStyle_c: { <<: *button_foregroundStyle, text: "c" }
-button_foregroundStyle_c_uppercased: { <<: *button_foregroundStyle, text: "C" }
-button_foregroundStyle_hint_c: { <<: *button_foregroundStyle_hint, text: "金" }
+button_foregroundStyle_c: {<<: *button_foregroundStyle, text: "c"}
+button_foregroundStyle_c_uppercased: {<<: *button_foregroundStyle, text: "C"}
+button_foregroundStyle_hint_c: {<<: *button_foregroundStyle_hint, text: "金"}
 
 button_v:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_v, button_foregroundStyle_hint_v]
-  action: { character: "v" }
+  action: {character: "v"}
   uppercased:
-    action: { character: "V" }
+    action: {character: "V"}
     foregroundStyle: [button_foregroundStyle_v_uppercased, button_foregroundStyle_hint_v]
-button_foregroundStyle_v: { <<: *button_foregroundStyle, text: "v" }
-button_foregroundStyle_v_uppercased: { <<: *button_foregroundStyle, text: "V" }
-button_foregroundStyle_hint_v: { <<: *button_foregroundStyle_hint, text: "女" }
+button_foregroundStyle_v: {<<: *button_foregroundStyle, text: "v"}
+button_foregroundStyle_v_uppercased: {<<: *button_foregroundStyle, text: "V"}
+button_foregroundStyle_hint_v: {<<: *button_foregroundStyle_hint, text: "女"}
 
 button_b:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_b, button_foregroundStyle_hint_b]
-  action: { character: "b" }
+  action: {character: "b"}
   uppercased:
-    action: { character: "B" }
+    action: {character: "B"}
     foregroundStyle: [button_foregroundStyle_b_uppercased, button_foregroundStyle_hint_b]
-button_foregroundStyle_b: { <<: *button_foregroundStyle, text: "b" }
-button_foregroundStyle_b_uppercased: { <<: *button_foregroundStyle, text: "B" }
-button_foregroundStyle_hint_b: { <<: *button_foregroundStyle_hint, text: "月" }
+button_foregroundStyle_b: {<<: *button_foregroundStyle, text: "b"}
+button_foregroundStyle_b_uppercased: {<<: *button_foregroundStyle, text: "B"}
+button_foregroundStyle_hint_b: {<<: *button_foregroundStyle_hint, text: "月"}
 
 button_n:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_n, button_foregroundStyle_hint_n]
-  action: { character: "n" }
+  action: {character: "n"}
   uppercased:
-    action: { character: "N" }
+    action: {character: "N"}
     foregroundStyle: [button_foregroundStyle_n_uppercased, button_foregroundStyle_hint_n]
-button_foregroundStyle_n: { <<: *button_foregroundStyle, text: "n" }
-button_foregroundStyle_n_uppercased: { <<: *button_foregroundStyle, text: "N" }
-button_foregroundStyle_hint_n: { <<: *button_foregroundStyle_hint, text: "弓" }
+button_foregroundStyle_n: {<<: *button_foregroundStyle, text: "n"}
+button_foregroundStyle_n_uppercased: {<<: *button_foregroundStyle, text: "N"}
+button_foregroundStyle_hint_n: {<<: *button_foregroundStyle_hint, text: "弓"}
 
 button_m:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: [button_foregroundStyle_m, button_foregroundStyle_hint_m]
-  action: { character: "m" }
+  action: {character: "m"}
   uppercased:
-    action: { character: "M" }
+    action: {character: "M"}
     foregroundStyle: [button_foregroundStyle_m_uppercased, button_foregroundStyle_hint_m]
-button_foregroundStyle_m: { <<: *button_foregroundStyle, text: "m" }
-button_foregroundStyle_m_uppercased: { <<: *button_foregroundStyle, text: "M" }
-button_foregroundStyle_hint_m: { <<: *button_foregroundStyle_hint, text: "一" }
+button_foregroundStyle_m: {<<: *button_foregroundStyle, text: "m"}
+button_foregroundStyle_m_uppercased: {<<: *button_foregroundStyle, text: "M"}
+button_foregroundStyle_hint_m: {<<: *button_foregroundStyle_hint, text: "一"}
 
 button_backspace:
-  size: { width: "168.75/1125" }
+  size: {width: "168.75/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_backspace
   action: backspace
@@ -491,7 +491,7 @@ button_space:
   backgroundStyle: button_backgroundStyle
 
 button_return:
-  size: { width: "168.75/1125" }
+  size: {width: "168.75/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_return
   states:
@@ -527,10 +527,10 @@ button_foregroundStyle_return_blue_disabled:
   text: "$returnKeyType"
 
 button_numeric_keyboard:
-  size: { width: "168.75/1125" }
+  size: {width: "168.75/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_numeric_keyboard
-  action: { keyboardType: "numeric" }
+  action: {keyboardType: "numeric"}
 button_foregroundStyle_numeric_keyboard:
   buttonStyleType: text
   fontSize: 16
@@ -539,10 +539,10 @@ button_foregroundStyle_numeric_keyboard:
   text: "123"
 
 button_alphabetic_keyboard:
-  size: { width: "168.75/1125" }
+  size: {width: "168.75/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_alphabetic_keyboard
-  action: { keyboardType: "pinyin" }
+  action: {keyboardType: "pinyin"}
 button_foregroundStyle_alphabetic_keyboard:
   buttonStyleType: text
   fontSize: 16

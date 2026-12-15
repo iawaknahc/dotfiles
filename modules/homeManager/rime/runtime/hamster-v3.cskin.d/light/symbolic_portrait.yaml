@@ -15,7 +15,7 @@ horizontalCandidatesLayout:
 horizontalCandidates:
   type: horizontalCandidates
   candidateStyle: candidateCellStyle
-  insets: { top: 4, right: 6, bottom: 4, left: 6 }
+  insets: {top: 4, right: 6, bottom: 4, left: 6}
 
 candidateCellStyle:
   commentColor: "#000000"
@@ -31,8 +31,8 @@ candidateCellStyle:
   textFontSize: 20
 
 button_expand:
-  size: { width: 44 }
-  action: { shortcut: '#candidateFilterPanelToggle' }
+  size: {width: 44}
+  action: {shortcut: "#candidateFilterPanelToggle"}
   foregroundStyle: button_foregroundStyle_expand
 
 button_foregroundStyle_expand:
@@ -44,7 +44,7 @@ button_foregroundStyle_expand:
 
 keyboardHeight: 216
 keyboardStyle:
-  insets: { left: 4, right: 4 }
+  insets: {left: 4, right: 4}
 keyboardLayout:
 - HStack:
     subviews:
@@ -89,21 +89,21 @@ keyboardLayout:
 
 button_backgroundStyle:
   buttonStyleType: geometry
-  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  insets: {top: 4, left: 3, bottom: 4, right: 3}
   cornerRadius: 8.5
   normalColor: "#FFFFFF"
   highlightColor: "#E5E7EA"
 
 button_backgroundStyle_blue:
   buttonStyleType: geometry
-  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  insets: {top: 4, left: 3, bottom: 4, right: 3}
   cornerRadius: 8.5
   normalColor: "#0279FE"
   highlightColor: "#FFFFFF"
 
 button_backgroundStyle_blue_disabled:
   buttonStyleType: geometry
-  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  insets: {top: 4, left: 3, bottom: 4, right: 3}
   cornerRadius: 8.5
   normalColor: "#BFC1C4"
   highlightColor: "#BFC1C4"
@@ -115,151 +115,151 @@ button_foregroundStyle: &button_foregroundStyle
   normalColor: "#000000"
 
 button_left_square_bracket:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_left_square_bracket
-  action: { symbol: "[" }
-button_foregroundStyle_left_square_bracket: { <<: *button_foregroundStyle, text: "[" }
+  action: {symbol: "["}
+button_foregroundStyle_left_square_bracket: {<<: *button_foregroundStyle, text: "["}
 
 button_right_square_bracket:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_right_square_bracket
-  action: { symbol: "]" }
-button_foregroundStyle_right_square_bracket: { <<: *button_foregroundStyle, text: "]" }
+  action: {symbol: "]"}
+button_foregroundStyle_right_square_bracket: {<<: *button_foregroundStyle, text: "]"}
 
 button_left_curly_bracket:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_left_curly_bracket
-  action: { symbol: "{" }
-button_foregroundStyle_left_curly_bracket: { <<: *button_foregroundStyle, text: "{" }
+  action: {symbol: "{"}
+button_foregroundStyle_left_curly_bracket: {<<: *button_foregroundStyle, text: "{"}
 
 button_right_curly_bracket:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_right_curly_bracket
-  action: { symbol: "}" }
-button_foregroundStyle_right_curly_bracket: { <<: *button_foregroundStyle, text: "}" }
+  action: {symbol: "}"}
+button_foregroundStyle_right_curly_bracket: {<<: *button_foregroundStyle, text: "}"}
 
 button_number_sign:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_number_sign
-  action: { symbol: "#" }
-button_foregroundStyle_number_sign: { <<: *button_foregroundStyle, text: "#" }
+  action: {symbol: "#"}
+button_foregroundStyle_number_sign: {<<: *button_foregroundStyle, text: "#"}
 
 button_percent:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_percent
-  action: { symbol: "%" }
-button_foregroundStyle_percent: { <<: *button_foregroundStyle, text: "%" }
+  action: {symbol: "%"}
+button_foregroundStyle_percent: {<<: *button_foregroundStyle, text: "%"}
 
 button_circumflex:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_circumflex
-  action: { symbol: "^" }
-button_foregroundStyle_circumflex: { <<: *button_foregroundStyle, text: "^" }
+  action: {symbol: "^"}
+button_foregroundStyle_circumflex: {<<: *button_foregroundStyle, text: "^"}
 
 button_asterisk:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_asterisk
-  action: { symbol: "*" }
-button_foregroundStyle_asterisk: { <<: *button_foregroundStyle, text: "*" }
+  action: {symbol: "*"}
+button_foregroundStyle_asterisk: {<<: *button_foregroundStyle, text: "*"}
 
 button_plus:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_plus
-  action: { symbol: "+" }
-button_foregroundStyle_plus: { <<: *button_foregroundStyle, text: "+" }
+  action: {symbol: "+"}
+button_foregroundStyle_plus: {<<: *button_foregroundStyle, text: "+"}
 
 button_equals:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_equals
-  action: { symbol: "=" }
-button_foregroundStyle_equals: { <<: *button_foregroundStyle, text: "=" }
+  action: {symbol: "="}
+button_foregroundStyle_equals: {<<: *button_foregroundStyle, text: "="}
 
 button_underscore:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_underscore
-  action: { symbol: "_" }
-button_foregroundStyle_underscore: { <<: *button_foregroundStyle, text: "_" }
+  action: {symbol: "_"}
+button_foregroundStyle_underscore: {<<: *button_foregroundStyle, text: "_"}
 
 button_em_dash:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_em_dash
-  action: { symbol: "—" }
-button_foregroundStyle_em_dash: { <<: *button_foregroundStyle, text: "—" }
+  action: {symbol: "—"}
+button_foregroundStyle_em_dash: {<<: *button_foregroundStyle, text: "—"}
 
 button_backslash:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_backslash
-  action: { symbol: "\\" }
-button_foregroundStyle_backslash: { <<: *button_foregroundStyle, text: "\\" }
+  action: {symbol: "\\"}
+button_foregroundStyle_backslash: {<<: *button_foregroundStyle, text: "\\"}
 
 button_vertical_line:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_vertical_line
-  action: { symbol: "|" }
-button_foregroundStyle_vertical_line: { <<: *button_foregroundStyle, text: "|" }
+  action: {symbol: "|"}
+button_foregroundStyle_vertical_line: {<<: *button_foregroundStyle, text: "|"}
 
 button_tilde:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_tilde
-  action: { symbol: "~" }
-button_foregroundStyle_tilde: { <<: *button_foregroundStyle, text: "~" }
+  action: {symbol: "~"}
+button_foregroundStyle_tilde: {<<: *button_foregroundStyle, text: "~"}
 
 button_less_than:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_less_than
-  action: { symbol: "<" }
-button_foregroundStyle_less_than: { <<: *button_foregroundStyle, text: "<" }
+  action: {symbol: "<"}
+button_foregroundStyle_less_than: {<<: *button_foregroundStyle, text: "<"}
 
 button_greater_than:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_greater_than
-  action: { symbol: ">" }
-button_foregroundStyle_greater_than: { <<: *button_foregroundStyle, text: ">" }
+  action: {symbol: ">"}
+button_foregroundStyle_greater_than: {<<: *button_foregroundStyle, text: ">"}
 
 button_grave_accent:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_grave_accent
-  action: { symbol: "`" }
-button_foregroundStyle_grave_accent: { <<: *button_foregroundStyle, text: "`" }
+  action: {symbol: "`"}
+button_foregroundStyle_grave_accent: {<<: *button_foregroundStyle, text: "`"}
 
 button_ampersand:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_ampersand
-  action: { symbol: "&" }
-button_foregroundStyle_ampersand: { <<: *button_foregroundStyle, text: "&" }
+  action: {symbol: "&"}
+button_foregroundStyle_ampersand: {<<: *button_foregroundStyle, text: "&"}
 
 button_middle_dot:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_middle_dot
-  action: { symbol: "·" }
-button_foregroundStyle_middle_dot: { <<: *button_foregroundStyle, text: "·" }
+  action: {symbol: "·"}
+button_foregroundStyle_middle_dot: {<<: *button_foregroundStyle, text: "·"}
 
 button_numeric_keyboard:
-  size: { width: "225/1125" }
-  bounds: { alignment: "left", width: "168.75/225"}
+  size: {width: "225/1125"}
+  bounds: {alignment: "left", width: "168.75/225"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_numeric_keyboard
-  action: { keyboardType: "numeric" }
+  action: {keyboardType: "numeric"}
 button_foregroundStyle_numeric_keyboard:
   buttonStyleType: text
   fontSize: 16
@@ -268,50 +268,50 @@ button_foregroundStyle_numeric_keyboard:
   text: "123"
 
 button_ideographic_full_stop:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_ideographic_full_stop
-  action: { symbol: "。" }
-button_foregroundStyle_ideographic_full_stop: { <<: *button_foregroundStyle, text: "。" }
+  action: {symbol: "。"}
+button_foregroundStyle_ideographic_full_stop: {<<: *button_foregroundStyle, text: "。"}
 
 button_fullwidth_comma:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_fullwidth_comma
-  action: { symbol: "，" }
-button_foregroundStyle_fullwidth_comma: { <<: *button_foregroundStyle, text: "，" }
+  action: {symbol: "，"}
+button_foregroundStyle_fullwidth_comma: {<<: *button_foregroundStyle, text: "，"}
 
 button_ideographic_comma:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_ideographic_comma
-  action: { symbol: "、" }
-button_foregroundStyle_ideographic_comma: { <<: *button_foregroundStyle, text: "、" }
+  action: {symbol: "、"}
+button_foregroundStyle_ideographic_comma: {<<: *button_foregroundStyle, text: "、"}
 
 button_fullwidth_question_mark:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_fullwidth_question_mark
-  action: { symbol: "？" }
-button_foregroundStyle_fullwidth_question_mark: { <<: *button_foregroundStyle, text: "？" }
+  action: {symbol: "？"}
+button_foregroundStyle_fullwidth_question_mark: {<<: *button_foregroundStyle, text: "？"}
 
 button_fullwidth_exclamation_mark:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_fullwidth_exclamation_mark
-  action: { symbol: "！" }
-button_foregroundStyle_fullwidth_exclamation_mark: { <<: *button_foregroundStyle, text: "！" }
+  action: {symbol: "！"}
+button_foregroundStyle_fullwidth_exclamation_mark: {<<: *button_foregroundStyle, text: "！"}
 
 button_full_stop:
-  size: { width: "112.5/1125" }
+  size: {width: "112.5/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_full_stop
-  action: { symbol: "." }
-button_foregroundStyle_full_stop: { <<: *button_foregroundStyle, text: "." }
+  action: {symbol: "."}
+button_foregroundStyle_full_stop: {<<: *button_foregroundStyle, text: "."}
 
 button_backspace:
-  size: { width: "225/1125" }
-  bounds: { alignment: "right", width: "168.75/225"}
+  size: {width: "225/1125"}
+  bounds: {alignment: "right", width: "168.75/225"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_backspace
   action: backspace
@@ -329,7 +329,7 @@ button_space:
   backgroundStyle: button_backgroundStyle
 
 button_return:
-  size: { width: "168.75/1125" }
+  size: {width: "168.75/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_return
   states:
@@ -365,10 +365,10 @@ button_foregroundStyle_return_blue_disabled:
   text: "$returnKeyType"
 
 button_pinyin_keyboard:
-  size: { width: "168.75/1125" }
+  size: {width: "168.75/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_pinyin_keyboard
-  action: { keyboardType: "pinyin" }
+  action: {keyboardType: "pinyin"}
 button_foregroundStyle_pinyin_keyboard:
   buttonStyleType: text
   fontSize: 16
@@ -377,10 +377,10 @@ button_foregroundStyle_pinyin_keyboard:
   text: "倉"
 
 button_alphabetic_keyboard:
-  size: { width: "168.75/1125" }
+  size: {width: "168.75/1125"}
   backgroundStyle: button_backgroundStyle
   foregroundStyle: button_foregroundStyle_alphabetic_keyboard
-  action: { keyboardType: "alphabetic" }
+  action: {keyboardType: "alphabetic"}
 button_foregroundStyle_alphabetic_keyboard:
   buttonStyleType: text
   fontSize: 16

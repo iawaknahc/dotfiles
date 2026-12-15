@@ -5,8 +5,10 @@
 (require 'cl-lib)
 
 (defvar apheleia-formatters)
+(defvar apheleia-mode)
 (defvar apheleia-mode-alist)
 (declare-function apheleia-mode "apheleia")
+(declare-function my/call-process "my-lib")
 (declare-function my/org-fmt-headline-blank-lines "my-org")
 (declare-function org-align-tags "org")
 (declare-function org-indent-region "org")
@@ -108,6 +110,16 @@ Format SCRATCH, and then invoke CALLBACK."
 
   (setf (alist-get 'my/org-fmt apheleia-formatters) #'my/org-fmt)
 
+  ;; This formatter is not associated with yaml-ts-mode.
+  ;; It is meant to be run manually to turn a JSON-like YAML document
+  ;; into a normal block YAML document.
+  (setf (alist-get 'yq-yaml apheleia-formatters)
+        '("yq"
+          "--prettyPrint"
+          "--no-colors"
+          "--input-format" "yaml"
+          "--output-format" "yaml"))
+
   ;; Replace `apheleia-mode-alist' with the following value.
   ;; By default, apheleia-mode-alist is pre-configured with many formatters for many major modes.
   ;; Keeping them enabled will definitely interfere with LSP.
@@ -148,6 +160,53 @@ Format SCRATCH, and then invoke CALLBACK."
      (html-ts-mode . prettier-html)
      (mhtml-ts-mode . prettier-html))))
 
+;; yamlfmt needs the file path to the file being formatted
+;; to determine whether the file is excluded or not.
+;; When a file path is given to yamlfmt,
+;; yamlfmt always writes the formatted output in-place.
+;; Apheleia offers several mechanisms to integrate with formatters,
+;; but none of them work for yamlfmt.
+;;
+;; 1. `file'
+;;    `file' is the file path to the file,
+;;    but Apheleia expects stdout.
+;;    yamlfmt never writes to stdout in its Format mode.
+;;    See https://github.com/google/yamlfmt/blob/main/docs/command-usage.md#format
+;; 2. `filepath'
+;;    `filepath' is the file path to the file,
+;;    but the buffer is passed as stdin.
+;;    yamlfmt does not support this pattern yet.
+;;    See https://github.com/google/yamlfmt/issues/299
+;;    FIXME: Revisit yamlfmt with Apheleia
+;; 3. `input', `output', or `inplace'
+;;    Apheleia writes the contents to a temporary file.
+;;    Thus the file path is not the original one.
+;;    yamlfmt requires the original file path to match
+;;    against the exclude rules.
+;;
+;; So we fall back to the old way.
+;; Just use an `after-save-hook' to invoke yamlfmt.
+(defun my/apheleia-yamlfmt-save-hook ()
+  "Invoke yamlfmt on the file-visiting buffer."
+  ;; Only format when `apheleia-mode' is turned on.
+  (when apheleia-mode
+    (when-let* ((filename (buffer-file-name))
+                ((not (file-remote-p filename)))
+                (exit-code-and-stderr (with-temp-buffer
+                                        (cons (my/call-process
+                                               :stdout t
+                                               :stderr t
+                                               :program "yamlfmt"
+                                               :args (list filename))
+                                              (buffer-string)))))
+      (unless (eql (car exit-code-and-stderr) 0)
+        (error "Command yamlfmt exited with %s: %s" (car exit-code-and-stderr) (cdr exit-code-and-stderr)))
+      (unless (verify-visited-file-modtime)
+        (revert-buffer :ignore-auto :noconfirm :preserve-modes)))))
+(defun my/apheleia-yamlfmt-integration ()
+  "Add `my/apheleia-yamlfmt-save-hook' to `after-save-hook'."
+  (add-hook 'after-save-hook #'my/apheleia-yamlfmt-save-hook nil t))
+(add-hook 'yaml-ts-mode-hook #'my/apheleia-yamlfmt-integration)
 
 (provide 'init-apheleia)
 ;;; init-apheleia.el ends here

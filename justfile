@@ -24,7 +24,7 @@ npm-install:
 setup: clean npm-install
 
 # Run all checkers. Pyright and Basedpyright are not run because they are not turned on in Neovim.
-check: harper typos codespell test elisp-checkdoc emacs-byte-compile shellcheck stylua-check ruff-check shfmt-check ruff-format-check nufmt-check pyrefly ty tsc-check prettier-json-check
+check: harper typos codespell test elisp-checkdoc emacs-byte-compile shellcheck stylua-check ruff-check shfmt-check ruff-format-check nufmt-check pyrefly ty tsc-check prettier-json-check yamlfmt-lint
 
 # Run checker `elisp-checkdoc`
 elisp-checkdoc:
@@ -103,8 +103,12 @@ tsc-check:
 prettier-json-check:
     just list-tracked --extension json | xargs prettier --parser=json --check
 
+# Run checker `yamlfmt -lint`
+yamlfmt-lint:
+    just list-tracked --extension yaml | xargs yamlfmt -lint -quiet
+
 # Run all formatters
-format: shfmt stylua-fmt nufmt ruff-format ruff-isort prettier-json
+format: shfmt stylua-fmt nufmt ruff-format ruff-isort prettier-json yamlfmt
 
 # Run formatter `shfmt --write --list`
 shfmt:
@@ -129,6 +133,9 @@ ruff-isort:
 # Run formatter `prettier --parser=json --write`
 prettier-json:
     just list-tracked --extension json | xargs prettier --parser=json --write
+
+yamlfmt:
+    just list-tracked --extension yaml | xargs yamlfmt
 
 # Copy the current config of Alfred to here for git-diff
 alfred-rsync:

@@ -1,0 +1,78 @@
+line_ending: lf
+# Some tools, like Apheleia, invoke yamlfmt
+# using the parent directory of the file as working directory,
+# and always pass an absolute path to the original file,
+# or an absolute path to a temporary file.
+# For example, when Apheleia formats ./secrets/secrets.yaml
+# it roughly does this
+#
+# $ cd ./secrets
+# $ yamlfmt /absolute/path/to/secrets/secrets.yaml
+#
+# yamlfmt does not support -stdin_filename.
+# See https://github.com/google/yamlfmt/issues/299
+#
+# When match_type is standard, the exclude rules are
+# matched literally against the given file path in the commandline argument.
+# When the file path is given as an absolute path,
+# the exclude rule "secrets/secrets.yaml" will never match.
+#
+# When match_type is doublestar, the exclude rules are
+# matched in a glob style against the given file path in the commandline argument.
+# "**/secrets/secrets.yaml" matches "/absolute/path/to/secrets/secrets.yaml".
+#
+# There is a caveat though.
+# When we are in the shell, and change directory into ./secrets/, and run
+# yamlfmt secrets.yaml
+# "**/secrets/secrets.yaml" does not match "secrets.yaml".
+match_type: doublestar
+exclude:
+- "**/secrets/secrets.yaml"
+- "**/jyut6ping3.dict.yaml"
+formatter:
+  type: basic
+
+  # Configuration on whitespaces
+  # retain_line_breaks_single takes precedence over retain_line_breaks.
+  # However, retain_line_breaks_single=true does not treat the blank lines
+  # at the beginning and at the end of the file specially.
+  # If the file begins or ends with a run of blank lines,
+  # one blank line is kept.
+  #retain_line_breaks: false
+  retain_line_breaks_single: true
+  # Preserve newlines in fold block scalars.
+  scan_folded_as_literal: true
+  # This options trim trailing whitespaces in a line.
+  # It does not trim trailing blank lines at the end of the file.
+  trim_trailing_whitespace: true
+  eof_newline: true
+
+  # Configuration on indentation
+  indent: 2
+  indentless_arrays: true
+  array_indent: 0
+  indent_root_array: false
+
+  # Configuration on comments
+  pad_line_comments: 1
+
+  # Configuration on quotes
+  force_quote_style: double
+
+  # Configuration on preserving the original style
+  # Empty means use the original style.
+  force_array_style: ""
+  # Setting to 0 means unlimited.
+  # This helps preserving the original style.
+  max_line_length: 0
+
+  # Configuration on YAML specific features
+  include_document_start: false
+  disallow_anchors: false
+  drop_merge_tag: true
+  # yamlfmt supports YAML 1.2 only.
+  # But we do not want yamlfmt to strip %YAML 1.1
+  strip_directives: false
+  # Setting to false means apply the fix to this bug
+  # See https://github.com/google/yamlfmt/issues/242
+  disable_alias_key_correction: false
