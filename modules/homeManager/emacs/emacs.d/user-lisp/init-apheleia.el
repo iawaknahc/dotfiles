@@ -10,6 +10,7 @@
 (declare-function apheleia-mode "apheleia")
 (declare-function my/call-process "my-lib")
 (declare-function my/org-fmt-headline-blank-lines "my-org")
+(declare-function my/org-fmt-whitespace "my-org")
 (declare-function org-align-tags "org")
 (declare-function org-indent-region "org")
 (declare-function org-table-align "org-table")
@@ -35,6 +36,7 @@ Format SCRATCH, and then invoke CALLBACK."
     (org-align-tags 'all)
     (org-indent-region (point-min) (point-max))
     (my/org-fmt-headline-blank-lines)
+    (my/org-fmt-whitespace)
     (funcall callback)))
 
 ;; Alpheleia is written in a way that even apheleia-mode is autoloaded,

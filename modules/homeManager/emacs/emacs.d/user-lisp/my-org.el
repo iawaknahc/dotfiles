@@ -384,6 +384,81 @@ If `org-cycle-separator-lines' is 0, then N is taken to be 1."
          (t
           (insert (make-string n ?\n))))))))
 
+;;;###autoload
+(defun my/org-fmt-whitespace ()
+  "Remove trailing whitespace, and blank lines at both ends of the buffer.
+
+Meaningful whitespace like that in src blocks is left intact.
+When narrowing is in effect, only trailing whitespace is removed."
+  (interactive)
+  (save-excursion
+    ;; When the buffer is not narrowed, remove blank lines at both ends.
+    (unless (buffer-narrowed-p)
+      (goto-char (point-min))
+      (skip-chars-forward " \t\n")
+      ;; Keep the indentation of the first non-blank line.
+      (delete-region (point-min) (line-beginning-position))
+
+      (goto-char (point-max))
+      (skip-chars-backward " \t\n")
+      (delete-region (point) (point-max))
+      ;; Ensure the end of buffer newline if the buffer is not empty.
+      (unless (bobp)
+        (insert "\n")))
+
+    (let* ((elements (org-element-parse-buffer 'element))
+           (ranges (org-element-map
+                       elements
+                       '(src-block
+                         example-block
+                         export-block
+                         verse-block
+                         comment-block
+                         fixed-width)
+                     (lambda (element)
+                       (if (org-element-type-p element 'fixed-width)
+                           ;; fixed-width is something like
+                           ;;
+                           ;; : line1
+                           ;; : line2
+                           ;;
+                           ;; The beginning position is :post-affiliated.
+                           ;; The end position is the end of line after
+                           ;; skipping trailing whitespace.
+                           (cons (org-element-post-affiliated element)
+                                 (save-excursion
+                                   (goto-char (org-element-end element))
+                                   (skip-chars-backward " \t\n")
+                                   (line-end-position)))
+                         ;; Block is something like
+                         ;;
+                         ;; #+begin_block some string
+                         ;; content
+                         ;; #+end_block
+                         ;;
+                         ;; The beginning position is after the begin_block line.
+                         ;; The end position is before the end_block line.
+                         (cons (save-excursion
+                                 ;; Point is at |#+begin_block
+                                 (goto-char (org-element-post-affiliated element))
+                                 ;; Move 1 line forward.
+                                 (forward-line 1)
+                                 ;; Point is at |content
+                                 (goto-char (line-beginning-position)))
+                               (save-excursion
+                                 ;; Point is after the #+end_block line and its post-blank lines.
+                                 (goto-char (org-element-end element))
+                                 ;; Point is at #+end_block|
+                                 (skip-chars-backward " \t\n")
+                                 ;; Point is at |#+end_block
+                                 (goto-char (line-beginning-position))))))))
+           ;; The end position to the call of `delete-trailing-whitespace'.
+           (end (point-max)))
+      (dolist (range (nreverse ranges))
+        (delete-trailing-whitespace (cdr range) end)
+        (setq end (car range)))
+      (delete-trailing-whitespace (point-min) end))))
+
 (defun my/org-lint-todo-keyword-logging (ast)
   "Report TODO keywords that do not record a timestamp on entry.
 
