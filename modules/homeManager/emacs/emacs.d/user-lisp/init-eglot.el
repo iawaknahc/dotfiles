@@ -267,7 +267,8 @@ Here the workspace is derived from the full path of the project root."
      (toml-ts-mode)
      :contact ,(my/eglot-rass
                 :logic-class "my_rass.common.HarperLogicClass"
-                :primary-contact '("taplo" "lsp" "stdio")))
+                :primary-contact '("tombi" "lsp"))
+     :format-buffer-in-before-save-hook t)
     (:major-modes
      (fennel-mode)
      :contact ,(my/eglot-rass

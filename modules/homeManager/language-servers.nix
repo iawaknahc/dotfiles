@@ -2,7 +2,9 @@
 {
   home.packages = with pkgs; [
     tailwindcss-language-server # Tailwind
-    taplo # TOML
+    # taplo is no longer maintained.
+    # See https://github.com/tamasfe/taplo/issues/715
+    tombi
     # It provides the following executables:
     # - vscode-css-language-server
     # - vscode-eslint-language-server

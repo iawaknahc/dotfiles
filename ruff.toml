@@ -1,3 +1,5 @@
+#:schema https://www.schemastore.org/ruff.json
+
 [lint]
 # It makes perfect sense to use `datetime.date.today()`,
 # if we really want to get a datetime.date that is today in local timezone.

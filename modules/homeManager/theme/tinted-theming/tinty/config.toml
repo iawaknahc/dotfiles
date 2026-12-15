@@ -1,3 +1,8 @@
+# As off 2026-12-15, the JSON schema
+# https://raw.githubusercontent.com/tinted-theming/tinty/main/schemas/config.schema.json
+# does not allow [schemes].
+# So the JSON schema is not applied to this file.
+
 shell = "sh -c '{}'"
 
 [schemes]

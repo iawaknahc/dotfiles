@@ -1,3 +1,5 @@
+#:schema https://raw.githubusercontent.com/crate-ci/typos/master/config.schema.json
+
 [files]
 extend-exclude = [
   # Patches contain upstream code and abbreviated hashes, e.g. `index 9ca70ba..d2aa554`.
@@ -7,6 +9,7 @@ extend-exclude = [
   "my_porter_voc.txt",
   "secrets.yaml"
 ]
+
 [default]
 extend-ignore-re = [
   # Ignore the line after `typos:ignore-next-line`:
