@@ -16,6 +16,8 @@
 (declare-function corfu-popupinfo-mode "corfu-popupinfo")
 (declare-function global-corfu-mode "corfu")
 (declare-function tempel-next "tempel")
+(declare-function yas-active-snippets "yasnippet")
+(declare-function yas-next-field "yasnippet")
 
 ;; Preselect the prompt, that is, what was typed.
 ;; Use corfu-next select the first candidate.
@@ -46,14 +48,18 @@
            completion-cycle-threshold completion-cycling)
        (consult-completion-in-region beg end table pred)))))
 
-(defun corfu-complete-or-tempel-next ()
-  "Invoke either `corfu-complete' or `tempel-next'.
+(defun corfu-complete-or-tempel-next-or-yas-next-field ()
+  "Invoke either `corfu-complete', `tempel-next' or `yas-next-field'.
 
 The name of this command must start with corfu-.
 See https://github.com/minad/corfu/blob/2.16/corfu.el#L1143"
   (interactive)
   (or (corfu-complete)
-      (and tempel--active (tempel-next 1))))
+      (and (bound-and-true-p tempel--active)
+           (tempel-next 1))
+      (and (bound-and-true-p yas-minor-mode)
+           (yas-active-snippets)
+           (yas-next-field))))
 
 (with-eval-after-load 'corfu
   (keymap-unset corfu-map "<up>") ; <up> is an alias of C-p.
@@ -66,7 +72,7 @@ See https://github.com/minad/corfu/blob/2.16/corfu.el#L1143"
   (keymap-unset corfu-map "M-h") ; M-g is corfu-info-documentation, which I do not use.
   (keymap-unset corfu-map "<remap> <move-beginning-of-line>")
   (keymap-unset corfu-map "<remap> <move-end-of-line>")
-  ;; By default, <TAB> is bound to `corfu-complete'.
+  ;; By default, TAB is bound to `corfu-complete'.
   ;; When no candidate is selected, `corfu-complete' calls `corfu-expand'.
   ;; When no candidate is selected, `corfu-expand' expands the common prefix of all candidates.
   ;; When a candidate is selected, `corfu-expand' calls `corfu-complete'.
@@ -74,15 +80,15 @@ See https://github.com/minad/corfu/blob/2.16/corfu.el#L1143"
   ;; When a candidate is selected, `corfu-insert' inserts the candidate.
   ;; `corfu-complete' return non-nil if it has done something noticeable.
   ;;
-  ;; Therefore, <TAB> does the following
+  ;; Therefore, TAB does the following
   ;; 1. When no candidate is selected, expands the common prefix of all candidates.
   ;;    If no common prefix can be expanded, nothing is done and nil is returned.
   ;; 2. Otherwise, inserts the selected candidate.
   ;;
-  ;; TAB is also bound in `tempel-map'.
+  ;; TAB is also bound in `tempel-map' and `yas-keymap'.
   ;; When no candidate is selected, and no common prefix can be expanded,
-  ;; I want to fall back to `tempel-next'.
-  (keymap-set corfu-map "TAB" #'corfu-complete-or-tempel-next)
+  ;; I want to fall back to `tempel-next' or `yas-next-field'.
+  (keymap-set corfu-map "TAB" #'corfu-complete-or-tempel-next-or-yas-next-field)
   (keymap-set corfu-map "C-c C-c" #'corfu-move-to-minibuffer))
 
 ;; Enable Corfu mode in minibuffer where completion-at-point-functions is set, and in all buffers.

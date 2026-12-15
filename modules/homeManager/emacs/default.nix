@@ -88,7 +88,6 @@ in
     ghostel = self.manualPackages.ghostel;
 
     # melpaPackages
-    eglot-templ = self.melpaPackages.eglot-templ;
     # The latest release on NonGNU ELPA is 1.15.0 which was released in 2024.
     # The latest release on MELPA stable is 1.14.2 which is even older.
     evil = self.melpaPackages.evil.overrideAttrs (prev: {
@@ -110,6 +109,7 @@ in
     # So we have to use the version on MELPA.
     diff-hl = self.melpaPackages.diff-hl;
     org-mime = self.melpaPackages.org-mime;
+    yasnippet = self.melpaPackages.yasnippet;
 
     # melpaStablePackages
     apheleia = self.melpaStablePackages.apheleia;
@@ -200,7 +200,27 @@ in
 
       # Snippet
       tempel
-      eglot-tempel
+      # As of Eglot 1.24.31 (bundled with Emacs 31.1), it requires YASnippet
+      # to claim itself supporting snippetSupport.
+      # Language servers installed by the Nixpkgs package vscode-langservers-extracted,
+      # such as vscode-json-language-server requires the client to support
+      # snippetSupport, otherwise, no completion items will be returned.
+      #
+      # Previously, we used eglot-tempel as a replacement for YASnippet.
+      # But it sometimes produces incorrectly indented expansion.
+      # Here are the steps to reproduce:
+      # 1. Open a Lua buffer.
+      # 2. Assume the buffer has Eglot enabled, and emmylua_ls is the LSP server.
+      # 3. Go to a top-level function.
+      # 4. Open a newline in the function body.
+      # 5. Type \"if\".
+      # 6. See the snippet completion candidate \"if\".
+      # 7. Select the candidate and expand it.
+      # 8. See the keyword "end" incorrectly indented.
+      #
+      # Instead of fixing eglot-tempel, just use YASnippet,
+      # the official supported snippet engine of Eglot.
+      yasnippet
 
       # Reading
       olivetti
