@@ -95,6 +95,11 @@ Format SCRATCH, and then invoke CALLBACK."
           "prettier"
           "--parser=html"
           "--stdin-filepath" filepath))
+  (setf (alist-get 'prettier-json apheleia-formatters)
+        '("apheleia-npx"
+          "prettier"
+          "--parser=json"
+          "--stdin-filepath" filepath))
 
   ;; The built-in bean-format formatter uses input.
   ;; But it actually supports reading from stdin directly.
@@ -136,6 +141,7 @@ Format SCRATCH, and then invoke CALLBACK."
      (js-mode . prettier-javascript)
      (js-ts-mode . prettier-javascript)
      (js-jsx-mode . prettier-javascript)
+     (json-ts-mode . prettier-json)
      (typescript-mode . prettier-typescript)
      (typescript-ts-mode . prettier-typescript)
      (tsx-ts-mode . prettier-typescript)

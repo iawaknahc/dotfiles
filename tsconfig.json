@@ -3,6 +3,6 @@
   "references": [
     { "path": "./modules/homeManager/firefox" },
     { "path": "./modules/homeManager/my-scripts" },
-    { "path": "./modules/homeManager/emacs" },
+    { "path": "./modules/homeManager/emacs" }
   ]
 }

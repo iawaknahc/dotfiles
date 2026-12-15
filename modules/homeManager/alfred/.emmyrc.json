@@ -7,8 +7,6 @@
     "typeCall": true
   },
   "workspace": {
-    "library": [
-      "~/.hammerspoon/Spoons/EmmyLua.spoon/annotations"
-    ]
+    "library": ["~/.hammerspoon/Spoons/EmmyLua.spoon/annotations"]
   }
 }
