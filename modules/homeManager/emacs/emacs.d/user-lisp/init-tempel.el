@@ -9,31 +9,28 @@
 (declare-function tempel-next "tempel")
 (declare-function tempel-previous "tempel")
 
-(defun my/tempel-templates-elisp ()
-  "Return a list of Elisp Tempel templates."
-  (let* ((file-name (buffer-file-name))
-         (file (if file-name (file-name-base file-name) "NO_FILE")))
-    `((elispfeature
-       ";;; " ,file ".el --- " ,file ".el -*- lexical-binding: t -*-" n
-       ";;; Commentary:" n
-       ";;; Code:" n
-       n
-       q
-       n
-       n
-       "(provide '" ,file ")" n
-       ";;; " ,file ".el ends here" n
-       :ann "Elisp file header"
-       :doc "Elisp file header"))))
+(defconst
+  my/tempel-templates-source--elisp
+  '((elispfeature
+     (p (let* ((file-name (buffer-file-name))
+               (file (if file-name (file-name-base file-name) "NO_FILE")))
+          file)
+        file
+        :noinsert)
+     ";;; " (s file) ".el --- " (s file) ".el -*- lexical-binding: t -*-" n
+     ";;; Commentary:" n
+     ";;; Code:" n
+     n
+     q
+     n
+     n
+     "(provide '" (s file) ")" n
+     ";;; " (s file) ".el ends here" n
+     :ann "Elisp file header"
+     :doc "Elisp file header"))
+  "Templates for Elisp.")
 
-(setq
- tempel-template-sources
- nil)
-
-(defun my/tempel--add-my/tempel-templates-elisp-to-tempel-template-sources ()
-  "Add `my/tempel-templates-elisp' to `tempel-template-sources'."
-  (add-hook 'tempel-template-sources 'my/tempel-templates-elisp nil t))
-(add-hook 'emacs-lisp-mode-hook #'my/tempel--add-my/tempel-templates-elisp-to-tempel-template-sources)
+(setq tempel-template-sources '(my/tempel-templates-source--elisp))
 
 ;; We have configured the integration between tempel and `completion-at-point-functions'.
 ;; tempel has configured `exit-function' so we do not need to bind `tempel-complete' or `tempel-expand'.
