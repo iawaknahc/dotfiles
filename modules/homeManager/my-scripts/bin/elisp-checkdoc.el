@@ -1,4 +1,5 @@
 #!/usr/bin/env -S emacs --quick --script
+;;; -*- lexical-binding: t -*-
 
 (require 'checkdoc)
 
@@ -8,7 +9,7 @@
 ;; how the output look like.
 (advice-add
  'display-warning :override
- (lambda (type message &rest _)
+ (lambda (_type message &rest _)
    (setq my/checkdoc-had-warnings t)
    (princ (format "%s\n" (string-trim message)))))
 
