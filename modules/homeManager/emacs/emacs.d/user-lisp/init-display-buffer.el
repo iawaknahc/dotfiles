@@ -146,7 +146,7 @@ This is a `buffer-match-p' predicate function."
   "Return non-nil if BUFFER-OR-NAME is an *info* buffer shown from a *Help* buffer.
 This is a `buffer-match-p' predicate function."
   (when-let* ((selected-buf (window-buffer))
-              (_ (with-current-buffer selected-buf (derived-mode-p 'help-mode)))
+              (_ (string= "*Help*" (buffer-name selected-buf)))
               (_ (with-current-buffer buffer-or-name (derived-mode-p 'Info-mode))))
     t))
 
@@ -163,11 +163,13 @@ This is a `buffer-match-p' predicate function."
 
 (add-to-list
  'display-buffer-alist
- `((or (and (derived-mode . help-mode)
-            ;; The buffer displayed by `org-agenda-convert-date' in agenda view is
-            ;; built with `with-output-to-temp-buffer', which is a help-mode buffer.
-            ;; But I do not want it to be displayed in a side window.
-            (not ,(rx string-start "*Dates*" string-end)))
+ ;; There are many buffers in `help-mode', or a mode derived from it.
+ ;; For example,
+ ;; 1. The buffers created by `with-output-to-temp-buffer'.
+ ;; 2. The buffer "*Faces*" created by `list-faces-display'.
+ ;; 3. The buffer "*Colors*" created by `list-colors-display'.
+ ;; So we match the *Help* buffer by name.
+ `((or ,(rx string-start "*Help*" string-end)
        ,(function my/display-buffer-alist-from-help-to-info-match)
        ,(function my/display-buffer-alist-from-project-file-to-info-match)) .
        ;; display in a side window
