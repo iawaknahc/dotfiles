@@ -11,10 +11,12 @@
 (defvar mu4e-compose-context-policy)
 (defvar mu4e-confirm-quit)
 (defvar mu4e-context-policy)
+(defvar mu4e-contexts)
 (defvar mu4e-eldoc-support)
 (defvar mu4e-get-mail-command)
 (defvar mu4e-header-info-custom)
 (defvar mu4e-headers-advance-after-mark)
+(defvar mu4e-headers-custom-markers)
 (defvar mu4e-headers-date-format)
 (defvar mu4e-headers-eldoc-format)
 (defvar mu4e-headers-fields)
@@ -28,8 +30,10 @@
 (defvar mu4e-view-fields)
 (defvar mu4e-view-scroll-to-next)
 (declare-function mu4e "mu4e")
+(declare-function mu4e-context-vars "mu4e-context")
 (declare-function mu4e-quit "mu4e")
 (declare-function my/message-prompt-missing-multipart "my-email")
+(declare-function org-read-date "org")
 (declare-function sendmail-send-it "sendmail")
 
 ;;; Connect mu4e to Emacs facilities of email.
@@ -164,6 +168,45 @@
          "Trashed messages"
          :query "maildir:/[tT]rash/"
          :key ?t)))
+
+;;; Configure custom marking
+(defun my/mu4e-read-time ()
+  "Use `org-read-date' to get a Emacs time value."
+  (require 'org)
+  (org-read-date nil t))
+
+(defun my/mu4e-read-maildir ()
+  "Prompt the user to select one of all maildirs."
+  (let* ((maildirs (seq-mapcat (lambda (context)
+                                 (let* ((vars (mu4e-context-vars context))
+                                        (maildir-shortcuts (alist-get 'mu4e-maildir-shortcuts vars))
+                                        (maildirs (seq-map (lambda (shortcut)
+                                                             (plist-get shortcut :maildir))
+                                                           maildir-shortcuts)))
+                                   (remq nil maildirs)))
+                               mu4e-contexts)))
+    (completing-read
+     (format-prompt "Maildir" nil)
+     maildirs
+     nil
+     :require-match
+     nil
+     :no-hist)))
+
+(setq mu4e-headers-custom-markers
+      ;; "Older than" and "Newer than" are actually builtins.
+      ;; But it uses `mu4e-get-time-date' to read a date from me.
+      ;; I prefer using `org-read-date' instead.
+      ;; So they are redefined here.
+      '(("Older than"
+         (lambda (msg date) (time-less-p (mu4e-message-field msg :date) date))
+         my/mu4e-read-time)
+        ("Newer than"
+         (lambda (msg date) (time-less-p date (mu4e-message-field msg :date)))
+         my/mu4e-read-time)
+        ("Maildir"
+         (lambda (msg maildir) (string= maildir (mu4e-message-field msg :maildir)))
+         my/mu4e-read-maildir)))
 
 ;;; mu4e and Eldoc
 ;; Show more information in the echo area via Eldoc.
