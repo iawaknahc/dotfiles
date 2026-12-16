@@ -185,12 +185,7 @@ emacs-test:
 # Run Emacs byte-compile.
 emacs-byte-compile:
     find ./modules/homeManager/emacs/emacs.d/user-lisp -type f -name '*.el' \
-      | xargs -n1 -P {{num_cpus()}} emacs --batch \
-          --funcall package-activate-all \
-          --directory ./modules/homeManager/emacs/emacs.d/user-lisp \
-          --eval '(setq byte-compile-dest-file-function (lambda (_) (make-temp-file "emacs-byte-compile-")))' \
-          --eval '(setq byte-compile-error-on-warn t)' \
-          --funcall batch-byte-compile
+      | xargs elisp-byte-compile-check.el
 
 # Update `flake.lock` without touching `android-nixpkgs`
 flake-update:

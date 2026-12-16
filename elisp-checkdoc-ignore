@@ -1,2 +1,3 @@
 elisp-checkdoc.el
+elisp-byte-compile-check.el
 templates.el
