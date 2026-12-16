@@ -26,160 +26,72 @@
 (defvar mu4e-trash-without-flag)
 (defvar mu4e-update-interval)
 (defvar mu4e-view-fields)
-(defvar mu4e-view-mode-map)
 (defvar mu4e-view-scroll-to-next)
 (declare-function mu4e "mu4e")
-(declare-function mu4e-action-view-in-xwidget "mu4e-view")
-(declare-function mu4e-message-at-point "mu4e-message")
 (declare-function mu4e-quit "mu4e")
 (declare-function my/message-prompt-missing-multipart "my-email")
 (declare-function sendmail-send-it "sendmail")
 
+;;; Connect mu4e to Emacs facilities of email.
+;; Use mu4e in `compose-mail' (C-x m).
+(setq mail-user-agent 'mu4e-user-agent)
 ;; Use `sendmail-program' to send emails.
 ;; `report-emacs-bug' use this function to send emails.
 (setq send-mail-function #'sendmail-send-it)
-;; Use mu4e in `compose-mail' (C-x m).
-(setq mail-user-agent 'mu4e-user-agent)
 ;; This configures the command that the menu item Tools -> Read Mail executes.
 (setq read-mail-command #'mu4e)
-;; Set `default-directory' in Gnus buffers.
-;; So these buffers do not inherit `default-directory' from current buffer.
-(setq gnus-default-directory "~/Maildir/")
 
-;; Teach mu4e to retrieve emails.
+;;; Teach mu4e to retrieve emails.
 (setq mu4e-get-mail-command "mbsync --all")
-;; mbsync puts UID in the filename.
-;; Moving a mail without changing filename may retain a stale UID.
-(setq mu4e-change-filenames-when-moving t)
-;; When trash a mail, just move it to the trash directory without
-;; setting the T flag.
-;; This is particular important when mbsync is used.
-;; See https://github.com/djcb/mu/issues/1136#issuecomment-2543938870
-(setq mu4e-trash-without-flag t)
-;; Gmail represents labels as directories.
-;; So the same mail can appear in multiple directories.
-;; Accept that face and show them all.
-(setq mu4e-search-skip-duplicates nil)
-;; Do not ask when quitting mu4e.
-(setq mu4e-confirm-quit nil)
-;; Do not echo messages to echo area.
-(setq mu4e-hide-index-messages t)
-;; Update every 5 minutes.
-(setq mu4e-update-interval 300)
+
+;;; Tell mu4e where to write.
 ;; Save attachments to ~/Downloads/
 (setq mu4e-attachment-dir "~/Downloads/")
 
-;; Contexts
+;;; Start mu4e in background and keep it running
+(defun my/mu4e-start-in-background ()
+  "Start mu4e in background."
+  (mu4e t))
+(add-hook 'emacs-startup-hook #'my/mu4e-start-in-background)
+
+;;; Prevent myself from doing something wrong
+;; Ask myself if I really want to send a message without HTML.
+(add-hook 'message-send-hook #'my/message-prompt-missing-multipart)
+
+;;; Configure contexts
 (setq mu4e-context-policy 'pick-first)
 (setq mu4e-compose-context-policy 'ask-if-none)
+(with-eval-after-load 'mu4e
+  (require 'init-mu4e-contexts))
 
-;; Do not move to the next message when scrolled to the end of a message.
-(setq mu4e-view-scroll-to-next nil)
+;;; Privacy related configuration
 ;; FIXME: In mu4e 1.14.4, the generated HTML has CSP hard-coded to disallow loading images,
 ;; regardless of the value of `gnus-blocked-images'.
 ;; FIXME: In mu4e 1.14.5, migrate from `gnus-blocked-images' to `mu4e-view-remote-image-policy'.
 ;; See https://github.com/djcb/mu/commit/3077400035f2330deb4def519f92960df47a4309
 ;; Load remote images.
 (setq gnus-blocked-images nil)
+
+;;; General configuration of mu4e
+;; Do not ask when quitting mu4e.
+(setq mu4e-confirm-quit nil)
+;; Do not echo messages to echo area.
+(setq mu4e-hide-index-messages t)
+;; Update every 5 minutes.
+(setq mu4e-update-interval 300)
+;; Do not move to the next message when scrolled to the end of a message.
+(setq mu4e-view-scroll-to-next nil)
 ;; Show the Date: header three times, in different forms.
 ;; 1. The original header.
 ;; 2. The original header converted to local timezone.
 ;; 3. The lapsed time in human readable form.
 (setq gnus-article-date-headers '(original local lapsed))
+;; Configure how mu4e display date and time.
+(setq mu4e-headers-date-format "%F") ; 2006-01-02
+(setq mu4e-headers-time-format "%T") ; 03:04:05
 
-;; 2006-01-02
-(setq mu4e-headers-date-format "%F")
-(setq mu4e-headers-time-format "%T")
-(setq mu4e-headers-fields
-      `((:maildir-first-component . 30)
-        (:datetime-local . ,(length "2006-01-02 03:04:05"))
-        (:flags . 6)
-        (:from . 30)
-        (:subject . nil)))
-;; Show more information in the echo area via Eldoc.
-(setq mu4e-eldoc-support t)
-;; %F is the stringified Lisp form of flags, for example, (seen personal).
-;; %s is the subject.
-(setq mu4e-headers-eldoc-format "%F %s")
-
-;; By default, when `mu4e-search-include-related' is t,
-;; forwarded messages in another maildir (for example, Sent Mail) appears in Inbox.
-;; This is very confusing.
-;; If we really want to see the thread of a particular message,
-;; we should invoke `mu4e-action-show-thread', which is bound to "a s" in the headers view.
-(setq mu4e-search-include-related nil)
-
-(setq mu4e-view-fields
-      `(:from
-        :to
-        :cc
-        :bcc
-        :subject
-        :mailing-list
-        :date
-        :flags
-        :tags
-        :labels
-        :message-id
-        :maildir
-        :path-abbreviated))
-
-(setq mu4e-bookmarks
-      '((:name
-         "Unread non-junk messages"
-         ;; Sometimes I would accidentally trash an unread message in the inbox.
-         ;; That will cause me to miss a message.
-         :query "flag:unread AND NOT maildir:/[jJ]unk/ AND NOT maildir:/[sS]pam/"
-         :key ?u
-         ;; Make this favorite.
-         ;; This will be used in the global modeline.
-         ;; See https://www.djcbsoftware.nl/code/mu/mu4e/Modeline.html#Favorite-bookmark-modeline-item
-         :favorite t)
-        (:name
-         "Junk messages"
-         :query "maildir:/[jJ]unk/ OR maildir:/[sS]pam/"
-         :key ?j)
-        (:name
-         "Trashed messages"
-         :query "maildir:/[tT]rash/"
-         :key ?t)))
-
-(defun my/mu4e-headers-found-hook ()
-  "Fix the alignment of the header in the headers view.
-This is required because we set `left-margin-width' to 2 globally,
-which mu4e does not account for.
-
-Although the documentation says we should add a hook to
-`mu4e-headers-mode-hook', `header-line-format' was actually set
-before `mu4e-headers-found-hook' is run.
-See https://github.com/djcb/mu/blob/v1.14.3/mu4e/mu4e.texi#L4996
-and https://github.com/djcb/mu/blob/v1.14.3/mu4e/mu4e-headers.el#L888"
-  (push '(:eval (make-string left-margin-width ?\s)) header-line-format))
-(add-hook 'mu4e-headers-found-hook #'my/mu4e-headers-found-hook)
-
-(defun my/mu4e-view-in-xwidget-action ()
-  "Call `mu4e-action-view-in-xwidget' with the message at point.
-It is literally a shortcut to `a x`.
-But `a` is not implemented as a keymap,
-so we need this wrapper."
-  (interactive)
-  (let ((msg (mu4e-message-at-point)))
-    (mu4e-action-view-in-xwidget msg)))
-
-(defun my/mu4e-quit (&optional quit)
-  "`mu4e-quit' with the meaning of prefix argument swapped.
-
-If QUIT is non-nil, quit mu4e.
-Otherwise, bury the buffer."
-  (interactive "P")
-  (mu4e-quit (not quit)))
-
+;;; Configure custom headers
 (with-eval-after-load 'mu4e
-  (keymap-set mu4e-view-mode-map "X" #'my/mu4e-view-in-xwidget-action)
-  ;; Rebind q to `my/mu4e-quit' so that q without prefix argument
-  ;; just bury the buffer, keep the update timer running.
-  (keymap-set mu4e-main-mode-map "q" #'my/mu4e-quit)
-
   (add-to-list
    'mu4e-header-info-custom
    '(:maildir-first-component
@@ -208,10 +120,64 @@ Otherwise, bury the buffer."
      :help "Abbreviated path to the message on the filesystem"
      :function (lambda (msg)
                  (let* ((path (mu4e-message-field msg :path)))
-                   (abbreviate-file-name path)))))
+                   (abbreviate-file-name path))))))
+;; Configure the columns in the headers view.
+(setq mu4e-headers-fields
+      `((:maildir-first-component . 30)
+        (:datetime-local . ,(length "2006-01-02 03:04:05"))
+        (:flags . 6)
+        (:from . 30)
+        (:subject . nil)))
+;; Configure the header of the message view.
+(setq mu4e-view-fields
+      `(:from
+        :to
+        :cc
+        :bcc
+        :subject
+        :mailing-list
+        :date
+        :flags
+        :tags
+        :labels
+        :message-id
+        :maildir
+        :path-abbreviated))
 
-  (require 'init-mu4e-contexts))
+;;; Configure mu4e bookmarks
+(setq mu4e-bookmarks
+      '((:name
+         "Unread non-junk messages"
+         ;; Sometimes I would accidentally trash an unread message in the inbox.
+         ;; That will cause me to miss a message.
+         :query "flag:unread AND NOT maildir:/[jJ]unk/ AND NOT maildir:/[sS]pam/"
+         :key ?u
+         ;; Make this favorite.
+         ;; This will be used in the global modeline.
+         ;; See https://www.djcbsoftware.nl/code/mu/mu4e/Modeline.html#Favorite-bookmark-modeline-item
+         :favorite t)
+        (:name
+         "Junk messages"
+         :query "maildir:/[jJ]unk/ OR maildir:/[sS]pam/"
+         :key ?j)
+        (:name
+         "Trashed messages"
+         :query "maildir:/[tT]rash/"
+         :key ?t)))
 
+;;; mu4e and Eldoc
+;; Show more information in the echo area via Eldoc.
+(setq mu4e-eldoc-support t)
+;; %F is the stringified Lisp form of flags, for example, (seen personal).
+;; %s is the subject.
+(setq mu4e-headers-eldoc-format "%F %s")
+
+;;; Various specific tweaks
+
+;;;; Fix `default-directory' in email related buffers.
+;; Set `default-directory' in Gnus buffers.
+;; So these buffers do not inherit `default-directory' from current buffer.
+(setq gnus-default-directory "~/Maildir/")
 ;; Set `default-directory' in mu4e buffers.
 ;; So these buffers do not inherit `default-directory' from current buffer.
 (defun my/mu4e-set-default-directory ()
@@ -223,15 +189,57 @@ Otherwise, bury the buffer."
 ;; `mu4e-compose-mode' has `default-directory' set to `mu4e-attachment-dir'.
 ;; See https://github.com/emacsmirror/mu4e/blob/v1.14.4/mu4e/mu4e-draft.el#L671
 
-;; Start mu4e in background so that the update timer starts
-;; running along with Emacs.
-(defun my/mu4e-start-in-background ()
-  "Start mu4e in background."
-  (mu4e t))
-(add-hook 'emacs-startup-hook #'my/mu4e-start-in-background)
+;;;; Fix the alignment of the header in the headers view.
+(defun my/mu4e-headers-found-hook ()
+  "Fix the alignment of the header in the headers view.
+This is required because we set `left-margin-width' to 2 globally,
+which mu4e does not account for.
 
-;; Ask myself if I really want to send a message without HTML.
-(add-hook 'message-send-hook #'my/message-prompt-missing-multipart)
+Although the documentation says we should add a hook to
+`mu4e-headers-mode-hook', `header-line-format' was actually set
+before `mu4e-headers-found-hook' is run.
+See https://github.com/djcb/mu/blob/v1.14.3/mu4e/mu4e.texi#L4996
+and https://github.com/djcb/mu/blob/v1.14.3/mu4e/mu4e-headers.el#L888"
+  (push '(:eval (make-string left-margin-width ?\s)) header-line-format))
+(add-hook 'mu4e-headers-found-hook #'my/mu4e-headers-found-hook)
+
+;;;; Fix compatibility issues between mu4e and mbsync.
+;; When trash a mail, just move it to the trash directory without
+;; setting the T flag.
+;; This is particular important when mbsync is used.
+;; See https://github.com/djcb/mu/issues/1136#issuecomment-2543938870
+(setq mu4e-trash-without-flag t)
+;; mbsync puts UID in the filename.
+;; Moving a mail without changing filename may retain a stale UID.
+(setq mu4e-change-filenames-when-moving t)
+
+;;;; Fix compatibility issues between mu4e and Gmail.
+;; Gmail represents labels as directories.
+;; So the same mail can appear in multiple directories.
+;; Accept that fact and show them all.
+(setq mu4e-search-skip-duplicates nil)
+
+;;;; Make sure only messages physically in the inbox are shown there.
+;; By default, when `mu4e-search-include-related' is t,
+;; forwarded messages in another maildir (for example, Sent Mail) appears in Inbox.
+;; This is very confusing.
+;; If we really want to see the thread of a particular message,
+;; we should invoke `mu4e-action-show-thread', which is bound to "a s" in the headers view.
+(setq mu4e-search-include-related nil)
+
+;;; Keybindings
+(defun my/mu4e-quit (&optional quit)
+  "`mu4e-quit' with the meaning of prefix argument swapped.
+
+If QUIT is non-nil, quit mu4e.
+Otherwise, bury the buffer."
+  (interactive "P")
+  (mu4e-quit (not quit)))
+
+(with-eval-after-load 'mu4e
+  ;; Rebind q to `my/mu4e-quit' so that q without prefix argument
+  ;; just bury the buffer, keep the update timer running.
+  (keymap-set mu4e-main-mode-map "q" #'my/mu4e-quit))
 
 (provide 'init-mu4e)
 ;;; init-mu4e.el ends here
