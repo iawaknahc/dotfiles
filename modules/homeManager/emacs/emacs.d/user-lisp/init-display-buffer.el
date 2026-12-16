@@ -8,10 +8,9 @@
 ;;; Set the base action
 ;; The intention is to avoid splitting windows.
 ;; Sometimes it is unavoidable because packages have hard-coded '(inhibit-same-window . t).
-;; In that case, we use `display-buffer-in-direction'
+;; In that case, we use `display-buffer-pop-up-window' and `display-buffer-below-selected'.
 (setq display-buffer-base-action
-      `((
-         ;; Reuse a window already showing the buffer.
+      `((;; Reuse a window already showing the buffer.
          display-buffer-reuse-window
          ;; Reuse a window whose major mode is the same as that of the buffer about to being displayed.
          display-buffer-reuse-mode-window
@@ -19,18 +18,25 @@
          display-buffer-same-window
          ;; Reuse a window which is not dedicated.
          display-buffer-use-some-window
-         ;; As a last resort, make a new window on the right
-         display-buffer-in-direction) .
-         ;; in the selected frame
-         ((reusable-frames . the-selected-frame)
-          ;; Allow reusing the selected window
-          (inhibit-same-window . nil)
-          ;; Use the most recently used window
-          (some-window . mru)
-          ;; Make a window on the right
-          (direction . right)
-          ;; relative to `window-main-window'.
-          (window . main))))
+         ;; Make a new window with `split-window-preferred-function'.
+         display-buffer-pop-up-window
+         ;; As a last resort, split a window below the selected.
+         display-buffer-below-selected)
+        ;; in the selected frame
+        . ((reusable-frames . the-selected-frame)
+           ;; Allow reusing the selected window
+           (inhibit-same-window . nil)
+           ;; Use the most recently used window
+           (some-window . mru))))
+
+;; Prefer a vertical split by default.
+(setq split-window-preferred-direction 'vertical)
+;; The window height on MacBook is about 50.
+;; So 40 means permitting 2 windows stacked.
+(setq split-height-threshold 40)
+;; The window width on MacBook is about 180.
+;; So 100 means permitting 2 windows side by side.
+(setq split-width-threshold 100)
 
 ;;; Fix Magit commit flow
 ;; By default, `magit-commit-show-diff' is non-nil.
@@ -162,8 +168,6 @@ This is a `buffer-match-p' predicate function."
             ;; built with `with-output-to-temp-buffer', which is a help-mode buffer.
             ;; But I do not want it to be displayed in a side window.
             (not ,(rx string-start "*Dates*" string-end)))
-       ;; The buffer displayed by `org-capture'.
-       ,(rx string-start "*Org Select*" string-end)
        ,(function my/display-buffer-alist-from-help-to-info-match)
        ,(function my/display-buffer-alist-from-project-file-to-info-match)) .
        ;; display in a side window
