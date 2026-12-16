@@ -2,8 +2,10 @@
 ;;; Commentary:
 ;;; Code:
 
+(defvar calendar-buffer)
 (defvar magit-commit-show-diff)
 (defvar org-agenda-window-setup)
+(declare-function calendar-buffer-list "calendar")
 
 ;;; Set the base action
 ;; The intention is to avoid splitting windows.
@@ -62,6 +64,46 @@
 ;; See https://github.com/emacs-mirror/emacs/blob/emacs-31.1/lisp/org/org-macs.el#L1846
 (setq org-agenda-window-setup 'current-window)
 
+;;; Restore the intended user experience of *Calendar*
+;; Show *Calendar* in a split window above the selected window.
+;;
+;; Displaying *Calendar* in a new window works around this bug:
+;; 1. Visit a Dired buffer.
+;; 2. Run some command that calls `org-read-date'.
+;;    Assume `org-read-date-popup-calendar' is non-nil.
+;; 3. Suppose *Calendar* is displayed in the window where
+;;    the Dired buffer is in.
+;; 4. Type in the date and *Calendar* is buried.
+;; 5. Type q to quit the Dired buffer.
+;; 6. See *Calendar* be popped to.
+;;    This is unwanted because we never display
+;;    *Calendar* explicitly ourselves.
+(add-to-list 'display-buffer-alist
+             '((derived-mode . calendar-mode)
+               . ((display-buffer-reuse-window
+                   display-buffer-in-direction)
+                  . ((direction . above)
+                     (window . selected)))))
+
+(defun my/calendar-auxiliary-buffer-p (buffer-or-name &rest _args)
+  "Return non-nil if BUFFER-OR-NAME is a calendar helper buffer.
+This is a `buffer-match-p' predicate function."
+  (let ((buffer (get-buffer buffer-or-name)))
+    (and (fboundp #'calendar-buffer-list)
+         (boundp 'calendar-buffer)
+         (memq buffer (calendar-buffer-list))
+         (not (eq buffer (get-buffer calendar-buffer))))))
+
+;; Display auxiliary buffers of *Calendar* in a window that
+;; is not displaying *Calendar*.
+(add-to-list 'display-buffer-alist
+             `(,#'my/calendar-auxiliary-buffer-p
+               . ((display-buffer-reuse-window
+                   display-buffer-use-some-window)
+                  ;; When the auxiliary buffers of *Calendar* are being displayed,
+                  ;; it is very likely that *Calendar* is in the selected window.
+                  ;; So this is a heuristic.
+                  . ((inhibit-same-window . t)))))
 
 ;;; Buffers that I prefer displaying in the bottom side window.
 (add-to-list
