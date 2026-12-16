@@ -11,6 +11,7 @@
 (defvar org-agenda-prefix-format)
 (defvar org-agenda-show-all-dates)
 (defvar org-agenda-sorting-strategy)
+(defvar org-agenda-sticky)
 (defvar org-archive-sibling-heading)
 (defvar org-attach-id-dir)
 (defvar org-capture-templates)
@@ -254,6 +255,23 @@
            (seq string-start
                 "beorg.org"
                 string-end))))
+
+;; Compatibility with `org-calendar-goto-agenda'.
+;; As of Org 9.8.10, `org-calendar-goto-agenda' uses the fixed
+;; agenda buffer name "*Org Agenda(a)*".
+;; That name is only used when `org-agenda-sticky' is non-nil,
+;; and the agenda view is created with "C-c a a".
+;;
+;; The intended workflow is:
+;; 1. Type "C-c a a" to open "*Org Agenda(a)*".
+;; 2. Type "c" to open "*Calendar*", and that buffer is now focused.
+;; 3. Go to another week, and type "c" to call `org-calendar-goto-agenda'.
+;; 4. The original "*Org Agenda(a)*" is refreshed, and is now focused.
+;; 5. We can now repeat from Step 2.
+;;
+;; Apart from this compatibility fix, `org-agenda-sticky' causes
+;; Org not to refresh the agenda view unless we ask it to do so.
+(setq org-agenda-sticky t)
 
 ;; Customize todo, tags, and search such that the entry's date is shown.
 (setq
