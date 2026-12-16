@@ -5,7 +5,7 @@
 (defvar magit-commit-show-diff)
 (defvar org-agenda-window-setup)
 
-;; Set the base action.
+;;; Set the base action
 ;; The intention is to avoid splitting windows.
 ;; Sometimes it is unavoidable because packages have hard-coded '(inhibit-same-window . t).
 ;; In that case, we use `display-buffer-in-direction'
@@ -32,6 +32,7 @@
           ;; relative to `window-main-window'.
           (window . main))))
 
+;;; Fix Magit commit flow
 ;; By default, `magit-commit-show-diff' is non-nil.
 ;; When commit, Magit first shows the commit buffer, followed by the diff buffer.
 ;; But `magit-commit-diff-inhibit-same-window' is nil by default, thus,
@@ -42,8 +43,7 @@
 ;; The diff is already included in the commit buffer.
 (setq magit-commit-show-diff nil)
 
-;; *Org Agenda*
-;;
+;;; *Org Agenda*
 ;; I used to set `org-agenda-window-setup' to other-tab,
 ;; but that would always create new tabs in the following case:
 ;; 1. Hit c in the agenda to open calendar
@@ -63,7 +63,7 @@
 (setq org-agenda-window-setup 'current-window)
 
 
-;; Buffers that I prefer displaying in the bottom side window.
+;;; Buffers that I prefer displaying in the bottom side window.
 (add-to-list
  'display-buffer-alist
  `((or (derived-mode . compilation-mode)
@@ -86,8 +86,7 @@
        ;; spanning 1/3 of the frame height.
        (window-height . 0.33)))))
 
-;; Buffers that I prefer displaying in the right side window.
-
+;;; Buffers that I prefer displaying in the right side window.
 ;; Here is a concrete example of I know for sure where an *info* buffer should go.
 ;; Docstrings include reference to various Info manuals.
 ;; When I follow the reference,
@@ -131,7 +130,7 @@ This is a `buffer-match-p' predicate function."
          ;; spanning 80 columns.
          (window-width . 80)))))
 
-
+;;; Maximizing windows
 (defun my/maximize-window (&optional window)
   "Like `maximize-window', but ignore is set to `safe'.
 If WINDOW is nil, it is selected window."
