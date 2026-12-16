@@ -27,9 +27,11 @@ setup: clean npm-install
 [parallel]
 check: harper typos codespell test elisp-checkdoc emacs-byte-compile shellcheck stylua-check ruff-check shfmt-check ruff-format-check nufmt-check pyrefly ty tsc-check prettier-json-check yamlfmt-lint tombi-format-check rumdl-check
 
+# As of 2026-12-16, we have about 100 Elisp files.
+# Using -n 60 means 2 batches.
 # Run checker `elisp-checkdoc`
 elisp-checkdoc:
-    just list-tracked --ignore-file elisp-checkdoc-ignore --extension el | xargs elisp-checkdoc.el
+    just list-tracked --ignore-file elisp-checkdoc-ignore --extension el | xargs -n 60 -P 2 elisp-checkdoc.el
 
 # Run checker `shellcheck`
 shellcheck:
@@ -182,11 +184,12 @@ emacs-test:
       $(fd --type file --glob '*-tests.el' modules/homeManager/emacs/emacs.d/test | sort | sed 's/^/--load /') \
       --funcall ert-run-tests-batch-and-exit
 
-# Each file is byte-compile in isolation, so previous requires will not affect the compilation.
+# As of 2026-12-16, we have about 100 Elisp files.
+# Using -n 60 means 2 batches.
 # Run Emacs byte-compile.
 emacs-byte-compile:
     find ./modules/homeManager/emacs/emacs.d/user-lisp -type f -name '*.el' \
-      | xargs elisp-byte-compile-check.el
+      | xargs -n 60 -P 2 elisp-byte-compile-check.el
 
 # Update `flake.lock` without touching `android-nixpkgs`
 flake-update:
