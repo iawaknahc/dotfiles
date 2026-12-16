@@ -102,10 +102,6 @@ This is a `buffer-match-p' predicate function."
 ;; Do not replace *Calendar* with buffers displayed from it,
 ;; such as:
 ;; 1. `org-calendar-goto-agenda' (bound to "c").
-;; 2. `calendar-list-holidays' (bound to "a").
-;; 3. `calendar-lunar-phases' (bound to "M").
-;; 4. `diary-view-entries' (bound to "d").
-;; and more.
 (add-to-list 'display-buffer-alist
              `(,#'my/display-buffer-from-calendar-p
                . ((display-buffer-reuse-window
@@ -127,7 +123,17 @@ This is a `buffer-match-p' predicate function."
        ,(rx string-start "*Warnings*" string-end)
        ;; The Eldoc buffer is in special-mode.
        ;; The buffer name keeps changing, thus we only match the prefix.
-       ,(rx string-start "*eldoc"))
+       ,(rx string-start "*eldoc")
+       ;; The buffer created by `org-agenda-convert-date'.
+       ,(rx string-start "*Dates*" string-end)
+       ;; Helper buffers of `calendar'.
+       ;; The names are constants defined in calendar.el.
+       ,(rx string-start "*Holidays*" string-end)             ; `holiday-buffer'
+       ,(rx string-start "*Phases of Moon*" string-end)       ; `lunar-phases-buffer'
+       ,(rx string-start "*Sunrise/Sunset Times*" string-end) ; `solar-sunrises-buffer'
+       ,(rx string-start "*Other Calendars*" string-end)      ; `calendar-other-calendars-buffer'
+       ,(rx string-start "*Yahrzeits*" string-end)            ; `calendar-hebrew-yahrzeit-buffer'
+       ,(rx string-start "*Fancy Diary Entries*" string-end)) ; `diary-fancy-buffer'
    ;; display in a side window
    . ((display-buffer-in-side-window) .
       ;; at the bottom
