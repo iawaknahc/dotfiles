@@ -24,6 +24,7 @@ npm-install:
 setup: clean npm-install
 
 # Run all checkers. Pyright and Basedpyright are not run because they are not turned on in Neovim.
+[parallel]
 check: harper typos codespell test elisp-checkdoc emacs-byte-compile shellcheck stylua-check ruff-check shfmt-check ruff-format-check nufmt-check pyrefly ty tsc-check prettier-json-check yamlfmt-lint tombi-format-check rumdl-check
 
 # Run checker `elisp-checkdoc`
