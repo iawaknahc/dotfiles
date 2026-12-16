@@ -126,8 +126,10 @@
 
 (setq mu4e-bookmarks
       '((:name
-         "Unread non-trashed non-junk messages"
-         :query "flag:unread AND NOT maildir:/[tT]rash/ AND NOT maildir:/[jJ]unk/ AND NOT maildir:/[sS]pam/"
+         "Unread non-junk messages"
+         ;; Sometimes I would accidentally trash an unread message in the inbox.
+         ;; That will cause me to miss a message.
+         :query "flag:unread AND NOT maildir:/[jJ]unk/ AND NOT maildir:/[sS]pam/"
          :key ?u
          ;; Make this favorite.
          ;; This will be used in the global modeline.
