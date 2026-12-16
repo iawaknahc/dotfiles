@@ -351,12 +351,24 @@ AST is the buffer parse tree."
   "Normalize the blank lines before every headline in the current buffer.
 This function works according to the following rules.
 
-1. A headline at the beginning of the buffer have no blank lines.
-2. Headlines with less than N blank lines originally have 1 blank line.
-3. Headlines with at least N blank lines originally have N blank lines.
+1. A headline at the beginning of the buffer has no blank lines.
+2. A headline that is the first child of a headline without content
+   has no blank lines.
+   Planning and property drawers are considered as content.
+3. Headlines with less than N blank lines originally have 1 blank line.
+4. Headlines with at least N blank lines originally have N blank lines.
 
 N is the absolute value of `org-cycle-separator-lines'.
-If `org-cycle-separator-lines' is 0, then N is taken to be 1."
+If `org-cycle-separator-lines' is 0, then N is taken to be 1.
+
+The rationale of the rules:
+1. Rule 1 should be obvious.
+2. A datetree contains many headlines with only sub-headlines.
+   Removing the blank lines between such a headline and its first
+   sub-headline gives a compact view with `org-cycle'.
+3. Rule 3 separates a headline from the preceding element with 1 blank
+   line.
+4. Rule 4 collapses too many blank lines into N."
   (interactive)
   (let ((n (max (abs org-cycle-separator-lines) 1)))
     ;; Edit in reverse order so that the positions are valid as
@@ -366,6 +378,10 @@ If `org-cycle-separator-lines' is 0, then N is taken to be 1."
                                     'headline
                                   #'identity)))
       (let* ((beg-headline (org-element-begin headline))
+             (parent (org-element-parent headline))
+             (first-child-of-empty-parent
+              (and (org-element-type-p parent 'headline)
+                   (eql (org-element-contents-begin parent) beg-headline)))
              (beg-preceding-blank-lines (save-excursion
                                           (goto-char beg-headline)
                                           (skip-chars-backward " \t\n")
@@ -378,9 +394,12 @@ If `org-cycle-separator-lines' is 0, then N is taken to be 1."
          ((bobp)
           nil)
          ;; Rule 2.
+         (first-child-of-empty-parent
+          nil)
+         ;; Rule 3.
          ((< number-of-blank-lines n)
           (insert "\n"))
-         ;; Rule 3.
+         ;; Rule 4.
          (t
           (insert (make-string n ?\n))))))))
 
