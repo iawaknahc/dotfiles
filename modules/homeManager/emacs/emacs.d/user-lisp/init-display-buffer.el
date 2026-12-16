@@ -2,10 +2,8 @@
 ;;; Commentary:
 ;;; Code:
 
-(defvar calendar-buffer)
 (defvar magit-commit-show-diff)
 (defvar org-agenda-window-setup)
-(declare-function calendar-buffer-list "calendar")
 
 ;;; Set the base action
 ;; The intention is to avoid splitting windows.
@@ -85,24 +83,27 @@
                   . ((direction . above)
                      (window . selected)))))
 
-(defun my/calendar-auxiliary-buffer-p (buffer-or-name &rest _args)
-  "Return non-nil if BUFFER-OR-NAME is a calendar helper buffer.
-This is a `buffer-match-p' predicate function."
-  (let ((buffer (get-buffer buffer-or-name)))
-    (and (fboundp #'calendar-buffer-list)
-         (boundp 'calendar-buffer)
-         (memq buffer (calendar-buffer-list))
-         (not (eq buffer (get-buffer calendar-buffer))))))
+(defun my/display-buffer-from-calendar-p (buffer-or-name &rest _args)
+  "Return non-nil if BUFFER-OR-NAME is displayed from a calendar window.
 
-;; Display auxiliary buffers of *Calendar* in a window that
-;; is not displaying *Calendar*.
+That is, the selected window shows a `calendar-mode' buffer other than
+BUFFER-OR-NAME.
+This is a `buffer-match-p' predicate function."
+  (let ((selected (window-buffer)))
+    (and (with-current-buffer selected (derived-mode-p 'calendar-mode))
+         (not (eq (get-buffer buffer-or-name) selected)))))
+
+;; Do not replace *Calendar* with buffers displayed from it,
+;; such as:
+;; 1. `org-calendar-goto-agenda' (bound to "c").
+;; 2. `calendar-list-holidays' (bound to "a").
+;; 3. `calendar-lunar-phases' (bound to "M").
+;; 4. `diary-view-entries' (bound to "d").
+;; and more.
 (add-to-list 'display-buffer-alist
-             `(,#'my/calendar-auxiliary-buffer-p
+             `(,#'my/display-buffer-from-calendar-p
                . ((display-buffer-reuse-window
                    display-buffer-use-some-window)
-                  ;; When the auxiliary buffers of *Calendar* are being displayed,
-                  ;; it is very likely that *Calendar* is in the selected window.
-                  ;; So this is a heuristic.
                   . ((inhibit-same-window . t)))))
 
 ;;; Buffers that I prefer displaying in the bottom side window.
