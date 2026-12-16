@@ -23,12 +23,24 @@
 (setq outline-minor-mode-highlight nil)
 ;; Show an indicator on Outline headings.
 (setq outline-minor-mode-use-buttons 'in-margins)
-;; Leave the blank line before the next heading visible when folding.
-;; Otherwise the fold ends at that blank line's beginning, and margin
-;; indicators of overlays there (e.g. diff-hl) show on the folded heading's line,
-;; breaking the assumption that diff-hl should only occupy at most 1 column
-;; in the left margin.
-(setq outline-blank-line t)
+;; When `outline-blank-line' is nil,
+;; the fold ends at the start of the last blank line
+;; before the next heading.
+;; When `diff-hl-margin-mode' is enabled, and the last blank line before
+;; the next heading is part of a hunk, its diff-hl indicator
+;; will be displayed on the folded heading.
+;; Since the indicator does not belong to the line of the folded
+;; heading, the indicator is displayed after other indicators.
+;; This makes the indicators of diff-hl not aligned.
+;; Setting `outline-blank-line' to t can work around this problem.
+;;
+;; However, `outline-blank-line' being t brings a bigger problem.
+;; The folded headings no longer look compact.
+;; This hurts readability.
+;;
+;; We favor the readability of folded headings.
+;; So we keep `outline-blank-line' nil.
+(setq outline-blank-line nil)
 
 ;; Muscle memory from org-mode.
 (with-eval-after-load 'outline
