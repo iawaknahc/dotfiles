@@ -1,4 +1,4 @@
-;;; init-display-line-numbers-mode.el --- init-display-line-numbers-mode.el -*- lexical-binding: t -*-
+;;; init-display-line-numbers-mode.el --- init-display-line-numbers-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

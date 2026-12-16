@@ -1,4 +1,4 @@
-;;; init-treesitter.el --- init-treesitter.el -*- lexical-binding: t -*-
+;;; init-treesitter.el --- init-treesitter.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

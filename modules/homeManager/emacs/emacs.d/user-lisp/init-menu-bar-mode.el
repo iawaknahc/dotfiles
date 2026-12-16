@@ -1,4 +1,4 @@
-;;; init-menu-bar-mode.el --- init-menu-bar-mode.el -*- lexical-binding: t -*-
+;;; init-menu-bar-mode.el --- init-menu-bar-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

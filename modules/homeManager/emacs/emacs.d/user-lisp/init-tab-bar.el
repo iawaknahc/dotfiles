@@ -1,4 +1,4 @@
-;;; init-tab-bar.el --- init-tab-bar.el -*- lexical-binding: t -*-
+;;; init-tab-bar.el --- init-tab-bar.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

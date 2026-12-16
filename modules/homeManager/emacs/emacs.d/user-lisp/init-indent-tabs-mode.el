@@ -1,4 +1,4 @@
-;;; init-indent-tabs-mode.el --- init-indent-tabs-mode.el -*- lexical-binding: t -*-
+;;; init-indent-tabs-mode.el --- init-indent-tabs-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

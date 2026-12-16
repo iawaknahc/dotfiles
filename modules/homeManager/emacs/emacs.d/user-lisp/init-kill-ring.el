@@ -1,4 +1,4 @@
-;;; init-kill-ring.el --- init-kill-ring.el -*- lexical-binding: t -*-
+;;; init-kill-ring.el --- init-kill-ring.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

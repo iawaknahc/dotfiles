@@ -1,4 +1,4 @@
-;;; init-repeat-mode.el --- init-repeat-mode.el -*- lexical-binding: t -*-
+;;; init-repeat-mode.el --- init-repeat-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

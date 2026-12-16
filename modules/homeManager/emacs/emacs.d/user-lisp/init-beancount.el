@@ -1,4 +1,4 @@
-;;; init-beancount.el --- init-beancount.el -*- lexical-binding: t -*-
+;;; init-beancount.el --- init-beancount.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

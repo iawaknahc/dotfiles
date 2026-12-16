@@ -1,4 +1,4 @@
-;;; init-calc.el --- init-calc.el -*- lexical-binding: t -*-
+;;; init-calc.el --- init-calc.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 
@@ -130,7 +130,7 @@ The exchange rates are fetched from `my/calc-currency-url-ecb' and
                   (defconst my/math-additional-units ',units))))
     (with-current-buffer (find-file-noselect my/calc-currency-file-path)
       (erase-buffer)
-      (insert ";;; my-currency-units.el --- my-currency-units.el -*- lexical-binding: t -*-
+      (insert ";;; my-currency-units.el --- my-currency-units.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

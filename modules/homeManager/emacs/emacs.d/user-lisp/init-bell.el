@@ -1,4 +1,4 @@
-;;; init-bell.el --- init-bell.el -*- lexical-binding: t -*-
+;;; init-bell.el --- init-bell.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

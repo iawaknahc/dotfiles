@@ -1,4 +1,4 @@
-;;; my-grep-mode.el --- my-grep-mode.el -*- lexical-binding: t -*-
+;;; my-grep-mode.el --- my-grep-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;
 ;; To search in a project, just use `my/project-find-regexp' (C-x p g).

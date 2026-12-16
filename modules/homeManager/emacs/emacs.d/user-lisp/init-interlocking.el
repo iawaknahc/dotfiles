@@ -1,4 +1,4 @@
-;;; init-interlocking.el --- init-interlocking.el -*- lexical-binding: t -*-
+;;; init-interlocking.el --- init-interlocking.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

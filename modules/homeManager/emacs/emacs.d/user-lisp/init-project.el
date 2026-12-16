@@ -1,4 +1,4 @@
-;;; init-project.el --- init-project.el -*- lexical-binding: t -*-
+;;; init-project.el --- init-project.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;
 ;;; Code:

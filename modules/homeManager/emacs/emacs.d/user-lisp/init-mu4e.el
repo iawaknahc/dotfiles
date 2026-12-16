@@ -1,4 +1,4 @@
-;;; init-mu4e.el --- init-mu4e.el -*- lexical-binding: t -*-
+;;; init-mu4e.el --- init-mu4e.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

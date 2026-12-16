@@ -1,4 +1,4 @@
-;;; init-dired.el --- init-dired.el -*- lexical-binding: t -*-
+;;; init-dired.el --- init-dired.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

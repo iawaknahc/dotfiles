@@ -1,4 +1,4 @@
-;;; my-rime.el --- my-rime.el -*- lexical-binding: t -*-
+;;; my-rime.el --- my-rime.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

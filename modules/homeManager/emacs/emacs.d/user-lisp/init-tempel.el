@@ -1,4 +1,4 @@
-;;; init-tempel.el --- init-tempel.el -*- lexical-binding: t -*-
+;;; init-tempel.el --- init-tempel.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 
@@ -17,7 +17,7 @@
           file)
         file
         :noinsert)
-     ";;; " (s file) ".el --- " (s file) ".el -*- lexical-binding: t -*-" n
+     ";;; " (s file) ".el --- " (s file) ".el -*- lexical-binding: t; -*-" n
      ";;; Commentary:" n
      ";;; Code:" n
      n

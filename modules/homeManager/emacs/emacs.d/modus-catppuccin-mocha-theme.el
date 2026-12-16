@@ -1,4 +1,4 @@
-;;; modus-catppuccin-mocha-theme.el --- Catppuccin Mocha built on the Modus themes -*- lexical-binding: t -*-
+;;; modus-catppuccin-mocha-theme.el --- Catppuccin Mocha built on the Modus themes -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 ;;

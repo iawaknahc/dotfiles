@@ -1,4 +1,4 @@
-;;; init-whitespace-mode.el --- init-whitespace-mode.el -*- lexical-binding: t -*-
+;;; init-whitespace-mode.el --- init-whitespace-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

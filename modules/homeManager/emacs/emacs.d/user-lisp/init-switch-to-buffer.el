@@ -1,4 +1,4 @@
-;;; init-switch-to-buffer.el --- init-switch-to-buffer.el -*- lexical-binding: t -*-
+;;; init-switch-to-buffer.el --- init-switch-to-buffer.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

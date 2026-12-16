@@ -1,4 +1,4 @@
-;;; init-sh-mode.el --- init-sh-mode.el -*- lexical-binding: t -*-
+;;; init-sh-mode.el --- init-sh-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

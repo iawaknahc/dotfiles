@@ -1,4 +1,4 @@
-;;; my-solar.el --- my-solar.el -*- lexical-binding: t -*-
+;;; my-solar.el --- my-solar.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

@@ -1,4 +1,4 @@
-;;; init-doc-view-mode.el --- init-doc-view-mode.el -*- lexical-binding: t -*-
+;;; init-doc-view-mode.el --- init-doc-view-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;; With mupdf installed, DocView will use it.
 ;; `doc-view-mupdf-use-svg' is non-nil by default.

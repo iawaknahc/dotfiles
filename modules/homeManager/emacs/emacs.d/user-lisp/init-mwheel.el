@@ -1,4 +1,4 @@
-;;; init-mwheel.el --- init-mwheel.el -*- lexical-binding: t -*-
+;;; init-mwheel.el --- init-mwheel.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

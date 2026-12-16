@@ -468,7 +468,7 @@ in
 
     # Use enabledEmailAccountsList so that the first context is the primary account.
     home.file.".emacs.d/user-lisp/init-mu4e-contexts.el".text = ''
-      ;;; -*- lexical-binding: t -*-
+      ;;; -*- lexical-binding: t; -*-
 
       (defvar mu4e-contexts)
       (declare-function make-mu4e-context "mu4e-context")

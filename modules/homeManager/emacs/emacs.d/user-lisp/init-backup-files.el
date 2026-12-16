@@ -1,4 +1,4 @@
-;;; init-backup-files.el --- init-backup-files.el -*- lexical-binding: t -*-
+;;; init-backup-files.el --- init-backup-files.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

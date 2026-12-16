@@ -1,4 +1,4 @@
-;;; init-org-mime.el --- init-org-mime.el -*- lexical-binding: t -*-
+;;; init-org-mime.el --- init-org-mime.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

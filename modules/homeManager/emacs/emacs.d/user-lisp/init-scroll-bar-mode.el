@@ -1,4 +1,4 @@
-;;; init-scroll-bar-mode.el --- init-scroll-bar-mode.el -*- lexical-binding: t -*-
+;;; init-scroll-bar-mode.el --- init-scroll-bar-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

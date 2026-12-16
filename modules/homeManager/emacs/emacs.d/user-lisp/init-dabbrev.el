@@ -1,4 +1,4 @@
-;;; init-dabbrev.el --- init-dabbrev.el -*- lexical-binding: t -*-
+;;; init-dabbrev.el --- init-dabbrev.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

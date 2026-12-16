@@ -1,4 +1,4 @@
-;;; init-completion-styles.el --- init-completion-styles.el -*- lexical-binding: t -*-
+;;; init-completion-styles.el --- init-completion-styles.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

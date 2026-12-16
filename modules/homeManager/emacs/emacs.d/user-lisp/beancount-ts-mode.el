@@ -1,4 +1,4 @@
-;;; beancount-ts-mode.el --- beancount-ts-mode.el -*- lexical-binding: t -*-
+;;; beancount-ts-mode.el --- beancount-ts-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

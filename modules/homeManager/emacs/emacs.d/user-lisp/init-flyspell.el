@@ -1,4 +1,4 @@
-;;; init-flyspell.el --- init-flyspell.el -*- lexical-binding: t -*-
+;;; init-flyspell.el --- init-flyspell.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

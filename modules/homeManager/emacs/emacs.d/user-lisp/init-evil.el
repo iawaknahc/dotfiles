@@ -1,4 +1,4 @@
-;;; init-evil.el --- init-evil.el -*- lexical-binding: t -*-
+;;; init-evil.el --- init-evil.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

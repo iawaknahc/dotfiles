@@ -1,4 +1,4 @@
-;;; init-theme.el --- init-theme.el -*- lexical-binding: t -*-
+;;; init-theme.el --- init-theme.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

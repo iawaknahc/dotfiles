@@ -1,4 +1,4 @@
-;;; my-holidays-tests.el --- my-holidays-tests.el -*- lexical-binding: t -*-
+;;; my-holidays-tests.el --- my-holidays-tests.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

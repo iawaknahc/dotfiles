@@ -1,4 +1,4 @@
-;;; my-lib.el --- my-lib.el -*- lexical-binding: t -*-
+;;; my-lib.el --- my-lib.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

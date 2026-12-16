@@ -1,4 +1,4 @@
-;;; init-completion-at-point.el --- init-completion-at-point.el -*- lexical-binding: t -*-
+;;; init-completion-at-point.el --- init-completion-at-point.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

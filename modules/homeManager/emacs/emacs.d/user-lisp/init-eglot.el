@@ -1,4 +1,4 @@
-;;; init-eglot.el --- init-eglot.el -*- lexical-binding: t -*-
+;;; init-eglot.el --- init-eglot.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

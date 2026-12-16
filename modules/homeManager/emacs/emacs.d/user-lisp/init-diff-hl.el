@@ -1,4 +1,4 @@
-;;; init-diff-hl.el --- init-diff-hl.el -*- lexical-binding: t -*-
+;;; init-diff-hl.el --- init-diff-hl.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

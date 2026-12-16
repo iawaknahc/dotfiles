@@ -1,4 +1,4 @@
-;;; my-calc.el --- my-calc.el -*- lexical-binding: t -*-
+;;; my-calc.el --- my-calc.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

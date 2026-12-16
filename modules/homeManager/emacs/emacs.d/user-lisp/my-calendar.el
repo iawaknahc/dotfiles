@@ -1,4 +1,4 @@
-;;; my-calendar.el --- my-calendar.el -*- lexical-binding: t -*-
+;;; my-calendar.el --- my-calendar.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

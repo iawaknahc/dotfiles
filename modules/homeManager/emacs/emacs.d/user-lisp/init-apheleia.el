@@ -1,4 +1,4 @@
-;;; init-apheleia.el --- init-apheleia.el -*- lexical-binding: t -*-
+;;; init-apheleia.el --- init-apheleia.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

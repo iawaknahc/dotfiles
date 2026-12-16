@@ -1,4 +1,4 @@
-;;; init-launcher.el --- init-launcher.el -*- lexical-binding: t -*-
+;;; init-launcher.el --- init-launcher.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

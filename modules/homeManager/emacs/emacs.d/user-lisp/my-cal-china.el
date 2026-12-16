@@ -1,4 +1,4 @@
-;;; my-cal-china.el --- my-cal-china.el -*- lexical-binding: t -*-
+;;; my-cal-china.el --- my-cal-china.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

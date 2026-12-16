@@ -1,4 +1,4 @@
-;;; my-xref.el --- my-xref.el -*- lexical-binding: t -*-
+;;; my-xref.el --- my-xref.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

@@ -1,4 +1,4 @@
-;;; init-what-cursor-position.el --- init-what-cursor-position.el -*- lexical-binding: t -*-
+;;; init-what-cursor-position.el --- init-what-cursor-position.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

@@ -1,4 +1,4 @@
-;;; init-eval-expression.el --- init-eval-expression.el -*- lexical-binding: t -*-
+;;; init-eval-expression.el --- init-eval-expression.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

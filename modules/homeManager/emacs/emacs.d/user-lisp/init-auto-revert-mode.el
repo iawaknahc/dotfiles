@@ -1,4 +1,4 @@
-;;; init-auto-revert-mode.el --- init-auto-revert-mode.el -*- lexical-binding: t -*-
+;;; init-auto-revert-mode.el --- init-auto-revert-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

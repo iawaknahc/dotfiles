@@ -1,4 +1,4 @@
-;;; init-timezone.el --- init-timezone.el -*- lexical-binding: t -*-
+;;; init-timezone.el --- init-timezone.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

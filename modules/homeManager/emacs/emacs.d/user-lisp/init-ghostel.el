@@ -1,4 +1,4 @@
-;;; init-ghostel.el --- init-ghostel.el -*- lexical-binding: t -*-
+;;; init-ghostel.el --- init-ghostel.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

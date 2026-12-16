@@ -1,4 +1,4 @@
-;;; my-datetime-tests.el --- my-datetime-tests.el -*- lexical-binding: t -*-
+;;; my-datetime-tests.el --- my-datetime-tests.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

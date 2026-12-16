@@ -1,4 +1,4 @@
-;;; init-mode-line.el --- init-mode-line.el -*- lexical-binding: t -*-
+;;; init-mode-line.el --- init-mode-line.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

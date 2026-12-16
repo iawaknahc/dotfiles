@@ -1,5 +1,5 @@
 #!/usr/bin/env -S emacs --quick --script
-;;; -*- lexical-binding: t -*-
+;;; -*- lexical-binding: t; -*-
 
 (require 'checkdoc)
 

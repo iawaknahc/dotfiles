@@ -1,4 +1,4 @@
-;;; init-electric-pair-mode.el --- init-electric-pair-mode.el -*- lexical-binding: t -*-
+;;; init-electric-pair-mode.el --- init-electric-pair-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

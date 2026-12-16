@@ -1,4 +1,4 @@
-;;; my-datetime.el --- my-datetime.el -*- lexical-binding: t -*-
+;;; my-datetime.el --- my-datetime.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 
 ;; The package defines a number of alternatives to the built-in functions.

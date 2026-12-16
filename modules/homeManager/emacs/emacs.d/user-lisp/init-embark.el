@@ -1,4 +1,4 @@
-;;; init-embark.el --- init-embark.el -*- lexical-binding: t -*-
+;;; init-embark.el --- init-embark.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;; The official documentation mentions that
 ;; describe-bindings can be remapped to embark-bindings.

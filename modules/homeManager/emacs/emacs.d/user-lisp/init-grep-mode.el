@@ -1,4 +1,4 @@
-;;; init-grep-mode.el --- init-grep-mode.el -*- lexical-binding: t -*-
+;;; init-grep-mode.el --- init-grep-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

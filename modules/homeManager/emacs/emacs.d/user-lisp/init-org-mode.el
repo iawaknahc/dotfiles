@@ -1,4 +1,4 @@
-;;; init-org-mode.el --- init-org-mode.el -*- lexical-binding: t -*-
+;;; init-org-mode.el --- init-org-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

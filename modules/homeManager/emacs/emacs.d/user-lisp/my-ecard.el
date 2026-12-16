@@ -1,4 +1,4 @@
-;;; my-ecard.el --- my-ecard.el -*- lexical-binding: t -*-
+;;; my-ecard.el --- my-ecard.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

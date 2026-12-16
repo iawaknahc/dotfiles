@@ -1,4 +1,4 @@
-;;; init-eldoc.el --- init-eldoc.el -*- lexical-binding: t -*-
+;;; init-eldoc.el --- init-eldoc.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

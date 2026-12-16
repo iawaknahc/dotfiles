@@ -1,4 +1,4 @@
-;;; my-email.el --- my-email.el -*- lexical-binding: t -*-
+;;; my-email.el --- my-email.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

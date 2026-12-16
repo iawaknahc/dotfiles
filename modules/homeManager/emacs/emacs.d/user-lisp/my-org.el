@@ -1,4 +1,4 @@
-;;; my-org.el --- my-org.el -*- lexical-binding: t -*-
+;;; my-org.el --- my-org.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

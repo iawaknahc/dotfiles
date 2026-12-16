@@ -1,4 +1,4 @@
-;;; init-keymap.el --- init-keymap.el -*- lexical-binding: t -*-
+;;; init-keymap.el --- init-keymap.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

@@ -357,7 +357,7 @@ in
       vars = lib.strings.join " " quoted;
     in
     ''
-      ;;; init-exec-path-from-shell.el --- init-exec-path-from-shell.el -*- lexical-binding: t -*-
+      ;;; init-exec-path-from-shell.el --- init-exec-path-from-shell.el -*- lexical-binding: t; -*-
       ;;; Commentary:
       ;;; Code:
 

@@ -1,4 +1,4 @@
-;;; my-thingatpt.el --- my-thingatpt.el -*- lexical-binding: t -*-
+;;; my-thingatpt.el --- my-thingatpt.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 
 ;; This library increments and decrements the thing at point.

@@ -1,4 +1,4 @@
-;;; init-consult.el --- init-consult.el -*- lexical-binding: t -*-
+;;; init-consult.el --- init-consult.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;
 ;;; Code:

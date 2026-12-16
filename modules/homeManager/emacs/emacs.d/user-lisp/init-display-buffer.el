@@ -1,4 +1,4 @@
-;;; init-display-buffer.el --- init-display-buffer.el -*- lexical-binding: t -*-
+;;; init-display-buffer.el --- init-display-buffer.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

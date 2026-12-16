@@ -1,4 +1,4 @@
-;;; init-echo-area.el --- init-echo-area.el -*- lexical-binding: t -*-
+;;; init-echo-area.el --- init-echo-area.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

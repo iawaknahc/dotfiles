@@ -1,4 +1,4 @@
-;;; init-hideshow.el --- init-hideshow.el -*- lexical-binding: t -*-
+;;; init-hideshow.el --- init-hideshow.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

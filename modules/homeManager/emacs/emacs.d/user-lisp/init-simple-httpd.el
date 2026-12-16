@@ -1,4 +1,4 @@
-;;; init-simple-httpd.el --- init-simple-httpd.el -*- lexical-binding: t -*-
+;;; init-simple-httpd.el --- init-simple-httpd.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

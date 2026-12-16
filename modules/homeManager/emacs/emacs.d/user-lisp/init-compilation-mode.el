@@ -1,4 +1,4 @@
-;;; init-compilation-mode.el --- init-compilation-mode.el -*- lexical-binding: t -*-
+;;; init-compilation-mode.el --- init-compilation-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;
 ;;; Code:

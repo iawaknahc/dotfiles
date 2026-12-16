@@ -1,4 +1,4 @@
-;;; init-font.el --- init-font.el -*- lexical-binding: t -*-
+;;; init-font.el --- init-font.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

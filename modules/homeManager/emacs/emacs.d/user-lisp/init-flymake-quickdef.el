@@ -1,4 +1,4 @@
-;;; init-flymake-quickdef.el --- init-flymake-quickdef.el -*- lexical-binding: t -*-
+;;; init-flymake-quickdef.el --- init-flymake-quickdef.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

@@ -1,4 +1,4 @@
-;;; init-so-long-mode.el --- init-so-long-mode.el -*- lexical-binding: t -*-
+;;; init-so-long-mode.el --- init-so-long-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

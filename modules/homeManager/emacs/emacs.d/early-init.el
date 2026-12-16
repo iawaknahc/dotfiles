@@ -1,4 +1,4 @@
-;;; early-init.el --- early-init.el -*- lexical-binding: t -*-
+;;; early-init.el --- early-init.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

@@ -1,4 +1,4 @@
-;;; init-ediff.el --- init-ediff.el -*- lexical-binding: t -*-
+;;; init-ediff.el --- init-ediff.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

@@ -1,4 +1,4 @@
-;;; init-visual-line-mode.el --- init-visual-line-mode.el -*- lexical-binding: t -*-
+;;; init-visual-line-mode.el --- init-visual-line-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

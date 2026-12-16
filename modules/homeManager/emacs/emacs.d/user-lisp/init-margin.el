@@ -1,4 +1,4 @@
-;;; init-margin.el --- init-margin.el -*- lexical-binding: t -*-
+;;; init-margin.el --- init-margin.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

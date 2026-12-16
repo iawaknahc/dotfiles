@@ -1,4 +1,4 @@
-;;; init-xterm.el --- init-xterm.el -*- lexical-binding: t -*-
+;;; init-xterm.el --- init-xterm.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

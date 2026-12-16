@@ -1,4 +1,4 @@
-;;; init-tool-bar-mode.el --- init-tool-bar-mode.el -*- lexical-binding: t -*-
+;;; init-tool-bar-mode.el --- init-tool-bar-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

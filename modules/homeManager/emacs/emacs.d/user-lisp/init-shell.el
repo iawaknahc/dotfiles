@@ -1,4 +1,4 @@
-;;; init-shell.el --- init-shell.el -*- lexical-binding: t -*-
+;;; init-shell.el --- init-shell.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

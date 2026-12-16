@@ -1,4 +1,4 @@
-;;; init-calendar.el --- init-calendar.el -*- lexical-binding: t -*-
+;;; init-calendar.el --- init-calendar.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

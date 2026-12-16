@@ -1,4 +1,4 @@
-;;; init-thingatpt.el --- init-thingatpt.el -*- lexical-binding: t -*-
+;;; init-thingatpt.el --- init-thingatpt.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

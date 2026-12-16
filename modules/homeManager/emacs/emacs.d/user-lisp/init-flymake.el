@@ -1,4 +1,4 @@
-;;; init-flymake.el --- init-flymake.el -*- lexical-binding: t -*-
+;;; init-flymake.el --- init-flymake.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

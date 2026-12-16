@@ -1,4 +1,4 @@
-;;; init-save-place-mode.el --- init-save-place-mode.el -*- lexical-binding: t -*-
+;;; init-save-place-mode.el --- init-save-place-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

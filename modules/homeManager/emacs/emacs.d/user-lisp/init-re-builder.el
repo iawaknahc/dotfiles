@@ -1,4 +1,4 @@
-;;; init-re-builder.el --- init-re-builder.el -*- lexical-binding: t -*-
+;;; init-re-builder.el --- init-re-builder.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

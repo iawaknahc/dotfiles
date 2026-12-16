@@ -1,4 +1,4 @@
-;;; init-hyperbole.el --- init-hyperbole.el -*- lexical-binding: t -*-
+;;; init-hyperbole.el --- init-hyperbole.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;
 ;; The only feature I need from Hyperbole is implicit button.

@@ -1,4 +1,4 @@
-;;; init-savehist-mode.el --- init-savehist-mode.el -*- lexical-binding: t -*-
+;;; init-savehist-mode.el --- init-savehist-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

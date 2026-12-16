@@ -1,4 +1,4 @@
-;;; init-outline-minor-mode.el --- init-outline-minor-mode.el -*- lexical-binding: t -*-
+;;; init-outline-minor-mode.el --- init-outline-minor-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

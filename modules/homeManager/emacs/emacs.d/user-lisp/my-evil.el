@@ -1,4 +1,4 @@
-;;; my-evil.el --- my-evil.el -*- lexical-binding: t -*-
+;;; my-evil.el --- my-evil.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

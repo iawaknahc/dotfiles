@@ -1,4 +1,4 @@
-;;; init-server.el --- init-server.el -*- lexical-binding: t -*-
+;;; init-server.el --- init-server.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;
 ;; On macOS, I tried using the Emacs service module of home-manager to

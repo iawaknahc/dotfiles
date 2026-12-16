@@ -1,4 +1,4 @@
-;;; init-help.el --- init-help.el -*- lexical-binding: t -*-
+;;; init-help.el --- init-help.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

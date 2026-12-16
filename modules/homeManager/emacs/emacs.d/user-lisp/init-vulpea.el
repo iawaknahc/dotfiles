@@ -1,4 +1,4 @@
-;;; init-vulpea.el --- init-vulpea.el -*- lexical-binding: t -*-
+;;; init-vulpea.el --- init-vulpea.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;
 ;; vulpea has 2 main entrypoints, namely `vulpea-find' and `vulpea-insert'.

@@ -1,4 +1,4 @@
-;;; init-lisp-interaction-mode.el --- init-lisp-interaction-mode.el -*- lexical-binding: t -*-
+;;; init-lisp-interaction-mode.el --- init-lisp-interaction-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

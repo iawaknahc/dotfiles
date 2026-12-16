@@ -1,4 +1,4 @@
-;;; init-search.el --- init-search.el -*- lexical-binding: t -*-
+;;; init-search.el --- init-search.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

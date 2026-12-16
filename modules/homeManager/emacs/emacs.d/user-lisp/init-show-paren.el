@@ -1,4 +1,4 @@
-;;; init-show-paren.el --- init-show-paren.el -*- lexical-binding: t -*-
+;;; init-show-paren.el --- init-show-paren.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

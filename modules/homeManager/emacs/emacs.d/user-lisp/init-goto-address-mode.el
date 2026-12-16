@@ -1,4 +1,4 @@
-;;; init-goto-address-mode.el --- init-goto-address-mode.el -*- lexical-binding: t -*-
+;;; init-goto-address-mode.el --- init-goto-address-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

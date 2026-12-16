@@ -1,4 +1,4 @@
-;;; init-annotation-function.el --- init-annotation-function.el -*- lexical-binding: t -*-
+;;; init-annotation-function.el --- init-annotation-function.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

@@ -1,4 +1,4 @@
-;;; my-vulpea.el --- my-vulpea.el -*- lexical-binding: t -*-
+;;; my-vulpea.el --- my-vulpea.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

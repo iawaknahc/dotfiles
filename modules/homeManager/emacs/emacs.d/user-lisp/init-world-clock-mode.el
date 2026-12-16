@@ -1,4 +1,4 @@
-;;; init-world-clock-mode.el --- init-world-clock-mode.el -*- lexical-binding: t -*-
+;;; init-world-clock-mode.el --- init-world-clock-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

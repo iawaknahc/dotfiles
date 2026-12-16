@@ -1,4 +1,4 @@
-;;; init-startup-screen.el --- init-startup-screen.el -*- lexical-binding: t -*-
+;;; init-startup-screen.el --- init-startup-screen.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

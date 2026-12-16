@@ -1,4 +1,4 @@
-;;; my-lunar.el --- my-lunar.el -*- lexical-binding: t -*-
+;;; my-lunar.el --- my-lunar.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

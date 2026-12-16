@@ -1,4 +1,4 @@
-;;; my-thingatpt-tests.el --- my-thingatpt-tests.el -*- lexical-binding: t -*-
+;;; my-thingatpt-tests.el --- my-thingatpt-tests.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

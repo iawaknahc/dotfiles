@@ -1,4 +1,4 @@
-;;; init-elisp.el --- init-elisp.el -*- lexical-binding: t -*-
+;;; init-elisp.el --- init-elisp.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

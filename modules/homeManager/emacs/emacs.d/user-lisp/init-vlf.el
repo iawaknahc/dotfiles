@@ -1,4 +1,4 @@
-;;; init-vlf.el --- init-vlf.el -*- lexical-binding: t -*-
+;;; init-vlf.el --- init-vlf.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

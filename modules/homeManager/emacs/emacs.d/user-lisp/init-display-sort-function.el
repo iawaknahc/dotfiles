@@ -1,4 +1,4 @@
-;;; init-display-sort-function.el --- init-display-sort-function.el -*- lexical-binding: t -*-
+;;; init-display-sort-function.el --- init-display-sort-function.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

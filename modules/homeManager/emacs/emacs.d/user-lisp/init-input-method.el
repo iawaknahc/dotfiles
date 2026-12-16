@@ -1,4 +1,4 @@
-;;; init-input-method.el --- init-input-method.el -*- lexical-binding: t -*-
+;;; init-input-method.el --- init-input-method.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

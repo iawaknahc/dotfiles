@@ -1,4 +1,4 @@
-;;; my-rng.el --- my-rng.el -*- lexical-binding: t -*-
+;;; my-rng.el --- my-rng.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

@@ -1,4 +1,4 @@
-;;; init-macos.el --- init-macos.el -*- lexical-binding: t -*-
+;;; init-macos.el --- init-macos.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

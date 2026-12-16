@@ -13,7 +13,7 @@ return {
     "elispfeature",
     fmt(
       [[
-      ;;; {2}.el --- {2}.el -*- lexical-binding: t -*-
+      ;;; {2}.el --- {2}.el -*- lexical-binding: t; -*-
       ;;; Commentary:
       ;;; Code:
 

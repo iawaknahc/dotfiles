@@ -1,4 +1,4 @@
-;;; init-editorconfig-mode.el --- init-editorconfig-mode.el -*- lexical-binding: t -*-
+;;; init-editorconfig-mode.el --- init-editorconfig-mode.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 

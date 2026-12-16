@@ -1,4 +1,4 @@
-;;; init-denote.el --- init-denote.el -*- lexical-binding: t -*-
+;;; init-denote.el --- init-denote.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 
