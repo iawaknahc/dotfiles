@@ -342,7 +342,7 @@ reverse_lookup_filter_jyut6ping3 = {
         -- The comment will be very long and unreadable.
         local result = jyut6ping3_reverse_lookup_db:lookup(candidate:get_genuine().text)
         if result ~= "" then
-          candidate.comment = candidate.comment .. " " .. result
+          candidate:get_genuine().comment = candidate:get_genuine().comment .. " " .. result
         end
       end
       yield(candidate)
@@ -416,9 +416,9 @@ reverse_lookup_filter_cangjie5 = {
           local character = utf8.char(codepoint)
           local code = cangjie5_reverse_lookup_db:lookup(character)
           if code ~= "" then
-            candidate.comment = candidate.comment .. " " .. humanize_cangjie5_code(code)
+            candidate:get_genuine().comment = candidate:get_genuine().comment .. " " .. humanize_cangjie5_code(code)
           else
-            candidate.comment = candidate.comment .. " " .. "NULL"
+            candidate:get_genuine().comment = candidate:get_genuine().comment .. " " .. "NULL"
           end
         end
       end
