@@ -83,6 +83,7 @@ keyboardLayout:
 - HStack:
     subviews:
     - Cell: button_numeric_keyboard
+    - Cell: button_rime
     - Cell: button_space
     - Cell: button_alphabetic_keyboard
     - Cell: button_return
@@ -549,3 +550,15 @@ button_foregroundStyle_alphabetic_keyboard:
   highlightColor: "#000000"
   normalColor: "#000000"
   text: "倉"
+
+button_rime:
+  size: {width: "168.75/1125"}
+  backgroundStyle: button_backgroundStyle
+  foregroundStyle: button_foregroundStyle_rime
+  action: {shortcut: "#RimeSwitcher"}
+button_foregroundStyle_rime:
+  buttonStyleType: text
+  fontSize: 16
+  highlightColor: "#000000"
+  normalColor: "#000000"
+  text: "Rime"
