@@ -413,7 +413,7 @@ end
 
 reverse_lookup_filter_cangjie5 = {
   init = function(env)
-    env.cangjie5_reverse_lookup_db = ReverseDb("build/cangjie5_hk.reverse.bin")
+    env.cangjie5_reverse_lookup_db = ReverseDb("build/cangjie5_hk_words_hk.reverse.bin")
   end,
   ---@param input Translation
   ---@param env Env
@@ -428,7 +428,7 @@ reverse_lookup_filter_cangjie5 = {
       local is_from_cangjie5 = false
       if is_from_user_input then
         local phrase = candidate:get_genuine():to_phrase()
-        is_from_cangjie5 = phrase.lang_name == "cangjie5_hk"
+        is_from_cangjie5 = phrase.lang_name == "cangjie5_hk_words_hk"
       end
 
       if is_prediction or (is_from_user_input and not is_from_cangjie5 and not is_sentence) then

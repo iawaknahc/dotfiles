@@ -1,0 +1,11 @@
+---
+name: cangjie5_hk_words_hk
+version: "2026.12.17"
+sort: original
+vocabulary: vocabulary-words-hk
+max_phrase_length: 1
+encoder:
+  rules: []
+import_tables:
+- cangjie5_hk
+...

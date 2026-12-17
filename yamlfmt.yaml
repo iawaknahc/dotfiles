@@ -28,7 +28,7 @@ line_ending: lf
 match_type: doublestar
 exclude:
 - "**/secrets/secrets.yaml"
-- "**/jyut6ping3.dict.yaml"
+- "**/*.dict.yaml"
 formatter:
   type: basic
 

@@ -50,11 +50,21 @@ engine:
   - lua_filter@simplifier_uniquifier
 
 translator:
-  dictionary: cangjie5_hk
+  dictionary: cangjie5_hk_words_hk
   prism: cangjie5_jyut6ping3
-  # enable_sentence is true by default.
-  # Typically Cangjie input methods expect the user to type character by character.
-  enable_sentence: false
+  # Type full codes consecutively to make a sentence, e.g. hqirgpd for 我哋.
+  # The weights of characters, from vocabulary-words-hk via cangjie5_hk_words_hk.dict.yaml,
+  # decide the segmentation.
+  # Without them, rare characters win as often as common ones,
+  # e.g. hqigi becomes 𮅣戈 instead of 我去.
+  #
+  # A sentence is made only when the input is not a full code.
+  # So aa is always 昌, never 日日.
+  enable_sentence: true
+  # enable_sentence alone does nothing when the input is a prefix of some longer code,
+  # e.g. hqio (我人) is a prefix of the code of 㸻.
+  # This makes a sentence in that case too, and puts it before the completions.
+  sentence_over_completion: true
   comment_format:
   - "xlit|abcdefghijklmnopqrstuvwxyz|日月金木水火土竹戈十大中一弓人心手口尸廿山女田難卜重|"
   # Based on my testing, I need to set this to 2.0 and jyut6ping3 to 0.0
