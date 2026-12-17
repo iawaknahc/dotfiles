@@ -109,7 +109,9 @@ schema_root:
   predictor:
     db: predict.db
     max_candidates: 0
-    max_iterations: 1
+    # Hamster v3 works very well with continuous prediction.
+    # Built-in keyboards like 廣東話倉頡 have continuous prediction as well.
+    max_iterations: 0
 
 translator_jyut6ping3:
   dictionary: jyut6ping3
@@ -125,7 +127,7 @@ translator_jyut6ping3:
 engine:
   processors:
   - recognizer
-  #- predictor
+  - predictor
   - key_binder
   - speller
   - punctuator

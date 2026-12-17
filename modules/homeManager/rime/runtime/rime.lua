@@ -27,6 +27,13 @@ local function get_rime_home()
   return nil
 end
 
+-- Guess whether the environment looks like Hamster.
+---@return boolean
+local function environment_maybe_hamster()
+  local prefix = "/private/var/mobile/Containers/Shared/AppGroup/"
+  return string.sub(package.path, 1, #prefix) == prefix
+end
+
 ---@param str string
 ---@param prefix string
 ---@return boolean
@@ -209,7 +216,7 @@ function snippet_translator(input, segment)
   end
 end
 
--- This filter is an important UX improvement for librime-predict.
+-- This filter is an important UX improvement for librime-predict with Squirrel.
 -- Without this filter, the candidates populated by librime-predict has no preedit.
 -- After committing a candidate, the prediction menu is shown automatically.
 -- But without preedit, the underlying application will not consider the input method is doing its job.
@@ -221,23 +228,40 @@ end
 -- set the preedit to a non-empty string.
 -- This will cause Rime appear to the application that it is composing.
 --
--- It is not a good idea to set preedit to candidate.text,
+-- It is not a good idea to set the preedit to candidate.text,
 -- as you will see the first prediction candidate being filled in the application.
 --
--- I also tried setting preedit to U+200B (ZERO WIDTH SPACE).
+-- I also tried setting the preedit to U+200B (ZERO WIDTH SPACE).
 -- But that will cause the prediction menu to be misplaced by the application.
 --
 -- So we need a character that is printable and non-intrusive.
 -- The underscore character is a good choice here.
----@param input Translation
-function prediction_preedit_filter(input)
-  for candidate in input:iter() do
-    if candidate:get_genuine().type == "prediction" then
-      candidate:get_genuine().preedit = "_"
+--
+-- The caveat is that when the prediction candidate menu is showing,
+-- hitting backspace closes the menu.
+-- We need to hit backspace again to actually delete the character
+-- before the cursor.
+--
+-- In Hamster v3, the keyboard is always receiving input,
+-- we do not need the preedit fix there.
+-- This filter is a no-op on Hamster v3.
+prediction_preedit_filter = {
+  init = function(env)
+    env.prediction_preedit_filter__is_hamster = environment_maybe_hamster()
+  end,
+  ---@param input Translation
+  ---@param env Env
+  func = function(input, env)
+    ---@type boolean
+    local is_hamster = env.prediction_preedit_filter__is_hamster
+    for candidate in input:iter() do
+      if candidate:get_genuine().type == "prediction" and not is_hamster then
+        candidate:get_genuine().preedit = "_"
+      end
+      yield(candidate)
     end
-    yield(candidate)
-  end
-end
+  end,
+}
 
 ---@param text string
 ---@return boolean

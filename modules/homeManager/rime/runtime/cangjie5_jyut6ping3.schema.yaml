@@ -16,13 +16,15 @@ engine:
   - lua_translator@snippet_translator
   - lua_translator@unicode_translator
   - lua_translator@numeral_translator
-  # librime-predict does not work quite well in Hamster.
+  # librime-predict does not work quite well in Hamster v2.
   # When the prediction is showing, pressing any other key will commit the prediction.
   # This is certainly not what we want.
   # We have to disable prediction, otherwise, prediction will stay in the way we type.
-  #- predict_translator
+  #
+  # In Hamster v3, this problem is gone.
+  - predict_translator
   filters:
-  #- lua_filter@prediction_preedit_filter
+  - lua_filter@prediction_preedit_filter
   - lua_filter@unicode_cjk_extension_filter
   # Reverse lookup filters must come before OpenCC filters.
   # OpenCC filters can turn one candidate into more than one candidate.
