@@ -305,7 +305,7 @@ reverse_lookup_filter_jyut6ping3 = {
 
       local is_from_jyut6ping3 = false
       if is_from_user_input then
-        local phrase = candidate:to_phrase()
+        local phrase = candidate:get_genuine():to_phrase()
         is_from_jyut6ping3 = phrase.lang_name == "jyut6ping3"
       end
 
@@ -383,7 +383,7 @@ reverse_lookup_filter_cangjie5 = {
 
       local is_from_cangjie5 = false
       if is_from_user_input then
-        local phrase = candidate:to_phrase()
+        local phrase = candidate:get_genuine():to_phrase()
         is_from_cangjie5 = phrase.lang_name == "cangjie5_hk"
       end
 
