@@ -161,6 +161,10 @@
          ;; See https://www.djcbsoftware.nl/code/mu/mu4e/Modeline.html#Favorite-bookmark-modeline-item
          :favorite t)
         (:name
+         "Draft messages"
+         :query "maildir:/[dD]rafts?/"
+         :key ?d)
+        (:name
          "Junk messages"
          :query "maildir:/[jJ]unk/ OR maildir:/[sS]pam/"
          :key ?j)
