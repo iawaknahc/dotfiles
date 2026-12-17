@@ -4,7 +4,7 @@ schema_root:
     states: ["半", "全"]
     reset: 0
   - name: prediction
-    states: ["關閉預測", "開啓預測"]
+    states: ["無聯想字詞", "有聯想字詞"]
     reset: 1
   - name: extended_charset
     states: ["常用香港字", "所有漢字"]
