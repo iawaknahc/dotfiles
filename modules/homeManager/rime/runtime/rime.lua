@@ -343,6 +343,14 @@ reverse_lookup_filter_jyut6ping3 = {
   ---@param input Translation
   ---@param env Env
   func = function(input, env)
+    local enabled = env.engine.context:get_option("reverse_lookup")
+    if not enabled then
+      for candidate in input:iter() do
+        yield(candidate)
+      end
+      return
+    end
+
     ---@type ReverseDb
     local jyut6ping3_reverse_lookup_db = env.jyut6ping3_reverse_lookup_db
     for candidate in input:iter() do
@@ -418,6 +426,14 @@ reverse_lookup_filter_cangjie5 = {
   ---@param input Translation
   ---@param env Env
   func = function(input, env)
+    local enabled = env.engine.context:get_option("reverse_lookup")
+    if not enabled then
+      for candidate in input:iter() do
+        yield(candidate)
+      end
+      return
+    end
+
     ---@type ReverseDb
     local cangjie5_reverse_lookup_db = env.cangjie5_reverse_lookup_db
     for candidate in input:iter() do
