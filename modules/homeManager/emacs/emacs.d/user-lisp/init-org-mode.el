@@ -48,6 +48,7 @@
 (defvar org-timestamp-custom-formats)
 (defvar org-timestamp-rounding-minutes)
 (defvar org-todo-keywords)
+(defvar project-ignore-buffer-conditions)
 (declare-function diary-mark-entries "diary-lib")
 (declare-function diary-view-entries "diary-lib")
 (declare-function my/org-agenda-optimize--around "my-org")
@@ -531,6 +532,11 @@ that hook is never added.
 The workaround here is to load imenu in `after-init-hook'."
   (require 'imenu))
 (add-hook 'after-init-hook #'my/org-imenu--ensure-imenu-create-index-function-is-set)
+
+;;;; Buffers
+;; We switch to the agenda view with C-c a.
+(with-eval-after-load 'project
+  (add-to-list 'project-ignore-buffer-conditions (rx string-start "*Org Agenda")))
 
 (provide 'init-org-mode)
 ;;; init-org-mode.el ends here

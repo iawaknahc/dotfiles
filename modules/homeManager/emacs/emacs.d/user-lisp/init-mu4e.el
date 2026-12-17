@@ -29,6 +29,7 @@
 (defvar mu4e-update-interval)
 (defvar mu4e-view-fields)
 (defvar mu4e-view-scroll-to-next)
+(defvar project-ignore-buffer-conditions)
 (declare-function mu4e "mu4e")
 (declare-function mu4e-context-vars "mu4e-context")
 (declare-function mu4e-quit "mu4e")
@@ -225,16 +226,17 @@
 ;; Set `default-directory' in Gnus buffers.
 ;; So these buffers do not inherit `default-directory' from current buffer.
 (setq gnus-default-directory "~/Maildir/")
-;; Set `default-directory' in mu4e buffers.
-;; So these buffers do not inherit `default-directory' from current buffer.
-(defun my/mu4e-set-default-directory ()
-  "Set `default-directory' to `gnus-default-directory'."
-  (setq default-directory gnus-default-directory))
-(add-hook 'mu4e-main-mode-hook #'my/mu4e-set-default-directory)
-(add-hook 'mu4e-view-mode-hook #'my/mu4e-set-default-directory)
-(add-hook 'mu4e-headers-mode-hook #'my/mu4e-set-default-directory)
+
+;; mu4e does not have a custom variable like `gnus-default-directory'.
+;; So we just hide them.
 ;; `mu4e-compose-mode' has `default-directory' set to `mu4e-attachment-dir'.
 ;; See https://github.com/emacsmirror/mu4e/blob/v1.14.4/mu4e/mu4e-draft.el#L671
+;; So we do not need to handle it here.
+(with-eval-after-load 'project
+  (add-to-list 'project-ignore-buffer-conditions (rx string-start "*mu4e-main*" string-end))
+  (add-to-list 'project-ignore-buffer-conditions (rx string-start "*mu4e-headers*" string-end))
+  (add-to-list 'project-ignore-buffer-conditions (rx string-start "*mu4e-article*" string-end))
+  (add-to-list 'project-ignore-buffer-conditions (rx string-start "*mu4e-last-update*" string-end)))
 
 ;;;; Fix the alignment of the header in the headers view.
 (defun my/mu4e-headers-found-hook ()

@@ -8,7 +8,6 @@
 (declare-function consult-buffer-other-window "consult")
 (declare-function consult-goto-line "consult")
 (declare-function consult-imenu "consult-imenu")
-(declare-function consult-project-buffer "consult")
 (declare-function consult-yank-pop "consult")
 
 ;; C-x b
@@ -22,7 +21,9 @@
 ;; M-g g or M-g M-g
 (keymap-global-set "<remap> <goto-line>" #'consult-goto-line)
 ;; C-x p b
-(keymap-global-set "<remap> <project-switch-to-buffer>" #'consult-project-buffer)
+;; We configure `project-ignore-buffer-conditions'.
+;; It is respected by `project-switch-to-buffer', not by `consult-project-buffer'.
+;;(keymap-global-set "<remap> <project-switch-to-buffer>" #'consult-project-buffer)
 ;; M-g i
 (keymap-global-set "<remap> <imenu>" #'consult-imenu)
 

@@ -3,6 +3,7 @@
 ;;; Code:
 
 (defvar git-commit-major-mode)
+(defvar project-ignore-buffer-conditions)
 (declare-function git-commit-collapse-diff "git-commit")
 (declare-function git-commit-elisp-text-mode "git-commit")
 (declare-function git-commit-setup-capf "git-commit")
@@ -23,6 +24,10 @@
   ;; A private function used by `dabbrev-capf' `dabbrev--abbrev-at-point' may
   ;; signal (user-error "No possible abbreviation preceding point").
   (remove-hook 'git-commit-setup-hook #'git-commit-setup-capf))
+
+;; We access Magit with `magit-status'.
+(with-eval-after-load 'project
+  (add-to-list 'project-ignore-buffer-conditions (rx string-start "magit")))
 
 (provide 'init-magit)
 ;;; init-magit.el ends here
