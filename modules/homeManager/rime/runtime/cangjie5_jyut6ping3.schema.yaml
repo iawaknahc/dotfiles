@@ -26,8 +26,15 @@ engine:
   - lua_filter@unicode_cjk_extension_filter
   - simplifier
   # numeral_translator output the same candidate with different comments very often.
-  # To avoid confusion, we no longer remove duplicates in candidates.
+  # To avoid confusion, we use a specialized filter to remove duplicates
+  # produced by simplifier.
+  # For example, when we type 卜口金口山,
+  # there are two candidates 説 and 說.
+  # When t2s is in effect, both are converted to 说.
+  # Seeing two candidates of 说 is confusing,
+  # so it is better to remove them.
   #- uniquifier
+  - lua_filter@simplifier_uniquifier
   - lua_filter@reverse_lookup_filter_cangjie5
   - lua_filter@reverse_lookup_filter_jyut6ping3
 

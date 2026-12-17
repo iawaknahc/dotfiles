@@ -286,6 +286,32 @@ function unicode_cjk_extension_filter(input, env)
   end
 end
 
+---@param candidate Candidate
+---@return boolean
+local function candidate_is_from_user_input(candidate)
+  local candidate_type = candidate:get_genuine().type
+  return candidate_type == "table"
+    or candidate_type == "user_table"
+    or candidate_type == "phrase"
+    or candidate_type == "user_phrase"
+    or candidate_type == "completion"
+    or candidate_type == "sentence"
+end
+
+---@param candidate Candidate
+---@return boolean
+local function candidate_is_sentence(candidate)
+  local candidate_type = candidate:get_genuine().type
+  return candidate_type == "sentence"
+end
+
+---@param candidate Candidate
+---@return boolean
+local function candidate_is_from_prediction(candidate)
+  local candidate_type = candidate:get_genuine().type
+  return candidate_type == "prediction"
+end
+
 reverse_lookup_filter_jyut6ping3 = {
   init = function(env)
     env.jyut6ping3_reverse_lookup_db = ReverseDb("build/jyut6ping3.reverse.bin")
@@ -296,12 +322,9 @@ reverse_lookup_filter_jyut6ping3 = {
     ---@type ReverseDb
     local jyut6ping3_reverse_lookup_db = env.jyut6ping3_reverse_lookup_db
     for candidate in input:iter() do
-      local candidate_type = candidate:get_genuine().type
-      local is_prediction = candidate_type == "prediction"
-      local is_from_user_input = candidate_type == "table"
-        or candidate_type == "user_table"
-        or candidate_type == "completion"
-        or candidate_type == "phrase"
+      local is_prediction = candidate_is_from_prediction(candidate)
+      local is_from_user_input = candidate_is_from_user_input(candidate)
+      local is_sentence = candidate_is_sentence(candidate)
 
       local is_from_jyut6ping3 = false
       if is_from_user_input then
@@ -309,7 +332,7 @@ reverse_lookup_filter_jyut6ping3 = {
         is_from_jyut6ping3 = phrase.lang_name == "jyut6ping3"
       end
 
-      if is_prediction or (is_from_user_input and not is_from_jyut6ping3) then
+      if is_prediction or (is_from_user_input and not is_from_jyut6ping3 and not is_sentence) then
         -- Note that we look up the whole phrase.
         -- When the phrase has more than one character,
         -- the lookup will fail and return an empty string.
@@ -374,12 +397,9 @@ reverse_lookup_filter_cangjie5 = {
     ---@type ReverseDb
     local cangjie5_reverse_lookup_db = env.cangjie5_reverse_lookup_db
     for candidate in input:iter() do
-      local candidate_type = candidate:get_genuine().type
-      local is_prediction = candidate_type == "prediction"
-      local is_from_user_input = candidate_type == "table"
-        or candidate_type == "user_table"
-        or candidate_type == "completion"
-        or candidate_type == "phrase"
+      local is_prediction = candidate_is_from_prediction(candidate)
+      local is_from_user_input = candidate_is_from_user_input(candidate)
+      local is_sentence = candidate_is_sentence(candidate)
 
       local is_from_cangjie5 = false
       if is_from_user_input then
@@ -387,7 +407,7 @@ reverse_lookup_filter_cangjie5 = {
         is_from_cangjie5 = phrase.lang_name == "cangjie5_hk"
       end
 
-      if is_prediction or (is_from_user_input and not is_from_cangjie5) then
+      if is_prediction or (is_from_user_input and not is_from_cangjie5 and not is_sentence) then
         -- We lookup character by character because
         -- in Cangjie, most characters have only one code.
         -- A phrase having more than one character most of the time
@@ -406,3 +426,24 @@ reverse_lookup_filter_cangjie5 = {
     end
   end,
 }
+
+---@param input Translation
+function simplifier_uniquifier(input)
+  ---@type table<string, boolean>
+  local seen = {}
+  for candidate in input:iter() do
+    local is_prediction = candidate_is_from_prediction(candidate)
+    local is_from_user_input = candidate_is_from_user_input(candidate)
+
+    -- Not from a table translator, script translator, or prediction,
+    -- e.g. from punct and a Lua translator.
+    if not is_prediction and not is_from_user_input then
+      yield(candidate)
+    else
+      if seen[candidate.text] == nil then
+        seen[candidate.text] = true
+        yield(candidate)
+      end
+    end
+  end
+end

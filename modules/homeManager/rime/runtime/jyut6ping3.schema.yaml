@@ -11,6 +11,7 @@ engine:
   - predict_translator
   filters:
   - simplifier
+  - lua_filter@simplifier_uniquifier
 
 translator:
   __include: cangjie5_jyut6ping3.yaml:/translator_jyut6ping3
