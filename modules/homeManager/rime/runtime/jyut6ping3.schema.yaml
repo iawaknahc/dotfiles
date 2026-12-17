@@ -10,7 +10,9 @@ engine:
   - script_translator
   - predict_translator
   filters:
-  - simplifier
+  - simplifier@opencc_zh_hant_hk
+  - simplifier@opencc_zh_hant_tw
+  - simplifier@opencc_zh_hans_cn
   - lua_filter@simplifier_uniquifier
 
 translator:

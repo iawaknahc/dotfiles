@@ -1,0 +1,35 @@
+{
+  "name": "Traditional Chinese (Hong Kong variant) to Traditional Chinese (Taiwan)",
+  "segmentation": {
+    "type": "mmseg",
+    "dict": {
+      "type": "group",
+      "dicts": [
+        { "type": "text", "file": "HKVariantsRevPhrases.txt" },
+        { "type": "text", "file": "HKVariantsRevOverrides.txt" },
+        { "type": "text", "file": "HKVariantsRev.txt" }
+      ]
+    }
+  },
+  "conversion_chain": [
+    {
+      "dict": {
+        "type": "group",
+        "dicts": [
+          { "type": "text", "file": "HKVariantsRevPhrases.txt" },
+          { "type": "text", "file": "HKVariantsRevOverrides.txt" },
+          { "type": "text", "file": "HKVariantsRev.txt" }
+        ]
+      }
+    },
+    {
+      "dict": {
+        "type": "group",
+        "dicts": [
+          { "type": "text", "file": "TWVariantsPhrases.txt" },
+          { "type": "text", "file": "TWVariants.txt" }
+        ]
+      }
+    }
+  ]
+}

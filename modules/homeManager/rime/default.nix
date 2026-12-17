@@ -85,6 +85,31 @@ let
       '';
     }
   );
+
+  # Dump all dictionaries of pkgs.opencc to text,
+  # for the custom OpenCC configurations in ./runtime/opencc.
+  opencc-txt = pkgs.stdenvNoCC.mkDerivation {
+    pname = "opencc-txt";
+    version = pkgs.opencc.version;
+    src = pkgs.opencc;
+    nativeBuildInputs = [
+      pkgs.opencc
+    ];
+    buildPhase = ''
+      runHook preBuild
+      mkdir -p ./opencc-txt
+      for ocd2 in $src/share/opencc/*.ocd2; do
+        opencc_dict --input $ocd2 --output ./opencc-txt/$(basename $ocd2 .ocd2).txt --from ocd2 --to text
+      done
+      runHook postBuild
+    '';
+    installPhase = ''
+      runHook preInstall
+      mkdir -p $out/share/opencc-txt
+      cp --recursive --no-target-directory ./opencc-txt/. $out/share/opencc-txt/
+      runHook postInstall
+    '';
+  };
 in
 {
   home.packages = with pkgs; [
@@ -138,4 +163,9 @@ in
   home.file."${rimeUserDirectory}/lua/unicode_cjk_extension_filter_data.lua".source =
     "${rime-unicode-cjk-extension-filter-lua}/share/rime-unicode-cjk-extension-filter-lua/rime_unicode_cjk_extension_filter.lua";
   home.file."${rimeUserDirectory}/unicode.tsv".source = "${unicode-tsv}/share/unicode/unicode.tsv";
+
+  home.file."${rimeUserDirectory}/opencc" = {
+    source = "${opencc-txt}/share/opencc-txt";
+    recursive = true;
+  };
 }

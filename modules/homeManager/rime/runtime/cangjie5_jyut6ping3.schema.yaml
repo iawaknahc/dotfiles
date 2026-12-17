@@ -24,7 +24,18 @@ engine:
   filters:
   #- lua_filter@prediction_preedit_filter
   - lua_filter@unicode_cjk_extension_filter
-  - simplifier
+  # Reverse lookup filters must come before OpenCC filters.
+  # OpenCC filters can turn one candidate into more than one candidate.
+  # For example, 敘 to 敘 and 敍.
+  # The candidates are the original candidate and ShadowCandidates wrapping it.
+  # If reverse lookup filters came after OpenCC filters,
+  # they would visit each candidate, and thus visit the original candidate
+  # more than once, which is unexpected.
+  - lua_filter@reverse_lookup_filter_cangjie5
+  - lua_filter@reverse_lookup_filter_jyut6ping3
+  - simplifier@opencc_zh_hant_hk
+  - simplifier@opencc_zh_hant_tw
+  - simplifier@opencc_zh_hans_cn
   # numeral_translator output the same candidate with different comments very often.
   # To avoid confusion, we use a specialized filter to remove duplicates
   # produced by simplifier.
@@ -35,8 +46,6 @@ engine:
   # so it is better to remove them.
   #- uniquifier
   - lua_filter@simplifier_uniquifier
-  - lua_filter@reverse_lookup_filter_cangjie5
-  - lua_filter@reverse_lookup_filter_jyut6ping3
 
 translator:
   dictionary: cangjie5_hk

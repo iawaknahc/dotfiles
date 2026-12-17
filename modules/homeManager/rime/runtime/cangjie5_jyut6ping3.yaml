@@ -3,15 +3,52 @@ schema_root:
   - name: full_shape
     states: ["半", "全"]
     reset: 0
-  - name: simplification
-    states: ["繁", "简"]
-    reset: 0
   - name: prediction
     states: ["關閉預測", "開啓預測"]
     reset: 1
   - name: extended_charset
     states: ["常用香港字", "所有漢字"]
     reset: 0
+  - options: ["zh_hant_hk", "zh_hant_tw", "zh_hans_cn"]
+    states: ["香港中文", "台灣中文", "簡體中文"]
+    reset: 0
+
+  # The dictionary contains characters in Hong Kong and Taiwan style.
+  # t2hk.json converts characters and phrases
+  # in OpenCC standard to Hong Kong style.
+  # Characters and phrases originally in Hong Kong style are left intact.
+  opencc_zh_hant_hk:
+    option_name: zh_hant_hk
+    opencc_config: my_t2hkp.json
+    tips: "none"
+    show_in_comment: false
+
+  # The dictionary contains characters in Hong Kong and Taiwan style.
+  # my_hk2tw.json first converts phrases
+  # in Hong Kong style to OpenCC standard via HKVariantsRevPhrases.txt.
+  # Then characters in Hong Kong style are converted to OpenCC standard
+  # via HKVariantsRev.txt.
+  # A few conversions in HKVariantsRev.txt do not match the daily usage of Taiwan.
+  # So HKVariantsRevOverrides.txt is placed before HKVariantsRev.txt to
+  # override those conversions.
+  # Finally characters and phrases in OpenCC standard are converted to
+  # Taiwan style via TWVariantsPhrases.txt and TWVariants.txt.
+  opencc_zh_hant_tw:
+    option_name: zh_hant_tw
+    opencc_config: my_hk2tw.json
+    tips: "none"
+    show_in_comment: false
+
+  # The dictionary contains characters in Hong Kong and Taiwan style.
+  # my_hk2sp.json first converts characters and phrases
+  # in Hong Kong style to OpenCC standard.
+  # And then characters and phrases in OpenCC standard are
+  # converted to Simplified Chinese.
+  opencc_zh_hans_cn:
+    option_name: zh_hans_cn
+    opencc_config: my_hk2sp.json
+    tips: "none"
+    show_in_comment: false
 
   speller:
     alphabet: abcdefghijklmnopqrstuvwxyz
