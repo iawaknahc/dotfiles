@@ -148,6 +148,7 @@
 (require 'init-re-builder)
 (require 'init-kill-ring)
 (require 'init-elisp)
+(require 'init-ibuffer)
 
 ;; Configure folding
 (require 'init-outline-minor-mode)
