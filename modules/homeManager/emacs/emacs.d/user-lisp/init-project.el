@@ -3,6 +3,7 @@
 ;;
 ;;; Code:
 
+(defvar ibuffer-use-other-window)
 (defvar project-buffers-viewer)
 (defvar project-switch-commands)
 (declare-function ghostel-project "ghostel-project")
@@ -31,12 +32,14 @@
      )))
 
 (defun my/project-list-buffers-ibuffer (project &optional files-only)
-  "A modified version of `project-list-buffers-ibuffer' that use the same window.
+  "List buffers for PROJECT using Ibuffer.
+
+`ibuffer-use-other-window' is respected.
 
 PROJECT and FILES-ONLY are treated the same as in
 `project-list-buffers-ibuffer'."
   (ibuffer
-   nil
+   ibuffer-use-other-window
    (format "*Ibuffer-%s" (project-name project))
    `((predicate . (and
                    (or ,(not files-only) buffer-file-name)
