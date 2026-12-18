@@ -4,7 +4,6 @@
 
 (require 'cl-lib)
 
-(defvar project-ignore-buffer-conditions)
 (defvar apheleia-formatters)
 (defvar apheleia-mode)
 (defvar apheleia-mode-alist)
@@ -212,10 +211,6 @@ Format SCRATCH, and then invoke CALLBACK."
   "Add `my/apheleia-yamlfmt-save-hook' to `after-save-hook'."
   (add-hook 'after-save-hook #'my/apheleia-yamlfmt-save-hook nil t))
 (add-hook 'yaml-ts-mode-hook #'my/apheleia-yamlfmt-integration)
-
-;; Hide unwanted buffers.
-(with-eval-after-load 'project
-  (add-to-list 'project-ignore-buffer-conditions (rx string-start "*apheleia-")))
 
 (provide 'init-apheleia)
 ;;; init-apheleia.el ends here

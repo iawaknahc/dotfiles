@@ -5,6 +5,7 @@
 
 (defvar ibuffer-use-other-window)
 (defvar project-buffers-viewer)
+(defvar project-ignore-buffer-conditions)
 (defvar project-switch-commands)
 (declare-function ghostel-project "ghostel-project")
 (declare-function ghostel-project-new "ghostel-project")
@@ -52,6 +53,28 @@ PROJECT and FILES-ONLY are treated the same as in
  ;; Non-file-visiting buffers like Ibuffer inherit `default-directory' from current buffer.
  ;; Use C-u C-x p C-b to list only file-visiting buffers.
  project-buffers-viewer #'my/project-list-buffers-ibuffer)
+
+(setq
+ project-ignore-buffer-conditions
+ `(
+   (and ,(rx string-start "*apheleia-") ,(rx "-log*" string-end))
+   (and ,(rx string-start "*EGLOT ") ,(rx " events*" string-end))
+   (and ,(rx string-start "*Ibuffer") ,(rx "*" string-end))
+   ;; We switch to *Calendar* with `calendar'.
+   ,(rx string-start "*Calendar*" string-end)
+   ;; We access Magit with `magit-status'.
+   ,(rx string-start "magit" (* (not ":")) ": ")
+   ;; We switch to the agenda view with C-c a.
+   (and ,(rx string-start "*Org Agenda") ,(rx "*" string-end))
+   ;; mu4e does not have a custom variable like `gnus-default-directory'.
+   ;; So we just hide them.
+   ;; `mu4e-compose-mode' has `default-directory' set to `mu4e-attachment-dir'.
+   ;; See https://github.com/emacsmirror/mu4e/blob/v1.14.4/mu4e/mu4e-draft.el#L671
+   ;; So we do not need to handle it here.
+   ,(rx string-start "*mu4e-main*" string-end)
+   ,(rx string-start "*mu4e-headers*" string-end)
+   ,(rx string-start "*mu4e-article*" string-end)
+   ,(rx string-start "*mu4e-last-update*" string-end)))
 
 (provide 'init-project)
 ;;; init-project.el ends here

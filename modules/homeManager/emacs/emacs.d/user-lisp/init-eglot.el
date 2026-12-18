@@ -11,7 +11,6 @@
 (defvar eglot-server-programs)
 (defvar eglot-stay-out-of)
 (defvar eglot-workspace-configuration)
-(defvar project-ignore-buffer-conditions)
 (declare-function eglot-flymake-backend "eglot")
 (declare-function eglot-managed-p "eglot")
 (declare-function flymake-mode "flymake")
@@ -414,10 +413,6 @@ If all of the above hold, we reset :company-prefix-length to nil."
 
 (with-eval-after-load 'eglot
   (advice-add 'eglot-completion-at-point :filter-return #'my/eglot-capf-fix-company-prefix-length))
-
-;; Hide unwanted buffers.
-(with-eval-after-load 'project
-  (add-to-list 'project-ignore-buffer-conditions (rx string-start "*EGLOT ")))
 
 (provide 'init-eglot)
 ;;; init-eglot.el ends here

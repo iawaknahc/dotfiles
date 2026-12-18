@@ -7,8 +7,6 @@
 (require 'my-cal-china)
 (require 'my-holidays)
 
-(defvar project-ignore-buffer-conditions)
-
 ;; ISO calendar starts on Monday.
 (setopt calendar-week-start-day 1)
 
@@ -108,10 +106,6 @@
 
 (with-eval-after-load 'calendar
   (keymap-set calendar-mode-map "M-=" #'my/calendar-count-days-region))
-
-;; We switch to *Calendar* with `calendar'.
-(with-eval-after-load 'project
-  (add-to-list 'project-ignore-buffer-conditions (rx string-start "*Calendar*" string-end)))
 
 (provide 'init-calendar)
 ;;; init-calendar.el ends here
