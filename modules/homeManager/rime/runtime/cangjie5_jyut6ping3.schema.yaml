@@ -10,12 +10,15 @@ schema:
 engine:
   __include: cangjie5_jyut6ping3.yaml:/engine
   translators:
-  - punct_translator
-  - table_translator
-  - script_translator@translator_jyut6ping3
+  # We want the candidates from Lua translators come first.
+  # To make a candidate come first, the translator must come first,
+  # and the quality must be large enough.
   - lua_translator@snippet_translator
   - lua_translator@unicode_translator
   - lua_translator@numeral_translator
+  - punct_translator
+  - table_translator
+  - script_translator@translator_jyut6ping3
   # librime-predict does not work quite well in Hamster v2.
   # When the prediction is showing, pressing any other key will commit the prediction.
   # This is certainly not what we want.

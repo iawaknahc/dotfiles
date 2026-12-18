@@ -211,7 +211,12 @@ function snippet_translator(input, segment)
 
   for _, s in ipairs(snippets) do
     if s.keyword:find(input, 1, true) then
-      yield(Candidate("snippet", segment.start, segment._end, s.text(), s.comment))
+      local candidate = Candidate("snippet", segment.start, segment._end, s.text(), s.comment)
+      -- Set a high quality so that the candidate can come first.
+      -- To make a candidate come first, the translator must come first,
+      -- and the quality must be large enough.
+      candidate.quality = 1000
+      yield(candidate)
     end
   end
 end
