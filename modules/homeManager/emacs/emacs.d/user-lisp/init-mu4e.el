@@ -2,6 +2,8 @@
 ;;; Commentary:
 ;;; Code:
 
+(require 'mail-parse)
+
 (defvar gnus-article-date-headers)
 (defvar gnus-blocked-images)
 (defvar gnus-default-directory)
@@ -10,6 +12,7 @@
 (defvar mu4e-change-filenames-when-moving)
 (defvar mu4e-compose-context-policy)
 (defvar mu4e-confirm-quit)
+(defvar mu4e-contact-process-function)
 (defvar mu4e-context-policy)
 (defvar mu4e-contexts)
 (defvar mu4e-eldoc-support)
@@ -30,7 +33,11 @@
 (defvar mu4e-view-fields)
 (defvar mu4e-view-scroll-to-next)
 (declare-function mu4e "mu4e")
+(declare-function mu4e-contact-full "mu4e-contacts")
+(declare-function mu4e-contact-make "mu4e-contacts")
 (declare-function mu4e-context-vars "mu4e-context")
+(declare-function mu4e-personal-address-p "mu4e-contacts")
+(declare-function mu4e-personal-addresses "mu4e-contacts")
 (declare-function mu4e-quit "mu4e")
 (declare-function my/message-prompt-missing-multipart "my-email")
 (declare-function org-read-date "org")
@@ -263,6 +270,48 @@ and https://github.com/djcb/mu/blob/v1.14.3/mu4e/mu4e-headers.el#L888"
 ;; If we really want to see the thread of a particular message,
 ;; we should invoke `mu4e-action-show-thread', which is bound to "a s" in the headers view.
 (setq mu4e-search-include-related nil)
+
+;;;; Completions
+(defun my/mu4e--own-local-parts ()
+  "Return the downcased local parts of my plain personal addresses."
+  (seq-map (lambda (address)
+             (downcase (car (string-split address "@"))))
+           (mu4e-personal-addresses t)))
+
+(defun my/mu4e--contains-own-local-part-p (string)
+  "Return non-nil if STRING contains the local part of a personal address."
+  (let ((string (downcase string)))
+    (seq-some (lambda (local-part)
+                (string-search local-part string))
+              (my/mu4e--own-local-parts))))
+
+(defun my/mu4e-contact-process-function (addr-spec)
+  "Lower the address part in ADDR-SPEC and drop unwanted contacts."
+  (pcase-let* ((`(,address . ,name) (mail-header-parse-address-lax addr-spec)))
+    ;; Lower the address part so that there is no candidates with uppercase addresses.
+    ;; The following code also assumes address is in lowercase.
+    (setq address (downcase address))
+    (cond
+     ;; The default implementation excludes any address with "reply".
+     ((string-search "reply" address)
+      nil)
+     ;; If it matches one of my personal address,
+     ;; it is definitely a contact.
+     ((mu4e-personal-address-p address)
+      (mu4e-contact-full (mu4e-contact-make name address)))
+     ;; Spam using my local part in its name,
+     ;; e.g. "mylocalpart <some@spam.address>",
+     ;; or "🤑 mylocalpart 🤑 <some@spam.address>".
+     ((and name (my/mu4e--contains-own-local-part-p name))
+      nil)
+     ;; Spam using my local part in its own local part, with no name.
+     ((and (not name)
+           (my/mu4e--contains-own-local-part-p (car (string-split address "@"))))
+      nil)
+     (t
+      (mu4e-contact-full (mu4e-contact-make name address))))))
+
+(setq mu4e-contact-process-function #'my/mu4e-contact-process-function)
 
 ;;;; Keybindings
 (defun my/mu4e-quit (&optional quit)
