@@ -36,7 +36,7 @@
 (declare-function org-read-date "org")
 (declare-function sendmail-send-it "sendmail")
 
-;;; Connect mu4e to Emacs facilities of email.
+;;;; Connect mu4e to Emacs facilities of email.
 ;; Use mu4e in `compose-mail' (C-x m).
 (setq mail-user-agent 'mu4e-user-agent)
 ;; Use `sendmail-program' to send emails.
@@ -45,30 +45,30 @@
 ;; This configures the command that the menu item Tools -> Read Mail executes.
 (setq read-mail-command #'mu4e)
 
-;;; Teach mu4e to retrieve emails.
+;;;; Teach mu4e to retrieve emails.
 (setq mu4e-get-mail-command "mbsync --all")
 
-;;; Tell mu4e where to write.
+;;;; Tell mu4e where to write.
 ;; Save attachments to ~/Downloads/
 (setq mu4e-attachment-dir "~/Downloads/")
 
-;;; Start mu4e in background and keep it running
+;;;; Start mu4e in background and keep it running
 (defun my/mu4e-start-in-background ()
   "Start mu4e in background."
   (mu4e t))
 (add-hook 'emacs-startup-hook #'my/mu4e-start-in-background)
 
-;;; Prevent myself from doing something wrong
+;;;; Prevent myself from doing something wrong
 ;; Ask myself if I really want to send a message without HTML.
 (add-hook 'message-send-hook #'my/message-prompt-missing-multipart)
 
-;;; Configure contexts
+;;;; Configure contexts
 (setq mu4e-context-policy 'pick-first)
 (setq mu4e-compose-context-policy 'ask-if-none)
 (with-eval-after-load 'mu4e
   (require 'init-mu4e-contexts))
 
-;;; Privacy related configuration
+;;;; Privacy related configuration
 ;; FIXME: In mu4e 1.14.4, the generated HTML has CSP hard-coded to disallow loading images,
 ;; regardless of the value of `gnus-blocked-images'.
 ;; FIXME: In mu4e 1.14.5, migrate from `gnus-blocked-images' to `mu4e-view-remote-image-policy'.
@@ -76,7 +76,7 @@
 ;; Load remote images.
 (setq gnus-blocked-images nil)
 
-;;; General configuration of mu4e
+;;;; General configuration of mu4e
 ;; Do not ask when quitting mu4e.
 (setq mu4e-confirm-quit nil)
 ;; Do not echo messages to echo area.
@@ -94,7 +94,7 @@
 (setq mu4e-headers-date-format "%F") ; 2006-01-02
 (setq mu4e-headers-time-format "%T") ; 03:04:05
 
-;;; Configure custom headers
+;;;; Configure custom headers
 (with-eval-after-load 'mu4e
   (add-to-list
    'mu4e-header-info-custom
@@ -148,7 +148,7 @@
         :maildir
         :path-abbreviated))
 
-;;; Configure mu4e bookmarks
+;;;; Configure mu4e bookmarks
 (setq mu4e-bookmarks
       '((:name
          "Unread non-junk messages"
@@ -173,7 +173,7 @@
          :query "maildir:/[tT]rash/"
          :key ?t)))
 
-;;; Configure custom marking
+;;;; Configure custom marking
 (defun my/mu4e-read-time ()
   "Use `org-read-date' to get a Emacs time value."
   (require 'org)
@@ -212,14 +212,14 @@
          (lambda (msg maildir) (string= maildir (mu4e-message-field msg :maildir)))
          my/mu4e-read-maildir)))
 
-;;; mu4e and Eldoc
+;;;; mu4e and Eldoc
 ;; Show more information in the echo area via Eldoc.
 (setq mu4e-eldoc-support t)
 ;; %F is the stringified Lisp form of flags, for example, (seen personal).
 ;; %s is the subject.
 (setq mu4e-headers-eldoc-format "%F %s")
 
-;;; Various specific tweaks
+;;;; Various specific tweaks
 
 ;;;; Fix `default-directory' in email related buffers.
 ;; Set `default-directory' in Gnus buffers.
@@ -264,7 +264,7 @@ and https://github.com/djcb/mu/blob/v1.14.3/mu4e/mu4e-headers.el#L888"
 ;; we should invoke `mu4e-action-show-thread', which is bound to "a s" in the headers view.
 (setq mu4e-search-include-related nil)
 
-;;; Keybindings
+;;;; Keybindings
 (defun my/mu4e-quit (&optional quit)
   "`mu4e-quit' with the meaning of prefix argument swapped.
 
@@ -278,5 +278,6 @@ Otherwise, bury the buffer."
   ;; just bury the buffer, keep the update timer running.
   (keymap-set mu4e-main-mode-map "q" #'my/mu4e-quit))
 
+;;;; Footer
 (provide 'init-mu4e)
 ;;; init-mu4e.el ends here
