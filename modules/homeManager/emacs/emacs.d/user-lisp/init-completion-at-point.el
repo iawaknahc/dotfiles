@@ -89,7 +89,10 @@ See https://github.com/minad/corfu/blob/2.16/corfu.el#L1143"
   ;; When no candidate is selected, and no common prefix can be expanded,
   ;; I want to fall back to `tempel-next' or `yas-next-field'.
   (keymap-set corfu-map "TAB" #'corfu-complete-or-tempel-next-or-yas-next-field)
-  (keymap-set corfu-map "C-c C-c" #'corfu-move-to-minibuffer))
+  ;; C-i is TAB so C-M-i is actually M-TAB.
+  ;; On macOS, command+tab switches between applications.
+  ;; So we have to use C-M-i.
+  (keymap-set corfu-map "C-M-i" #'corfu-move-to-minibuffer))
 
 ;; Enable Corfu mode in minibuffer where completion-at-point-functions is set, and in all buffers.
 ;; Previously I just enabled it in text-mode and prog-mode.
