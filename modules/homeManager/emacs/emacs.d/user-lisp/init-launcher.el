@@ -181,5 +181,7 @@ INPUT is either one of the following forms:
   (setq my/rime-user-directory "~/Library/Rime")
   (setq my/rime-cangjie-dict-yaml "cangjie5_hk.dict.yaml"))
 
+(keymap-global-set "C-c q" #'my/launcher)
+
 (provide 'init-launcher)
 ;;; init-launcher.el ends here
