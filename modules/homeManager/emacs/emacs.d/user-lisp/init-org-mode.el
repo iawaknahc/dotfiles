@@ -30,6 +30,7 @@
 (defvar org-id-prefix)
 (defvar org-id-ts-format)
 (defvar org-imenu-depth)
+(defvar org-inhibit-logging)
 (defvar org-link-descriptive)
 (defvar org-log-done)
 (defvar org-log-into-drawer)
@@ -48,6 +49,9 @@
 (defvar org-timestamp-custom-formats)
 (defvar org-timestamp-rounding-minutes)
 (defvar org-todo-keywords)
+(defvar org-treat-S-cursor-todo-selection-as-state-change)
+(defvar org-treat-insert-todo-heading-as-state-change)
+(defvar org-use-fast-todo-selection)
 (declare-function diary-mark-entries "diary-lib")
 (declare-function diary-view-entries "diary-lib")
 (declare-function my/org-agenda-optimize--around "my-org")
@@ -77,6 +81,7 @@
 (declare-function org-timestamp-from-string "org")
 (declare-function org-timestamp-to-time "org")
 (declare-function org-today "org")
+(declare-function org-todo "org")
 (declare-function org-toggle-timestamp-overlays "org")
 (declare-function vulpea-db-query "vulpea-db-query")
 (declare-function vulpea-note-level "vulpea-note" t t)
@@ -148,10 +153,24 @@
 ;; So it is better to drop it.
 (setq org-id-completion-targets '((org-id-files . t)))
 
-;;;; Logging
+;;;; TODO and logging
 ;; The idea here is to make Org to always write a state-change entry, without asking for a note.
 ;; To attach a note, simply to go to the state-change entry line and append " \\",
 ;; and write the note on the continuation line.
+;; There is no global option to control whether Org writes state-change entry.
+;; Instead, it is controlled by the TODO keyword spec.
+;; To ensure every state-change is logged, all TODO keyword spec must contain either "!" or "@".
+;;
+;; Here is the intended workflow.
+;; Use M-S-RET to insert a new TODO.
+;; Since `org-treat-insert-todo-heading-as-state-change' is non-nil,
+;; it is logged.
+;; To switch from TODO to DONE, use S-<right>.
+;; It bypasses the fast selection, and logs because
+;; `org-treat-S-cursor-todo-selection-as-state-change' is non-nil.
+;; To switch to any state, use C-c C-t with fast selection.
+;; In particular, to switch from TODO to CANCELED, use C-c C-t c.
+;; Using S-<right> twice will log an unwanted intermediate DONE state.
 
 ;; Log state-change entry into the drawer :LOGBOOK:.
 (setq org-log-into-drawer t)
@@ -160,7 +179,14 @@
 (setq org-log-done 'time)
 ;; Having `org-log-done' being `time' alone does not make Org to write a state-change entry.
 ;; We need to attach `!' to every TODO state.
-(setq org-todo-keywords '((sequence "TODO(!)" "|" "DONE(!)")))
+(setq org-todo-keywords '((sequence "TODO(t!)" "|" "DONE(d!)")
+                          (sequence "|" "CANCELED(c@)")))
+;; M-S-RET logs a state-change entry.
+(setq org-treat-insert-todo-heading-as-state-change t)
+;; S-<left> and S-<right> logs a state-change entry.
+(setq org-treat-S-cursor-todo-selection-as-state-change t)
+;; Use fast selection if any keyword has fast selection key defined.
+(setq org-use-fast-todo-selection 'auto)
 
 ;; Write the property LAST_REPEAT and a state-change entry.
 ;; See `org-log-note-headings'.
@@ -346,6 +372,13 @@ according to the manual."
     (cl-remf rest :template)
     `(,key ,description ,type ,target ,template ,@rest)))
 
+(defun my/org-capture-template-set-todo ()
+  "Set the headline to TODO.
+
+`org-treat-insert-todo-heading-as-state-change' is respected."
+  (let ((org-inhibit-logging (not org-treat-insert-todo-heading-as-state-change)))
+    (org-todo "TODO")))
+
 (setq
  org-capture-templates
  (list (my/org-capture-template
@@ -353,14 +386,14 @@ according to the manual."
         :description "Create a vulpea-compatible heading-level note and clock the time spent on creating it"
         :type 'entry
         :target '(file "")
-        :template "TODO %?
+        :template "%?
 :PROPERTIES:
 :ID:      %(org-id-new)
 :CREATED: %<[%Y-%m-%d %a %H:%M]>
 :END:"
+        :hook #'my/org-capture-template-set-todo
         :clock-in t
         :clock-resume t)))
-
 
 ;;;; Refile
 (defun my/org-refile-targets-with-vulpea ()
