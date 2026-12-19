@@ -145,7 +145,8 @@ INPUT is either one of the following forms:
   (interactive)
   (unless (featurep 'consult)
     (require 'consult))
-  (let* ((frame (my/launcher-make-frame))
+  (let* ((original-frame (window-frame))
+         (frame (my/launcher-make-frame))
          (collection (my/launcher-make-sync-collection
                       (my/launcher-source--fan-out
                        #'my/launcher-source--calc-eval
@@ -173,7 +174,8 @@ INPUT is either one of the following forms:
                (browse-url url))
               (_
                (kill-new result)))))
-      (delete-frame frame))))
+      (delete-frame frame)
+      (select-frame-set-input-focus original-frame))))
 
 (with-eval-after-load 'my-rime
   (setq my/rime-user-directory "~/Library/Rime")
