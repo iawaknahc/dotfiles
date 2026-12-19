@@ -6,7 +6,6 @@
 
 (defvar my/rime-cangjie-dict-yaml)
 (defvar my/rime-user-directory)
-(declare-function calc-load-everything "calc-ext")
 (declare-function math-check-unit-name "calc-units")
 (declare-function math-const-var "calc-ext")
 (declare-function math-format-value "calc")
@@ -31,10 +30,10 @@
 
 (defun my/launcher-source--calc-eval (input)
   "Invoke `calc-eval' with INPUT and simplify units."
-  (require 'calc)
-  (require 'calc-ext)
-  (let ((inhibit-message t))
-    (calc-load-everything))
+  (unless (featurep 'calc)
+    (require 'calc))
+  (unless (featurep 'calc-ext)
+    (require 'calc-ext))
   (let* ((prompt (string-trim input)))
     (when (not (string-empty-p prompt))
       (let* ((raw (calc-eval (format "usimplify(%s)" prompt) 'raw)))
@@ -148,7 +147,8 @@ INPUT is either one of the following forms:
 (defun my/launcher ()
   "Open the launcher."
   (interactive)
-  (require 'consult)
+  (unless (featurep 'consult)
+    (require 'consult))
   (let* ((frame (my/launcher-make-frame))
          (collection (my/launcher-make-sync-collection
                       (my/launcher-source--fan-out
