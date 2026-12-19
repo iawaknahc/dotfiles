@@ -140,10 +140,6 @@ INPUT is either one of the following forms:
                 (undecorated . t)
                 (auto-raise . t))))
 
-(defun my/completing-read (collection)
-  "Invoke `completing-read' with COLLECTION."
-  (completing-read "" collection))
-
 (defun my/launcher ()
   "Open the launcher."
   (interactive)
@@ -170,8 +166,8 @@ INPUT is either one of the following forms:
     (select-frame-set-input-focus frame)
     (unwind-protect
         (progn
-          (let* ((minibuffer-allow-text-properties t)
-                 (result (my/completing-read collection)))
+          (when-let* ((minibuffer-allow-text-properties t)
+                      (result (completing-read "" collection nil nil nil t nil nil)))
             (pcase (get-text-property 0 'multi-category result)
               (`(url . ,url)
                (browse-url url))
