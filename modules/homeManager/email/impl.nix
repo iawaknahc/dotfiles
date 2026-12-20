@@ -201,6 +201,7 @@ in
     home.packages = with pkgs; [
       pizauth
       davmail
+      config.programs.mu.package
     ];
 
     nixpkgs.overlays = [
@@ -215,8 +216,34 @@ in
     # This program synchronize emails with a remote server.
     programs.mbsync.enable = true; # The configuration of this program is at ~/.config/isyncrc
 
-    # This program indexes local emails for searching.
-    programs.mu.enable = true;
+    # The backend of mu4e.
+    # We do not enable it because
+    # its activation script runs mu init without --support-ngrams.
+    programs.mu.enable = false;
+    home.sessionVariables.MUHOME = config.programs.mu.home;
+    home.sessionVariables.MU_INIT_ARGS =
+      let
+        accounts = lib.lists.filter (a: a.enable && a.mu.enable) (
+          lib.attrsets.attrValues config.accounts.email.accounts
+        );
+        addresses = lib.lists.map (a: a.address) accounts;
+        aliases = lib.lists.map (alias: alias.address or alias) (
+          lib.lists.flatten (lib.lists.map (a: a.aliases) accounts)
+        );
+        sortedAddresses = lib.lists.sort lib.lessThan (addresses ++ aliases);
+        personalAddressArgs = lib.lists.map (addr: "--personal-address " + addr) sortedAddresses;
+        staticArgs = [
+          "--maildir \"${lib.escapeShellArg config.accounts.email.maildirBasePath}\""
+          "--muhome \"${lib.escapeShellArg config.programs.mu.home}\""
+          "--support-ngrams"
+        ];
+      in
+      lib.strings.concatStringsSep " " (staticArgs ++ personalAddressArgs);
+    home.activation.myMuInit = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      if [ ! -d "${lib.escapeShellArg config.programs.mu.home}" ]; then
+        run ${lib.getExe config.programs.mu.package} init ${config.home.sessionVariables.MU_INIT_ARGS} $VERBOSE_ARG
+      fi
+    '';
 
     # This program sends emails.
     # In particular, it also provides the executable `sendmail` which Emacs can use.
