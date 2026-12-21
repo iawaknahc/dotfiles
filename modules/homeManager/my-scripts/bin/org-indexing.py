@@ -309,6 +309,10 @@ def cmd_index(args: argparse.Namespace):
         term_generator.set_document(doc)
 
         doc.add_boolean_term(get_filepath_term(filepath))
+        # Headlines in archive files are not tagged with the archive tag,
+        # so this is how they are told apart, see --archives of search.
+        if filepath.endswith(".org_archive"):
+            doc.add_boolean_term("XIS:archive_file")
         doc.add_value(
             VALUE_SLOT_FILE_ORDER, get_file_order(filepath, headline["begin"])
         )
@@ -644,6 +648,26 @@ def cmd_search(args: argparse.Namespace):
         print(str.join("\n", date_errors), file=sys.stderr)
         sys.exit(1)
 
+    # Exclude archives from the parsed query as a whole, so that the query
+    # string cannot change what is excluded, e.g. by ending with NOT.
+    excluded_archives: list[xapian.Query] = []
+    match args.archives:
+        case "none":
+            excluded_archives = [
+                xapian.Query("XIS:archived"),
+                xapian.Query("XIS:archive_file"),
+            ]
+        case "trees":
+            excluded_archives = [xapian.Query("XIS:archive_file")]
+        case "all":
+            pass
+    if excluded_archives:
+        query = xapian.Query(
+            xapian.Query.OP_AND_NOT,
+            query,
+            xapian.Query(xapian.Query.OP_OR, excluded_archives),
+        )
+
     enquire.set_query(query)
     mset = enquire.get_mset(0, args.limit)
     search_results: list[SearchResult] = mset_to_search_results(mset)
@@ -733,6 +757,17 @@ def parse_args() -> argparse.Namespace:
         "--format",
         default="text",
         choices=["text", "ndjson"],
+    )
+    search_parser.add_argument(
+        "--archives",
+        default="all",
+        choices=["none", "trees", "all"],
+        help=(
+            "which archives to search, like org-agenda-archives-mode: "
+            "none excludes archived trees (is:archived) and archive files "
+            "(is:archive_file), trees excludes archive files, "
+            "and all excludes nothing (default: %(default)s)"
+        ),
     )
     search_parser.add_argument(
         "query",

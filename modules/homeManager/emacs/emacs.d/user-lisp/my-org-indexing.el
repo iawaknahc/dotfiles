@@ -9,11 +9,13 @@
 (require 'org-element)
 (require 'seq)
 
+(defvar org-agenda-archives-mode)
 (defvar org-agenda-multi)
 (defvar org-agenda-overriding-arguments)
 (defvar org-agenda-overriding-header)
 (defvar org-agenda-redo-command)
 (defvar org-agenda-show-inherited-tags)
+(defvar org-agenda-skip-archived-trees)
 (defvar org-agenda-use-tag-inheritance)
 (defvar org-cmd)
 (defvar org-effort-property)
@@ -655,8 +657,21 @@ To watch a changed `org-agenda-files', disable and enable the mode again."
 (defvar my/org-indexing-search-limit 1000
   "The maximum number of results of `my/org-indexing-search-view'.")
 
-(defun my/org-indexing--search (query)
+(defun my/org-indexing--archives ()
+  "Return which archives to search, for \"org-indexing.py search --archives\".
+Like the built-in agenda views, follow `org-agenda-archives-mode',
+which \\<org-agenda-mode-map>\\[org-agenda-archives-mode] toggles.
+Archived trees are skipped unless it is non-nil
+or `org-agenda-skip-archived-trees' is nil.
+Archive files are searched only when it is t."
+  (cond
+   ((eq org-agenda-archives-mode t) "all")
+   ((or org-agenda-archives-mode (not org-agenda-skip-archived-trees)) "trees")
+   (t "none")))
+
+(defun my/org-indexing--search (query archives)
   "Search the index for QUERY, and return the list of results.
+ARCHIVES is \"none\", \"trees\" or \"all\", see `my/org-indexing--archives'.
 Each result is a plist as printed by \"org-indexing.py search\":
 :headline is the indexed headline, and :highlights is a list of plists
 with :type, :text and :ranges."
@@ -669,6 +684,7 @@ with :type, :text and :ranges."
                          "org-indexing.py" nil (list t stderr) nil
                          "search" "--format" "ndjson"
                          "--limit" (number-to-string my/org-indexing-search-limit)
+                         "--archives" archives
                          ;; End of options: the query may start with -.
                          "--" query)))
             (unless (eql status 0)
@@ -733,6 +749,11 @@ for `my/org-indexing-search-view--eldoc'."
          (title-highlight (my/org-indexing--result-highlight result "title"))
          (contents-highlight (my/org-indexing--result-highlight result "contents")))
     (with-current-buffer (org-get-agenda-file-buffer filepath)
+      ;; `auto-mode-alist' does not map .org_archive to `org-mode', so an
+      ;; archive file without a mode line is visited in another mode.
+      ;; The indexer parses it as Org, so do the same.
+      (unless (derived-mode-p 'org-mode)
+        (org-mode))
       (org-with-wide-buffer
        (goto-char (plist-get headline :begin))
        (unless (org-at-heading-p)
@@ -886,7 +907,7 @@ without reading a query or searching; use r or g to refresh it."
     (when (or (null query) (string-empty-p query))
       (setq query (read-string "Query: ")))
     ;; Search first, so that a bad query does not leave a half-built buffer.
-    (let ((results (my/org-indexing--search query)))
+    (let ((results (my/org-indexing--search query (my/org-indexing--archives))))
       ;; It sets up the buffer for writing agenda lines.
       ;; In a block agenda, it narrows to the block.
       (org-agenda-prepare (concat "QUERY " query))
