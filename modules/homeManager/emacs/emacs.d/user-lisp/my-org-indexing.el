@@ -10,12 +10,15 @@
 (require 'seq)
 
 (defvar org-agenda-archives-mode)
+(defvar org-agenda-keep-modes)
+(defvar org-agenda-start-with-archives-mode)
 (defvar org-agenda-multi)
 (defvar org-agenda-overriding-arguments)
 (defvar org-agenda-overriding-header)
 (defvar org-agenda-redo-command)
 (defvar org-agenda-show-inherited-tags)
 (defvar org-agenda-skip-archived-trees)
+(defvar org-agenda-skip-comment-trees)
 (defvar org-agenda-use-tag-inheritance)
 (defvar org-cmd)
 (defvar org-effort-property)
@@ -677,15 +680,31 @@ Like the built-in agenda views, follow `org-agenda-archives-mode',
 which \\<org-agenda-mode-map>\\[org-agenda-archives-mode] toggles.
 Archived trees are skipped unless it is non-nil
 or `org-agenda-skip-archived-trees' is nil.
-Archive files are searched only when it is t."
-  (cond
-   ((eq org-agenda-archives-mode t) "all")
-   ((or org-agenda-archives-mode (not org-agenda-skip-archived-trees)) "trees")
-   (t "none")))
+Archive files are searched only when it is t.
 
-(defun my/org-indexing--search (query archives)
+This is called before `org-agenda-prepare', which resets the mode to
+`org-agenda-start-with-archives-mode' for a new agenda, so use the value
+it will have: the current one when refreshing, as `org-agenda-redo' sets
+`org-agenda-keep-modes', or in a block agenda, whose mode was already
+reset before its first block."
+  (let ((mode (if (or org-agenda-keep-modes org-agenda-multi)
+                  org-agenda-archives-mode
+                org-agenda-start-with-archives-mode)))
+    (cond
+     ((eq mode t) "all")
+     ((or mode (not org-agenda-skip-archived-trees)) "trees")
+     (t "none"))))
+
+(defun my/org-indexing--commented ()
+  "Return whether to search commented trees, for \"--commented\".
+Like the built-in agenda views, skip them unless
+`org-agenda-skip-comment-trees' is nil."
+  (if org-agenda-skip-comment-trees "exclude" "include"))
+
+(defun my/org-indexing--search (query archives commented)
   "Search the index for QUERY, and return the list of results.
 ARCHIVES is \"none\", \"trees\" or \"all\", see `my/org-indexing--archives'.
+COMMENTED is \"include\" or \"exclude\", see `my/org-indexing--commented'.
 Each result is a plist as printed by \"org-indexing.py search\":
 :headline is the indexed headline, and :highlights is a list of plists
 with :type, :text and :ranges."
@@ -699,6 +718,7 @@ with :type, :text and :ranges."
                          "search" "--format" "ndjson"
                          "--limit" (number-to-string my/org-indexing-search-limit)
                          "--archives" archives
+                         "--commented" commented
                          ;; End of options: the query may start with -.
                          "--" query)))
             (unless (eql status 0)
@@ -921,7 +941,9 @@ without reading a query or searching; use r or g to refresh it."
     (when (or (null query) (string-empty-p query))
       (setq query (read-string "Query: ")))
     ;; Search first, so that a bad query does not leave a half-built buffer.
-    (let ((results (my/org-indexing--search query (my/org-indexing--archives))))
+    (let ((results (my/org-indexing--search query
+                                            (my/org-indexing--archives)
+                                            (my/org-indexing--commented))))
       ;; It sets up the buffer for writing agenda lines.
       ;; In a block agenda, it narrows to the block.
       (org-agenda-prepare (concat "QUERY " query))

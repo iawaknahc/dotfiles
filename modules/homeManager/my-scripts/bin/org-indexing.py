@@ -648,24 +648,30 @@ def cmd_search(args: argparse.Namespace):
         print(str.join("\n", date_errors), file=sys.stderr)
         sys.exit(1)
 
-    # Exclude archives from the parsed query as a whole, so that the query
-    # string cannot change what is excluded, e.g. by ending with NOT.
-    excluded_archives: list[xapian.Query] = []
+    # Exclude archives and commented trees from the parsed query as a whole,
+    # so that the query string cannot change what is excluded,
+    # e.g. by ending with NOT.
+    excluded: list[xapian.Query] = []
     match args.archives:
         case "none":
-            excluded_archives = [
+            excluded += [
                 xapian.Query("XIS:archived"),
                 xapian.Query("XIS:archive_file"),
             ]
         case "trees":
-            excluded_archives = [xapian.Query("XIS:archive_file")]
+            excluded += [xapian.Query("XIS:archive_file")]
         case "all":
             pass
-    if excluded_archives:
+    match args.commented:
+        case "exclude":
+            excluded += [xapian.Query("XIS:commented")]
+        case "include":
+            pass
+    if excluded:
         query = xapian.Query(
             xapian.Query.OP_AND_NOT,
             query,
-            xapian.Query(xapian.Query.OP_OR, excluded_archives),
+            xapian.Query(xapian.Query.OP_OR, excluded),
         )
 
     enquire.set_query(query)
@@ -767,6 +773,15 @@ def parse_args() -> argparse.Namespace:
             "none excludes archived trees (is:archived) and archive files "
             "(is:archive_file), trees excludes archive files, "
             "and all excludes nothing (default: %(default)s)"
+        ),
+    )
+    search_parser.add_argument(
+        "--commented",
+        default="include",
+        choices=["include", "exclude"],
+        help=(
+            "whether to search commented trees (is:commented), "
+            "like org-agenda-skip-comment-trees (default: %(default)s)"
         ),
     )
     search_parser.add_argument(
