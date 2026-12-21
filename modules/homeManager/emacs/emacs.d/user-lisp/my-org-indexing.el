@@ -113,8 +113,12 @@ The following information are included:
   There is no colons in each tag.
   `org-archive-tag' is not excluded.
 - :category The category of the headline.
-- :is_archived t if the headline or its parent has an archive tag, or nil.
-- :is_commented t if the headline has a comment keyword, or nil.
+- :is_archived t if the headline or an ancestor has `org-archive-tag',
+  or the file has it in its file tags, or nil.
+  Like :is_commented, HEADLINE must have its parents.
+- :is_commented t if the headline or an ancestor has a comment keyword,
+  or nil.  HEADLINE must have its parents for the ancestors to count,
+  as an element from `org-element-parse-buffer' has.
 - :is_footnote t if the headline is a footnote section, or nil.
 - :scheduled_date_start The ISO8601 date representation of the start part of
   SCHEDULED, or nil.
@@ -148,7 +152,11 @@ The following information are included:
            (priority (if priority-char
                          (char-to-string priority-char)
                        nil))
-           (is-commented (and (org-element-property :commentedp headline) t))
+           ;; Like `org-in-commented-heading-p', which the agenda uses to skip
+           ;; commented trees: the headline or an ancestor is commented.
+           (is-commented (and (org-element-property-inherited
+                               :commentedp headline 'with-self)
+                              t))
            (is-footnote (and (org-element-property :footnote-section-p headline) t))
            (scheduled-date-start (my/org-indexing--timestamp-start-to-iso8601-date
                                   (org-element-property :scheduled headline)))
@@ -158,8 +166,14 @@ The following information are included:
                                (org-element-property :closed headline)))
            (properties-alist (org-entry-properties nil 'all))
            (effective-tags (seq-map #'substring-no-properties (org-get-tags nil nil)))
-           (is-archived (or (and (org-element-property :archivedp headline) t)
-                            (and (seq-contains-p effective-tags org-archive-tag) t)))
+           ;; Like `org-agenda-skip', which skips archived trees: the headline
+           ;; or an ancestor is archived (`org-in-archived-heading-p'),
+           ;; or the file is tagged with `org-archive-tag'.
+           ;; This does not depend on the settings of tag inheritance.
+           (is-archived (and (or (org-element-property-inherited
+                                  :archivedp headline 'with-self)
+                                 (member org-archive-tag org-file-tags))
+                             t))
            (category (alist-get "CATEGORY" properties-alist nil nil #'equal))
            (first-active-date-start (my/org-indexing--timestamp-start-to-iso8601-date
                                      (org-timestamp-from-string
