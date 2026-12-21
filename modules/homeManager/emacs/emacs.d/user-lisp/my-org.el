@@ -165,10 +165,11 @@ Return nil if the entry has none of above."
 
 ;;;###autoload
 (defun my/org-agenda-prefix-format-date-string ()
-  "Return a ISO 8601 date followed by \": \", or an empty string."
+  "Return an ISO 8601 date string if the entry has a timestamp.
+Return an empty string otherwise."
   (let ((timestamp-string (or (my/org-entry-timestamp-string) "")))
     (if (>= (length timestamp-string) 11)
-        (concat (substring timestamp-string 1 11) ": ")
+        (substring timestamp-string 1 11)
       "")))
 
 ;;;; Additional checkers for `org-lint'.

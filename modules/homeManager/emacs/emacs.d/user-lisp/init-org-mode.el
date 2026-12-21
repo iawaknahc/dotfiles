@@ -292,13 +292,17 @@
 ;; Org not to refresh the agenda view unless we ask it to do so.
 (setq org-agenda-sticky t)
 
-;; Customize todo, tags, and search such that the entry's date is shown.
+;; A few things are done here.
+;; 1. Customize todo, tags, and search such that the entry's date is shown.
+;; 2. Make every column fixed width.
+;; 3. In agenda, the time column comes last so it sits next to the title,
+;;    which improves readability.
 (setq
  org-agenda-prefix-format
- '((agenda . " %-12:c%?-12t% s")
-   (todo . " %-12:c%(my/org-agenda-prefix-format-date-string)")
-   (tags . " %-12:c%(my/org-agenda-prefix-format-date-string)")
-   (search . " %-12:c%(my/org-agenda-prefix-format-date-string)")))
+ '((agenda . "%-12.12c|%-21.21s|%11.11t|")
+   (todo . "%-12.12c|%-10.10(my/org-agenda-prefix-format-date-string)|")
+   (tags . "%-12.12c|%-10.10(my/org-agenda-prefix-format-date-string)|")
+   (search . "%-12.12c|%-10.10(my/org-agenda-prefix-format-date-string)|")))
 
 ;; Customize todo and tags such that the entries are first ordered by timestamp.
 (setq
