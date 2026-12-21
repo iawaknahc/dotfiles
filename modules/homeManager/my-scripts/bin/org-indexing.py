@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 import argparse
+import calendar
+import datetime
 import hashlib
 import html
 import json
 import pathlib
+import re
 import sys
 import textwrap
 import typing
@@ -88,6 +91,122 @@ class SearchResultHighlight(typing.TypedDict):
 class SearchResult(typing.TypedDict):
     headline: OrgHeadline
     highlights: list[SearchResultHighlight]
+
+
+DATE_RANGE_HELP = (
+    "use YYYY-MM-DD, YYYY-MM, YYYY, today, tomorrow, yesterday, "
+    "or +N or -N followed by d, w, m or y"
+)
+
+
+def add_months(date: datetime.date, months: int) -> datetime.date:
+    """Return DATE moved by MONTHS calendar months.
+
+    A day that does not exist in the target month becomes its last day,
+    e.g. 2026-01-31 plus one month is 2026-02-28."""
+    years, month_index = divmod(date.month - 1 + months, 12)
+    year = date.year + years
+    month = month_index + 1
+    day = min(date.day, calendar.monthrange(year, month)[1])
+    return datetime.date(year, month, day)
+
+
+def parse_date(text: str, today: datetime.date, is_end: bool) -> str:
+    """Return the YYYY-MM-DD date that TEXT stands for, relative to TODAY.
+
+    TEXT is YYYY-MM-DD, YYYY-MM, YYYY, today, tomorrow, yesterday,
+    or an offset from today like -7d, +2w, -1m or +1y, in days, weeks,
+    calendar months or years.
+    YYYY-MM and YYYY are a whole month or year: their first day,
+    or their last day if IS_END is true, as the end of a range.
+    Raise ValueError if TEXT is none of these."""
+    if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", text):
+        # Also rejects dates that do not exist, like 2026-02-30.
+        return datetime.date.fromisoformat(text).isoformat()
+    if m := re.fullmatch(r"([0-9]{4})-([0-9]{2})", text):
+        year, month = int(m.group(1)), int(m.group(2))
+        if not 1 <= month <= 12:
+            raise ValueError(f"month must be in 01..12: {text!r}")
+        day = calendar.monthrange(year, month)[1] if is_end else 1
+        return datetime.date(year, month, day).isoformat()
+    if re.fullmatch(r"[0-9]{4}", text):
+        year = int(text)
+        return (
+            datetime.date(year, 12, 31) if is_end else datetime.date(year, 1, 1)
+        ).isoformat()
+    match text:
+        case "today":
+            return today.isoformat()
+        case "tomorrow":
+            return (today + datetime.timedelta(days=1)).isoformat()
+        case "yesterday":
+            return (today - datetime.timedelta(days=1)).isoformat()
+    if m := re.fullmatch(r"([-+][0-9]+)([dwmy])", text):
+        n = int(m.group(1))
+        match m.group(2):
+            case "d":
+                return (today + datetime.timedelta(days=n)).isoformat()
+            case "w":
+                return (today + datetime.timedelta(weeks=n)).isoformat()
+            case "m":
+                return add_months(today, n).isoformat()
+            case "y":
+                return add_months(today, 12 * n).isoformat()
+    raise ValueError(f"not a date: {text!r}")
+
+
+class DateRangeProcessor(xapian.RangeProcessor):
+    """Range of a date field, whose ends may be relative to today.
+
+    The values in the slot are YYYY-MM-DD, so ranges compare as strings.
+    Each end is converted by parse_date, so that 2026..2026-02 is
+    2026-01-01..2026-02-28, for example.
+
+    A Python exception cannot pass through the query parser, so an invalid
+    end is appended to ERRORS, and the range is declined. The caller must
+    check ERRORS after parsing."""
+
+    def __init__(
+        self,
+        slot: int,
+        prefix: str,
+        today: datetime.date,
+        errors: list[str],
+    ):
+        super().__init__(slot, prefix)
+        self.slot = slot
+        self.prefix = prefix
+        self.today = today
+        self.errors = errors
+
+    def __call__(self, begin: bytes, end: bytes) -> xapian.Query:
+        # The Python bindings pass the ends as UTF-8 bytes, without the prefix.
+        begin_text = begin.decode("utf-8")
+        end_text = end.decode("utf-8")
+        try:
+            begin_date = (
+                parse_date(begin_text, self.today, is_end=False) if begin_text else None
+            )
+            end_date = (
+                parse_date(end_text, self.today, is_end=True) if end_text else None
+            )
+        except ValueError as e:
+            self.errors.append(
+                f"{self.prefix}{begin_text}..{end_text}: {e}; {DATE_RANGE_HELP}"
+            )
+            return xapian.Query(xapian.Query.OP_INVALID)
+        if begin_date is not None and end_date is not None:
+            return xapian.Query(
+                xapian.Query.OP_VALUE_RANGE, self.slot, begin_date, end_date
+            )
+        if begin_date is not None:
+            return xapian.Query(xapian.Query.OP_VALUE_GE, self.slot, begin_date)
+        if end_date is not None:
+            return xapian.Query(xapian.Query.OP_VALUE_LE, self.slot, end_date)
+        # Both ends are empty, as in agenda:.., which matches every document.
+        # The query of the empty term is Query.MatchAll, which the bindings
+        # add at runtime, so type checkers do not know about it.
+        return xapian.Query("")
 
 
 def make_stemmer() -> xapian.Stem:
@@ -487,30 +606,23 @@ def cmd_search(args: argparse.Namespace):
     tag_field = CaseFoldedField("XTAG:")
     query_parser.add_boolean_prefix("tag:", tag_field, "")
 
-    query_parser.add_boolean_prefix("scheduled:", "XSCHEDULED_DATE_START:")
-    query_parser.add_rangeprocessor(
-        xapian.RangeProcessor(VALUE_SLOT_SCHEDULED_DATE_START, "scheduled:")
-    )
-
-    query_parser.add_boolean_prefix("deadline:", "XDEADLINE_DATE_START:")
-    query_parser.add_rangeprocessor(
-        xapian.RangeProcessor(VALUE_SLOT_DEADLINE_DATE_START, "deadline:")
-    )
-
-    query_parser.add_boolean_prefix("closed:", "XCLOSED_DATE_START:")
-    query_parser.add_rangeprocessor(
-        xapian.RangeProcessor(VALUE_SLOT_CLOSED_DATE_START, "closed:")
-    )
-
-    query_parser.add_boolean_prefix("timestamp:", "XFIRST_ACTIVE_DATE_START:")
-    query_parser.add_rangeprocessor(
-        xapian.RangeProcessor(VALUE_SLOT_FIRST_ACTIVE_DATE_START, "timestamp:")
-    )
-
-    query_parser.add_boolean_prefix("agenda:", "XAGENDA_DATE_START:")
-    query_parser.add_rangeprocessor(
-        xapian.RangeProcessor(VALUE_SLOT_AGENDA_DATE_START, "agenda:")
-    )
+    # The date range processors record invalid dates here, see DateRangeProcessor.
+    date_errors: list[str] = []
+    today = datetime.date.today()
+    # Keep references to the processors, as with CaseFoldedField:
+    # the parser does not own the Python objects.
+    date_range_processors: list[DateRangeProcessor] = []
+    for field, term_prefix, slot in [
+        ("scheduled:", "XSCHEDULED_DATE_START:", VALUE_SLOT_SCHEDULED_DATE_START),
+        ("deadline:", "XDEADLINE_DATE_START:", VALUE_SLOT_DEADLINE_DATE_START),
+        ("closed:", "XCLOSED_DATE_START:", VALUE_SLOT_CLOSED_DATE_START),
+        ("timestamp:", "XFIRST_ACTIVE_DATE_START:", VALUE_SLOT_FIRST_ACTIVE_DATE_START),
+        ("agenda:", "XAGENDA_DATE_START:", VALUE_SLOT_AGENDA_DATE_START),
+    ]:
+        query_parser.add_boolean_prefix(field, term_prefix)
+        date_range_processor = DateRangeProcessor(slot, field, today, date_errors)
+        date_range_processors.append(date_range_processor)
+        query_parser.add_rangeprocessor(date_range_processor)
 
     # Apply to FLAG_PARTIAL, FLAG_WILDCARD, and FLAG_FUZZY.
     query_parser.set_max_expansion(100, xapian.Query.WILDCARD_LIMIT_MOST_FREQUENT)
@@ -527,6 +639,9 @@ def cmd_search(args: argparse.Namespace):
         )
     except xapian.QueryParserError as e:
         print(e.get_msg(), file=sys.stderr)
+        sys.exit(1)
+    if date_errors:
+        print(str.join("\n", date_errors), file=sys.stderr)
         sys.exit(1)
 
     enquire.set_query(query)
