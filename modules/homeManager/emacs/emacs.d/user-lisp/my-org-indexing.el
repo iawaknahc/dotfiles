@@ -16,7 +16,10 @@
 (defvar org-agenda-show-inherited-tags)
 (defvar org-agenda-use-tag-inheritance)
 (defvar org-cmd)
+(defvar org-effort-property)
+(declare-function org-agenda-entry-get-agenda-timestamp "org-agenda")
 (declare-function org-agenda-finalize "org-agenda")
+(declare-function org-duration-to-minutes "org-duration")
 (declare-function org-agenda-finalize-entries "org-agenda")
 (declare-function org-agenda-fit-window-to-buffer "org-agenda")
 (declare-function org-agenda-format-item "org-agenda")
@@ -718,9 +721,12 @@ happens when Org has changed it, e.g. by moving a time of day to the prefix."
 
 (defun my/org-indexing-search-view--entry (result)
   "Return the agenda entry string for the search RESULT.
-It is built like an entry of `org-search-view'.  The contents excerpt,
-with its matches highlighted, is in the text property
-`my/org-indexing-contents', for `my/org-indexing-search-view--eldoc'."
+It is built like an entry of `org-search-view', with the properties that
+the tags and todo views add for sorting, filtering and limiting:
+`todo-state', `ts-date', `priority', `urgency', `effort' and
+`effort-minutes'.  The contents excerpt, with its matches highlighted,
+is in the text property `my/org-indexing-contents',
+for `my/org-indexing-search-view--eldoc'."
   (let* ((headline (plist-get result :headline))
          (filepath (plist-get headline :filepath))
          (title (plist-get headline :title))
@@ -743,10 +749,24 @@ with its matches highlighted, is in the text property
                         (or (eq org-agenda-use-tag-inheritance t)
                             (memq 'todo org-agenda-use-tag-inheritance)))))
               (tags (org-get-tags nil (not inherited-tags)))
+              (todo-state (org-get-todo-state))
+              (effort (org-entry-get (point) org-effort-property))
+              (effort-minutes (and effort (org-duration-to-minutes effort)))
+              ;; Like the tags and todo views, the date depends on the
+              ;; sorting strategy, which is already selected.
+              (ts-date-pair (org-agenda-entry-get-agenda-timestamp (point)))
               (heading (progn
                          (skip-chars-forward "* ")
                          (buffer-substring-no-properties (point) (line-end-position))))
-              (entry (org-agenda-format-item "" heading level category tags t)))
+              ;; Like the tags view, the priority is also the urgency.
+              (priority (org-get-priority heading))
+              (entry (org-agenda-format-item
+                      ""
+                      ;; For %e in `org-agenda-prefix-format'.
+                      (org-add-props heading nil
+                        'effort effort
+                        'effort-minutes effort-minutes)
+                      level category tags t)))
          ;; This sets `face' to nil on the whole entry, so highlight after it.
          (org-add-props entry
              (list 'face nil
@@ -759,9 +779,14 @@ with its matches highlighted, is in the text property
            'org-marker marker
            'org-hd-marker marker
            'level level
-           'urgency 1000
-           'priority 1000
-           'type "search"
+           'todo-state todo-state
+           'ts-date (car ts-date-pair)
+           ;; The date strategies look for the date type in `type'.
+           'type (concat "search" (cdr ts-date-pair))
+           'priority priority
+           'urgency priority
+           'effort effort
+           'effort-minutes effort-minutes
            'my/org-indexing-contents
            (and contents-highlight
                 (my/org-indexing--highlight (plist-get contents-highlight :text)
