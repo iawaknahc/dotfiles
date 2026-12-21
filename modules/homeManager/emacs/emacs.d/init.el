@@ -149,6 +149,7 @@
 (require 'init-kill-ring)
 (require 'init-elisp)
 (require 'init-ibuffer)
+(require 'init-disabled-command)
 
 ;; Configure folding
 (require 'init-outline-minor-mode)
