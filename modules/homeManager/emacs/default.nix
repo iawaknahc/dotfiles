@@ -32,6 +32,7 @@ in
   home.packages = with pkgs; [
     # fswatch is required by vulpea
     fswatch
+    xapian
     config.programs.emacs.package
   ];
 
@@ -380,6 +381,8 @@ in
     (
       python-pkgs: with python-pkgs; [
         rassumfrassum
+
+        xapian
 
         (config.mypython.pythonPackages.buildPythonPackage {
           pname = "my_rass";
