@@ -12,7 +12,6 @@
 (defvar org-agenda-show-all-dates)
 (defvar org-agenda-sorting-strategy)
 (defvar org-agenda-sticky)
-(defvar org-archive-sibling-heading)
 (defvar org-attach-id-dir)
 (defvar org-capture-templates)
 (defvar org-clock-clocked-in-display)
@@ -60,28 +59,21 @@
 (declare-function my/org-count-days-at-point "my-org")
 (declare-function my/org-indexing-watch-mode "my-org-indexing")
 (declare-function org-agenda-redo "org-agenda")
+(declare-function org-archive-all-old "org-archive")
 (declare-function org-calendar-holiday "org")
 (declare-function org-capture-goto-last-stored "org-capture")
 (declare-function org-clock-in "org-clock")
 (declare-function org-columns "org-colview")
-(declare-function org-datetree-find-date-create "org-datetree")
 (declare-function org-element-property "org-element-ast" t t)
 (declare-function org-entry-get "org")
-(declare-function org-entry-is-done-p "org")
-(declare-function org-entry-is-todo-p "org")
-(declare-function org-find-olp "org")
-(declare-function org-get-heading "org")
 (declare-function org-insert-link-global "ol")
 (declare-function org-lint "org-lint")
 (declare-function org-lint-add-checker "org-lint")
 (declare-function org-lint-checker-name "org-lint" t t)
-(declare-function org-map-entries "org")
-(declare-function org-refile "org-refile")
 (declare-function org-sort-entries "org")
 (declare-function org-store-link "ol")
 (declare-function org-timestamp-from-string "org")
 (declare-function org-timestamp-to-time "org")
-(declare-function org-today "org")
 (declare-function org-todo "org")
 (declare-function org-toggle-timestamp-overlays "org")
 (declare-function vulpea-db-query "vulpea-db-query")
@@ -458,75 +450,32 @@ over the first active timestamp in the entry."
                      (org-entry-get nil "TIMESTAMP"))))
     (org-timestamp-from-string s)))
 
-(defun my/org-event--past-p (timestamp)
-  "Return non-nil if TIMESTAMP ended before today.
-Repeating and diary timestamps are never considered past."
-  (and (memq (org-element-property :type timestamp) '(active active-range))
-       (not (org-element-property :repeater-type timestamp))
-       (< (time-to-days (org-timestamp-to-time timestamp t)) (org-today))))
-
-;;;###autoload
-(defun my/org-archive-past-events ()
-  "Refile past top-level events into a datetree.
-The datetree is under `org-archive-sibling-heading'.
-An event is a top-level headline with a planning or an active timestamp.
-The datetree entry is taken from the start of that timestamp."
-  (interactive)
-  ;; Make `org-archive-sibling-heading' available.
-  (require 'org-archive)
-  (save-excursion
-    (save-restriction
-      (widen)
-      (let* ((file (buffer-file-name))
-             (archive (org-find-olp (list org-archive-sibling-heading) t))
-             (events nil))
-        ;; Collect first, because refiling moves headlines around.
-        (org-map-entries
-         (lambda ()
-           ;; 1. The entry has a timestamp.
-           (when-let* ((timestamp (my/org-event--timestamp))
-                       ;; 2. The entry is not a TODO, or it is done.
-                       (_ (or (not (org-entry-is-todo-p)) (org-entry-is-done-p)))
-                       ;; 3. The entry is not the headline Archive.
-                       (_ (/= (point) archive))
-                       ;; 4. The timestamp is in the past.
-                       (_ (my/org-event--past-p timestamp)))
-             (push (cons (point-marker) timestamp) events)))
-         "LEVEL=1")
-        (pcase-dolist (`(,marker . ,timestamp) (reverse events))
-          (let* ((date (list (org-element-property :month-start timestamp)
-                             (org-element-property :day-start timestamp)
-                             (org-element-property :year-start timestamp)))
-                 (target (save-excursion
-                           (save-restriction
-                             (goto-char archive)
-                             (org-datetree-find-date-create date 'subtree-at-point)
-                             (point)))))
-            (goto-char marker)
-            (org-refile nil nil (list org-archive-sibling-heading file nil target))
-            (set-marker marker nil)))
-        (set-marker archive nil)
-        (message "Archived %d past event(s)" (length events))))))
-
 (defun my/org-event--sort-key ()
   "Return the sort key of the top-level headline at point.
-`org-archive-sibling-heading' sorts last.  Headlines without a usable
-timestamp sort just before it, after all dated events."
-  ;; Make `org-archive-sibling-heading' available.
-  (require 'org-archive)
+Headlines without a usable timestamp sort just before it,
+after all dated events."
   (let* ((timestamp (my/org-event--timestamp)))
     (cond
-     ((equal (org-get-heading t t t t) org-archive-sibling-heading)
-      most-positive-fixnum)
      ((memq (org-element-property :type timestamp) '(active active-range))
       (float-time (org-timestamp-to-time timestamp)))
      (t
       most-positive-fixnum))))
 
 ;;;###autoload
+(defun my/org-archive-all-old ()
+  "Run `org-archive-all-old' on level-1 headlines with buffer widened."
+  (interactive)
+  ;; `org-archive-all-old' is not autoloaded.
+  (require 'org-archive)
+  (save-excursion
+    (save-restriction
+      (widen)
+      (goto-char (point-min))
+      (org-archive-all-old))))
+
+;;;###autoload
 (defun my/org-sort-events ()
-  "Sort top-level events by timestamp.
-`org-archive-sibling-heading' is kept last."
+  "Sort top-level events by timestamp."
   (interactive)
   ;; Sort the whole buffer as a region, so that it works regardless of
   ;; where point is and whether the buffer starts with a headline.
