@@ -17,6 +17,8 @@
 (declare-function my/calendar-date< "my-calendar")
 (declare-function my/calendar-gregorian-to-org-inactive "my-calendar")
 
+;;;; Cache for `org-calendar-holiday'.
+
 (defvar my/org-calendar-holiday--cache-key nil
   "(`org-starting-day' . `org-agenda-current-span').")
 
@@ -80,6 +82,8 @@ Call ORIG-FUN with ARGS when the agenda range is not available."
   "Invalidate the cache."
   (setq my/org-calendar-holiday--cache-key nil))
 
+;;;; Optimization for `org-agenda-list'.
+
 ;;;###autoload
 (defun my/org-agenda-optimize--around (orig-fun &rest args)
   "Memoize `abbreviate-file-name' and bind `file-name-coding-system'.
@@ -101,6 +105,8 @@ Call ORIG-FUN with ARGS."
                  (or (gethash filename cache)
                      (puthash filename (funcall abbreviate filename) cache)))))
       (apply orig-fun args))))
+
+;;;; Various functions to work on Org documents.
 
 ;;;###autoload
 (defun my/org-element-timestamp-at-point ()
@@ -149,41 +155,6 @@ Return nil if point is not on a date."
                 (org-element-property :year-start timestamp))))))))
 
 ;;;###autoload
-(defun my/org-element-timestamp-count-days ()
-  "Print the number of days and business days between date at point and today.
-
-Do nothing if there is no Gregorian date at point.
-Always return nil."
-  (interactive)
-  (when-let* ((date (my/org-element-timestamp-date-at-point))
-              (today (calendar-current-date))
-              (date-str (my/calendar-gregorian-to-org-inactive date))
-              (today-str (my/calendar-gregorian-to-org-inactive today))
-              (days (my/calendar-count-days date today))
-              (business-days (my/calendar-count-business-days date today)))
-    (pcase-let* ((`(,beg-str
-                    ,beg-label
-                    ,beg-face
-                    ,end-str
-                    ,end-label
-                    ,end-face)
-                  (if (my/calendar-date< date today)
-                      (list date-str "Point" 'dired-marked today-str "Today" 'calendar-today)
-                    (list today-str "Today" 'calendar-today date-str "Point" 'dired-marked))))
-      (message "%-16s  %-16s
-%s--%s has %d days (inclusive)
-%s--%s has %d business days (inclusive)"
-               beg-label
-               end-label
-               (propertize beg-str 'face beg-face)
-               (propertize end-str 'face end-face)
-               days
-               (propertize beg-str 'face beg-face)
-               (propertize end-str 'face end-face)
-               business-days)))
-  nil)
-
-;;;###autoload
 (defun my/org-entry-timestamp-string ()
   "Return SCHEDULED, DEADLINE, or the first active timestamp.
 
@@ -193,6 +164,8 @@ Return nil if the entry has none of above."
                               (org-entry-get nil "TIMESTAMP"))))
     timestamp-string))
 
+;;;; Custom function for `org-agenda-prefix-format'.
+
 ;;;###autoload
 (defun my/org-agenda-prefix-format-date-string ()
   "Return a ISO 8601 date followed by \": \", or an empty string."
@@ -200,6 +173,8 @@ Return nil if the entry has none of above."
     (if (>= (length timestamp-string) 11)
         (concat (substring timestamp-string 1 11) ": ")
       "")))
+
+;;;; Additional checkers for `org-lint'.
 
 ;; FIXME: org-lint does not check timestamp-syntax in planning.
 (defun my/org-lint-planning-timestamp-syntax (ast)
@@ -346,6 +321,75 @@ AST is the buffer parse tree."
                      (forward-line 1)))
                  (nreverse reports)))))))
 
+(defun my/org-lint-todo-keyword-logging (ast)
+  "Report TODO keywords that do not record a timestamp on entry.
+
+Every keyword in #+TODO, #+SEQ_TODO and #+TYP_TODO must have `!' or `@'
+before any `/', so that Org always writes a state-change entry.
+
+AST is the buffer parse tree."
+  (org-element-map ast 'keyword
+    (lambda (keyword)
+      (when (member (org-element-property :key keyword)
+                    '("TODO" "SEQ_TODO" "TYP_TODO"))
+        (let* ((todo-keywords (remove "|" (split-string (org-element-property :value keyword))))
+               (invalid-todo-keywords (seq-remove
+                                       (lambda (todo-keyword)
+                                         ;; `org-extract-log-state-settings' returns nil when `todo-keyword'
+                                         ;; contains no log state settings, like "TODO" or "TODO(t)".
+                                         ;;
+                                         ;; A list of 3-element is returned when `todo-keyword'
+                                         ;; contains some log state settings, like "TODO(!)" or "TODO(/!)".
+                                         ;; The first element is the todo keyword itself.
+                                         ;; The second element is the log state settings when the state is entered.
+                                         ;; The third element is the log state settings when the state is left.
+                                         ;;
+                                         ;; When the second element is non-nil, it must be either `time' or `note'.
+                                         ;; So checking its existence is enough.
+                                         (nth 1 (org-extract-log-state-settings todo-keyword)))
+                                       todo-keywords)))
+          (when invalid-todo-keywords
+            (list (org-element-post-affiliated keyword)
+                  (format "TODO keywords without `!' or `@' on entry: %s"
+                          (string-join invalid-todo-keywords " ")))))))))
+
+(org-lint-add-checker 'planning-timestamp-syntax
+  "Report malformed timestamps in planning lines."
+  #'my/org-lint-planning-timestamp-syntax
+  :categories '(timestamp) :trust 'low)
+
+(org-lint-add-checker 'keyword-case
+  "Report keywords not written in the case Org writes them."
+  #'my/org-lint-keyword-case
+  :trust 'low)
+
+(org-lint-add-checker 'affiliated-keyword-case
+  "Report affiliated keywords not written in the case Org writes them."
+  #'my/org-lint-affiliated-keyword-case
+  :trust 'low)
+
+(org-lint-add-checker 'babel-call-case
+  "Report babel calls not written in the case Org writes them."
+  #'my/org-lint-babel-call-case
+  :trust 'low)
+
+(org-lint-add-checker 'tblfm-case
+  "Report table formulas not written in the case Org writes them."
+  #'my/org-lint-tblfm-case
+  :trust 'low)
+
+(org-lint-add-checker 'block-case
+  "Report block delimiters not written in the case Org writes them."
+  #'my/org-lint-block-case
+  :trust 'low)
+
+(org-lint-add-checker 'todo-keyword-logging
+  "Report TODO keywords that do not record a timestamp on entry."
+  #'my/org-lint-todo-keyword-logging
+  :trust 'high)
+
+;;;; Formatters for Org buffers.
+
 ;;;###autoload
 (defun my/org-fmt-headline-blank-lines ()
   "Normalize the blank lines before every headline in the current buffer.
@@ -478,72 +522,43 @@ When narrowing is in effect, only trailing whitespace is removed."
         (setq end (car range)))
       (delete-trailing-whitespace (point-min) end))))
 
-(defun my/org-lint-todo-keyword-logging (ast)
-  "Report TODO keywords that do not record a timestamp on entry.
+;;;; Commands
 
-Every keyword in #+TODO, #+SEQ_TODO and #+TYP_TODO must have `!' or `@'
-before any `/', so that Org always writes a state-change entry.
+;;;###autoload
+(defun my/org-element-timestamp-count-days ()
+  "Print the number of days and business days between date at point and today.
 
-AST is the buffer parse tree."
-  (org-element-map ast 'keyword
-    (lambda (keyword)
-      (when (member (org-element-property :key keyword)
-                    '("TODO" "SEQ_TODO" "TYP_TODO"))
-        (let* ((todo-keywords (remove "|" (split-string (org-element-property :value keyword))))
-               (invalid-todo-keywords (seq-remove
-                                       (lambda (todo-keyword)
-                                         ;; `org-extract-log-state-settings' returns nil when `todo-keyword'
-                                         ;; contains no log state settings, like "TODO" or "TODO(t)".
-                                         ;;
-                                         ;; A list of 3-element is returned when `todo-keyword'
-                                         ;; contains some log state settings, like "TODO(!)" or "TODO(/!)".
-                                         ;; The first element is the todo keyword itself.
-                                         ;; The second element is the log state settings when the state is entered.
-                                         ;; The third element is the log state settings when the state is left.
-                                         ;;
-                                         ;; When the second element is non-nil, it must be either `time' or `note'.
-                                         ;; So checking its existence is enough.
-                                         (nth 1 (org-extract-log-state-settings todo-keyword)))
-                                       todo-keywords)))
-          (when invalid-todo-keywords
-            (list (org-element-post-affiliated keyword)
-                  (format "TODO keywords without `!' or `@' on entry: %s"
-                          (string-join invalid-todo-keywords " ")))))))))
+Do nothing if there is no Gregorian date at point.
+Always return nil."
+  (interactive)
+  (when-let* ((date (my/org-element-timestamp-date-at-point))
+              (today (calendar-current-date))
+              (date-str (my/calendar-gregorian-to-org-inactive date))
+              (today-str (my/calendar-gregorian-to-org-inactive today))
+              (days (my/calendar-count-days date today))
+              (business-days (my/calendar-count-business-days date today)))
+    (pcase-let* ((`(,beg-str
+                    ,beg-label
+                    ,beg-face
+                    ,end-str
+                    ,end-label
+                    ,end-face)
+                  (if (my/calendar-date< date today)
+                      (list date-str "Point" 'dired-marked today-str "Today" 'calendar-today)
+                    (list today-str "Today" 'calendar-today date-str "Point" 'dired-marked))))
+      (message "%-16s  %-16s
+%s--%s has %d days (inclusive)
+%s--%s has %d business days (inclusive)"
+               beg-label
+               end-label
+               (propertize beg-str 'face beg-face)
+               (propertize end-str 'face end-face)
+               days
+               (propertize beg-str 'face beg-face)
+               (propertize end-str 'face end-face)
+               business-days)))
+  nil)
 
-(org-lint-add-checker 'planning-timestamp-syntax
-  "Report malformed timestamps in planning lines."
-  #'my/org-lint-planning-timestamp-syntax
-  :categories '(timestamp) :trust 'low)
-
-(org-lint-add-checker 'keyword-case
-  "Report keywords not written in the case Org writes them."
-  #'my/org-lint-keyword-case
-  :trust 'low)
-
-(org-lint-add-checker 'affiliated-keyword-case
-  "Report affiliated keywords not written in the case Org writes them."
-  #'my/org-lint-affiliated-keyword-case
-  :trust 'low)
-
-(org-lint-add-checker 'babel-call-case
-  "Report babel calls not written in the case Org writes them."
-  #'my/org-lint-babel-call-case
-  :trust 'low)
-
-(org-lint-add-checker 'tblfm-case
-  "Report table formulas not written in the case Org writes them."
-  #'my/org-lint-tblfm-case
-  :trust 'low)
-
-(org-lint-add-checker 'block-case
-  "Report block delimiters not written in the case Org writes them."
-  #'my/org-lint-block-case
-  :trust 'low)
-
-(org-lint-add-checker 'todo-keyword-logging
-  "Report TODO keywords that do not record a timestamp on entry."
-  #'my/org-lint-todo-keyword-logging
-  :trust 'high)
-
+;;;; Footer
 (provide 'my-org)
 ;;; my-org.el ends here
