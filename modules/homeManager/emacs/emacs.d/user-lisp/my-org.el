@@ -108,7 +108,6 @@ Call ORIG-FUN with ARGS."
 
 ;;;; Various functions to work on Org documents.
 
-;;;###autoload
 (defun my/org-element-timestamp-at-point ()
   "Return a timestamp object at point.
 
@@ -125,7 +124,6 @@ Return nil if there is no timestamp object at point."
                                       (org-element-property property context))
                                     '(:scheduled :deadline :closed)))))))
 
-;;;###autoload
 (defun my/org-element-timestamp-date-at-point ()
   "Return a Gregorian date of the timestamp object at point.
 
@@ -154,7 +152,6 @@ Return nil if point is not on a date."
                 (org-element-property :day-start timestamp)
                 (org-element-property :year-start timestamp))))))))
 
-;;;###autoload
 (defun my/org-entry-timestamp-string ()
   "Return SCHEDULED, DEADLINE, or the first active timestamp.
 
