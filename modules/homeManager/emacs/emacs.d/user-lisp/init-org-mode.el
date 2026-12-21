@@ -318,8 +318,9 @@
 
 (setq
  org-agenda-custom-commands
- '(("h" "Historic records" tags "TIMESTAMP={.}|SCHEDULED={.}|DEADLINE={.}")
-   ("q" "Query" my/org-indexing-search-view "")))
+ '(("q" "Query" my/org-indexing-search-view "")
+   ("A" "All agenda" my/org-indexing-search-view "has:agenda"
+    ((org-agenda-sorting-strategy '(timestamp-up urgency-down category-keep))))))
 
 (setq
  ;; According to the manual
