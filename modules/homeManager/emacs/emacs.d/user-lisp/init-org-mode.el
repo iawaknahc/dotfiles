@@ -58,6 +58,7 @@
 (declare-function my/org-calendar-holiday--around "my-org")
 (declare-function my/org-calendar-holiday--invalidate "my-org")
 (declare-function my/org-count-days-at-point "my-org")
+(declare-function my/org-indexing-watch-mode "my-org-indexing")
 (declare-function org-agenda-redo "org-agenda")
 (declare-function org-calendar-holiday "org")
 (declare-function org-capture-goto-last-stored "org-capture")
@@ -317,7 +318,8 @@
 
 (setq
  org-agenda-custom-commands
- '(("h" "Historic records" tags "TIMESTAMP={.}|SCHEDULED={.}|DEADLINE={.}")))
+ '(("h" "Historic records" tags "TIMESTAMP={.}|SCHEDULED={.}|DEADLINE={.}")
+   ("q" "Query" my/org-indexing-search-view "")))
 
 (setq
  ;; According to the manual
@@ -341,6 +343,9 @@
 
 ;; Speed up `org-diary'.
 (advice-add #'org-diary :around #'my/org-agenda-optimize--around)
+
+;; Enable org-indexing
+(add-hook 'after-init-hook #'my/org-indexing-watch-mode)
 
 
 ;;;; Column view
