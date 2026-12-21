@@ -525,7 +525,7 @@ When narrowing is in effect, only trailing whitespace is removed."
 ;;;; Commands
 
 ;;;###autoload
-(defun my/org-element-timestamp-count-days ()
+(defun my/org-count-days-at-point ()
   "Print the number of days and business days between date at point and today.
 
 Do nothing if there is no Gregorian date at point.
