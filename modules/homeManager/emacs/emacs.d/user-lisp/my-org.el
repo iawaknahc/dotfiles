@@ -6,23 +6,69 @@
 (require 'cl-lib)
 (require 'calendar)
 (require 'holidays)
+(require 'org-agenda)
 (require 'org-element)
 (require 'org-lint)
 
 (defvar org--diary-sexp-entry-cache)
-(defvar org-agenda-buffer)
-(defvar org-agenda-current-date)
-(declare-function org-agenda-span-to-ndays "org-agenda")
 (declare-function my/calendar-count-business-days "my-calendar")
 (declare-function my/calendar-count-days "my-calendar")
 (declare-function my/calendar-date< "my-calendar")
 (declare-function my/calendar-gregorian-to-org-inactive "my-calendar")
 
+;;;; Another version of `org-agenda-include-diary'.
+(defcustom my/org-agenda-include-diary t
+  "Another version of `org-agenda-include-diary'.
+
+`my/org-agenda-include-diary' is a replacement of `org-agenda-include-diary'.
+Read on to see how it works.
+
+`my/org-agenda-toggle-diary' is a replacement of `org-agenda-toggle-diary'.
+Use `advice-add' to override the latter with the former.
+
+`my/org-agenda-respect-diary-toggle' is a macro.
+It is intended to be used in your diary sexps.
+For example, if you originally write \"%%(org-calendar-holiday)\",
+you should now write
+\"%%(my/org-agenda-respect-diary-toggle (org-calendar-holiday))\".
+
+The private cache of `org-diary-sexp-entry' must be disabled for
+this variable to take effect.
+Use `advice-add' to place `my/org-diary-sexp-entry--no-cache'
+as a :before advice for `org-diary-sexp-entry'.
+
+With all of these in place, you can now run `org-agenda-toggle-diary'
+to toggle the inclusion of diary sexps in the agenda view."
+  :group 'org-agenda-daily/weekly
+  :type 'boolean)
+
+;;;###autoload
+(defun my/org-agenda-toggle-diary ()
+  "Like `org-agenda-toggle-diary'.
+
+See `my/org-agenda-include-diary'."
+  (interactive)
+  (org-agenda-check-type t 'agenda)
+  (setq my/org-agenda-include-diary (not my/org-agenda-include-diary))
+  (org-agenda-redo)
+  (message "Diary inclusion turned %s"
+           (if my/org-agenda-include-diary "on" "off")))
+
+;;;###autoload
+(defmacro my/org-agenda-respect-diary-toggle (&rest forms)
+  "Evaluate FORMS when `my/org-agenda-include-diary' is non-nil.
+
+See `my/org-agenda-include-diary'."
+  `(when my/org-agenda-include-diary
+     ,@forms))
+
 ;;;; Disable the cache used in `org-diary-sexp-entry'.
 
 ;;;###autoload
 (defun my/org-diary-sexp-entry--no-cache (&rest _args)
-  "Empty the private cache `org--diary-sexp-entry-cache'."
+  "Empty the private cache `org--diary-sexp-entry-cache'.
+
+See `my/org-agenda-include-diary'."
   (clrhash org--diary-sexp-entry-cache))
 
 ;;;; Cache for `org-calendar-holiday'.

@@ -54,12 +54,14 @@
 (declare-function diary-mark-entries "diary-lib")
 (declare-function diary-view-entries "diary-lib")
 (declare-function my/org-agenda-optimize--around "my-org")
+(declare-function my/org-agenda-toggle-diary "my-org")
 (declare-function my/org-calendar-holiday--around "my-org")
 (declare-function my/org-calendar-holiday--invalidate "my-org")
 (declare-function my/org-count-days-at-point "my-org")
 (declare-function my/org-diary-sexp-entry--no-cache "my-org")
 (declare-function my/org-indexing-watch-mode "my-org-indexing")
 (declare-function org-agenda-redo "org-agenda")
+(declare-function org-agenda-toggle-diary "org-agenda")
 (declare-function org-archive-all-old "org-archive")
 (declare-function org-calendar-holiday "org")
 (declare-function org-capture-goto-last-stored "org-capture")
@@ -328,8 +330,11 @@
  ;; it is faster to use `org-calendar-holiday' to show holidays in the agenda view.
  org-agenda-include-diary nil)
 
-;; Disable the cache used by `org-diary-sexp-entry'
+;; Disable the cache used by `org-diary-sexp-entry'.
+;; This is a requirement of `my/org-agenda-include-diary'.
 (advice-add #'org-diary-sexp-entry :before #'my/org-diary-sexp-entry--no-cache)
+;; Make v D toggle diary sexps wrapped with `my/org-agenda-respect-diary-toggle'.
+(advice-add #'org-agenda-toggle-diary :override #'my/org-agenda-toggle-diary)
 
 ;; Speed up `org-calendar-holiday'
 (advice-add #'org-calendar-holiday :around #'my/org-calendar-holiday--around)
