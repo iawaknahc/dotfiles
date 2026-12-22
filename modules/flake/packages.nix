@@ -45,6 +45,8 @@ let
 
   gl-mahjongtile-clr = { callPackage }: callPackage ../../packages/gl-mahjongtile-clr.nix { };
 
+  macos_os_log = { callPackage }: callPackage ../../packages/macos_os_log { };
+
   firefox-addon-inject-jyutping =
     { callPackage, buildFirefoxXpiAddon }:
     callPackage ../../packages/firefox-addon-inject-jyutping.nix { inherit buildFirefoxXpiAddon; };
@@ -104,6 +106,8 @@ in
         emacs-ecard = emacs-ecard { callPackage = pkgs.emacsPackages.callPackage; };
 
         gl-mahjongtile-clr = gl-mahjongtile-clr { callPackage = pkgs.callPackage; };
+
+        macos_os_log = macos_os_log { callPackage = pkgs.callPackage; };
 
         firefox-addon-inject-jyutping = firefox-addon-inject-jyutping {
           inherit buildFirefoxXpiAddon;
@@ -254,6 +258,8 @@ in
         firefox-addon-inject-jyutping = config.packages.firefox-addon-inject-jyutping;
 
         gl-mahjongtile-clr = config.packages.gl-mahjongtile-clr;
+
+        macos_os_log = config.packages.macos_os_log;
       }
     );
 }

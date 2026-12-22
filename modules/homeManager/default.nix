@@ -176,6 +176,8 @@ _: {
 
     ./emulators.nix
 
+    ./macos_os_log.nix
+
     # Flutter is now installed per project with flake.nix
   ];
 }
