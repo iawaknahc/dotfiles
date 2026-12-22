@@ -57,6 +57,7 @@
 (declare-function my/org-calendar-holiday--around "my-org")
 (declare-function my/org-calendar-holiday--invalidate "my-org")
 (declare-function my/org-count-days-at-point "my-org")
+(declare-function my/org-diary-sexp-entry--no-cache "my-org")
 (declare-function my/org-indexing-watch-mode "my-org-indexing")
 (declare-function org-agenda-redo "org-agenda")
 (declare-function org-archive-all-old "org-archive")
@@ -64,6 +65,7 @@
 (declare-function org-capture-goto-last-stored "org-capture")
 (declare-function org-clock-in "org-clock")
 (declare-function org-columns "org-colview")
+(declare-function org-diary-sexp-entry "org")
 (declare-function org-element-property "org-element-ast" t t)
 (declare-function org-entry-get "org")
 (declare-function org-insert-link-global "ol")
@@ -325,6 +327,9 @@
  ;; https://orgmode.org/manual/Weekly_002fdaily-agenda.html#Calendar_002fDiary-integration-1
  ;; it is faster to use `org-calendar-holiday' to show holidays in the agenda view.
  org-agenda-include-diary nil)
+
+;; Disable the cache used by `org-diary-sexp-entry'
+(advice-add #'org-diary-sexp-entry :before #'my/org-diary-sexp-entry--no-cache)
 
 ;; Speed up `org-calendar-holiday'
 (advice-add #'org-calendar-holiday :around #'my/org-calendar-holiday--around)

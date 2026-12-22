@@ -9,6 +9,7 @@
 (require 'org-element)
 (require 'org-lint)
 
+(defvar org--diary-sexp-entry-cache)
 (defvar org-agenda-buffer)
 (defvar org-agenda-current-date)
 (declare-function org-agenda-span-to-ndays "org-agenda")
@@ -16,6 +17,13 @@
 (declare-function my/calendar-count-days "my-calendar")
 (declare-function my/calendar-date< "my-calendar")
 (declare-function my/calendar-gregorian-to-org-inactive "my-calendar")
+
+;;;; Disable the cache used in `org-diary-sexp-entry'.
+
+;;;###autoload
+(defun my/org-diary-sexp-entry--no-cache (&rest _args)
+  "Empty the private cache `org--diary-sexp-entry-cache'."
+  (clrhash org--diary-sexp-entry-cache))
 
 ;;;; Cache for `org-calendar-holiday'.
 
