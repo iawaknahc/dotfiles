@@ -273,6 +273,12 @@
                 string-end)
            (seq string-start
                 "beorg.org"
+                string-end)
+           (seq string-start
+                "inbox.org"
+                string-end)
+           (seq string-start
+                "contacts.org"
                 string-end))))
 
 ;; Compatibility with `org-calendar-goto-agenda'.
