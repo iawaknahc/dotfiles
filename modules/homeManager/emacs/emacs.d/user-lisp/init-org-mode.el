@@ -76,10 +76,6 @@
 (declare-function org-timestamp-to-time "org")
 (declare-function org-todo "org")
 (declare-function org-toggle-timestamp-overlays "org")
-(declare-function vulpea-db-query "vulpea-db-query")
-(declare-function vulpea-note-level "vulpea-note" t t)
-(declare-function vulpea-note-path "vulpea-note" t t)
-(declare-function vulpea-note-tags "vulpea-note" t t)
 
 ;;;; Make sure Org-mode only read and write in ~/org
 (setq org-directory "~/org")
@@ -404,16 +400,8 @@ according to the manual."
         :clock-resume t)))
 
 ;;;; Refile
-(defun my/org-refile-targets-with-vulpea ()
-  "Return a list of filepaths suitable for `org-refile-targets'."
-  (let* ((file-notes (vulpea-db-query (lambda (note)
-                                        (let* ((level (vulpea-note-level note)))
-                                          (equal 0 level)))))
-         (filepaths (seq-map #'vulpea-note-path file-notes)))
-    filepaths))
-
-;; All file-level notes are refile targets.
-(setq org-refile-targets '((my/org-refile-targets-with-vulpea . t)))
+;; The files returned by function `org-agenda-files' are refile targets.
+(setq org-refile-targets '((org-agenda-files . t)))
 ;; Setting to file means the candidate in the Refile interface looks like
 ;; "file.org/heading1/heading2/heading3".
 ;; Having the filename allows me to fuzzy search using Orderless.
