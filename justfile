@@ -285,3 +285,11 @@ prepare-rime-directory:
     --exclude sync/ \
     ~/Library/Rime/ \
     ./runtime/
+
+# Run `log stream`.
+log-stream *args:
+    log stream --predicate 'process == "macos_os_log"' "$@"
+
+# Run `log show`.
+log-show *args:
+    log show --predicate 'process == "macos_os_log"' "$@"

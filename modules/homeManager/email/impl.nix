@@ -369,8 +369,10 @@ in
             "${mkDavMailLaunchdAgentName name}" = {
               enable = true;
               config = {
-                Program = "${pkgs.davmail}/bin/davmail";
+                Program = "${pkgs.macos_os_log}/bin/macos_os_log";
                 ProgramArguments = [
+                  "davmail"
+                  "${pkgs.davmail}/bin/davmail"
                   # Ensure DavMail always run in server mode even the configuration file
                   # cannot be loaded.
                   "-server"
@@ -378,8 +380,6 @@ in
                 ];
                 KeepAlive = true;
                 RunAtLoad = true;
-                StandardOutPath = "${config.xdg.stateHome}/davmail/${name}/davmail.stdout";
-                StandardErrorPath = "${config.xdg.stateHome}/davmail/${name}/davmail.stderr";
               };
             };
           }
@@ -390,8 +390,10 @@ in
         pizauth = {
           enable = true;
           config = {
-            Program = "${pkgs.pizauth}/bin/pizauth";
+            Program = "${pkgs.macos_os_log}/bin/macos_os_log";
             ProgramArguments = [
+              "pizauth"
+              "${pkgs.pizauth}/bin/pizauth"
               "server"
               "-d" # Do not daemonize.
               "-vvvv" # Enable most verbose logging.
@@ -404,8 +406,6 @@ in
             };
             KeepAlive = true;
             RunAtLoad = true;
-            StandardOutPath = "/tmp/pizauth.stdout";
-            StandardErrorPath = "/tmp/pizauth.stderr";
           };
         };
       };

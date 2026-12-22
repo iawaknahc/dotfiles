@@ -3,11 +3,13 @@
   launchd.agents.hammerspoon = {
     enable = true;
     config = {
-      Program = "${pkgs.hammerspoon}/Applications/Hammerspoon.app/Contents/MacOS/Hammerspoon";
+      Program = "${pkgs.macos_os_log}/bin/macos_os_log";
+      ProgramArguments = [
+        "hammerspoon"
+        "${pkgs.hammerspoon}/Applications/Hammerspoon.app/Contents/MacOS/Hammerspoon"
+      ];
       KeepAlive = true;
       RunAtLoad = true;
-      StandardOutPath = "/tmp/hammerspoon.stdout";
-      StandardErrorPath = "/tmp/hammerspoon.stderr";
     };
   };
 
