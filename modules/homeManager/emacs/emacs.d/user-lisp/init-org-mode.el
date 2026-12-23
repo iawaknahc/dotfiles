@@ -16,6 +16,7 @@
 (defvar org-agenda-prefix-format)
 (defvar org-agenda-scheduled-leaders)
 (defvar org-agenda-show-all-dates)
+(defvar org-agenda-sort-noeffort-is-high)
 (defvar org-agenda-sorting-strategy)
 (defvar org-agenda-sticky)
 (defvar org-agenda-timerange-leaders)
@@ -352,19 +353,22 @@
 ;; Appointments with a time range get a effort estimate automatically.
 (setq org-agenda-columns-add-appointments-to-effort-sum t)
 
-;; Customize todo and tags such that the entries are first ordered by timestamp.
+;; t is the default value.
+;; With `org-agenda-sort-noeffort-is-high' being non-nil and effort-up,
+;; tasks with effort estimate come first.
+(setq org-agenda-sort-noeffort-is-high t)
 (setq
  org-agenda-sorting-strategy
- '((agenda habit-down time-up urgency-down category-keep)
-   (todo timestamp-up urgency-down category-keep)
-   (tags timestamp-up urgency-down category-keep)
+ '((agenda habit-down time-up urgency-down effort-up alpha-up)
+   (todo urgency-down timestamp-up effort-up alpha-up)
+   (tags urgency-down timestamp-up effort-up alpha-up)
    (search category-keep)))
 
 (setq
  org-agenda-custom-commands
  '(("q" "Query" my/org-indexing-search-view "")
    ("A" "All agenda" my/org-indexing-search-view "has:agenda"
-    ((org-agenda-sorting-strategy '(timestamp-up urgency-down category-keep))))))
+    ((org-agenda-sorting-strategy '(timestamp-up urgency-down effort-up alpha-up))))))
 
 (setq
  ;; According to the manual
