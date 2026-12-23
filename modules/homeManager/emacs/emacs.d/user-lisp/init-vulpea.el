@@ -84,7 +84,7 @@ TITLE will be processed by Denote."
      :file-name filename
      ;; Denote expects the ID in #+identifier.
      :head (format "#+identifier: %s" id)
-     :properties '(("CREATED" . "%<<%Y-%m-%d %a %H:%M>>")))))
+     :properties '(("CREATED" . "%<[%Y-%m-%d %a %H:%M]>")))))
 
 (defun my/vulpea-load-schema-in-org-directory ()
   "Use `load-file' to load the file local-schemas.el in `org-directory'."
