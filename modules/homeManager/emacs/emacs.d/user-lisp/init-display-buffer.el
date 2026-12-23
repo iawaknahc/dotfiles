@@ -68,6 +68,38 @@
 ;; See https://github.com/emacs-mirror/emacs/blob/emacs-31.1/lisp/org/org-macs.el#L1846
 (setq org-agenda-window-setup 'current-window)
 
+;; When an entry is shown by `org-agenda-show-and-scroll-up',
+;; `org-agenda-goto', or `org-agenda-follow-mode', open at most one window.
+;; `org-agenda-switch-to' still replaces the Org Agenda buffer
+;; in the selected window.
+;;
+;; It is because Org uses `display-buffer-pop-up-window',
+;; which in turn uses `split-window-preferred-function',
+;; which is `split-window-sensibly'.
+;; `split-window-sensibly' reads `split-width-threshold' and `split-height-threshold'.
+;; With the current settings, at most 4 windows on MacBook can exist in a frame.
+;; With `org-agenda-follow-mode' on, browsing the entries could
+;; keep opening new windows.
+;; That is annoying.
+(defun my/display-buffer-from-org-agenda-p (buffer-or-name action)
+  "Return non-nil if an Org Agenda buffer displays an Org buffer in another window.
+
+BUFFER-OR-NAME is an Org buffer popped up from an agenda window.
+That is, the selected window shows an `org-agenda-mode' buffer and ACTION
+includes `display-buffer-pop-up-window'.
+This is a `buffer-match-p' predicate function."
+  (and (memq #'display-buffer-pop-up-window (ensure-list (car action)))
+       (with-current-buffer (window-buffer) (derived-mode-p 'org-agenda-mode))
+       (with-current-buffer buffer-or-name (derived-mode-p 'org-mode))))
+
+(add-to-list 'display-buffer-alist
+             `(,#'my/display-buffer-from-org-agenda-p
+               . ((display-buffer-reuse-window
+                   display-buffer-use-some-window
+                   display-buffer-pop-up-window)
+                  . ((inhibit-same-window . t)
+                     (some-window . mru)))))
+
 ;;; Restore the intended user experience of *Calendar*
 ;; Show *Calendar* in a split window above the selected window.
 ;;
