@@ -5,14 +5,19 @@
 (require 'cl-lib)
 
 (defvar org-agenda-custom-commands)
+(defvar org-agenda-deadline-leaders)
+(defvar org-agenda-diary-sexp-prefix)
 (defvar org-agenda-file-regexp)
 (defvar org-agenda-files)
+(defvar org-agenda-inactive-leader)
 (defvar org-agenda-include-diary)
 (defvar org-agenda-keymap)
 (defvar org-agenda-prefix-format)
+(defvar org-agenda-scheduled-leaders)
 (defvar org-agenda-show-all-dates)
 (defvar org-agenda-sorting-strategy)
 (defvar org-agenda-sticky)
+(defvar org-agenda-timerange-leaders)
 (defvar org-attach-id-dir)
 (defvar org-capture-templates)
 (defvar org-clock-clocked-in-display)
@@ -311,6 +316,29 @@
    (todo . "%-12.12c|%-10.10(my/org-agenda-prefix-format-date-string)|")
    (tags . "%-12.12c|%-10.10(my/org-agenda-prefix-format-date-string)|")
    (search . "%-12.12c|%-10.10(my/org-agenda-prefix-format-date-string)|")))
+
+;; The possible strings that %s in `org-agenda-prefix-format' can render to.
+;;
+;; Apart from these customizable variables,
+;; there are hard-coded strings:
+;; "Closed:    "
+;; "State:     (" state ")", where state is a TODO keyword.
+;; "Clocked:   (" clocked  ")", where clocked is the clocked duration, like "1:02", or "-".
+(setq
+ org-agenda-scheduled-leaders
+ '("Scheduled: "
+   "Sched. %dx: "))
+(setq
+ org-agenda-deadline-leaders
+ '("Deadline: "
+   "In %dd: "
+   "%2dd ago: "))
+(setq
+ org-agenda-timerange-leaders
+ '(""
+   "(%d/%d): "))
+(setq org-agenda-inactive-leader "[")
+(setq org-agenda-diary-sexp-prefix nil)
 
 ;; Customize todo and tags such that the entries are first ordered by timestamp.
 (setq
