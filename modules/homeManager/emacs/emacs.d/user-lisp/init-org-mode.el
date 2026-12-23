@@ -339,10 +339,10 @@
 ;;    which improves readability.
 (setq
  org-agenda-prefix-format
- '((agenda . "%-12.12c|%-21.21s|%11.11t|")
-   (todo . "%-12.12c|%-10.10(my/org-agenda-prefix-format-sorting-key-of-timestamp-up/down)|")
-   (tags . "%-12.12c|%-10.10(my/org-agenda-prefix-format-sorting-key-of-timestamp-up/down)|")
-   (search . "%-12.12c|%-10.10(my/org-agenda-prefix-format-sorting-key-of-timestamp-up/down)|")))
+ '((agenda . "%-12.12c | %-21.21s | %11.11t | ")
+   (todo . "%-12.12c | %-10.10(my/org-agenda-prefix-format-sorting-key-of-timestamp-up/down) | ")
+   (tags . "%-12.12c | %-10.10(my/org-agenda-prefix-format-sorting-key-of-timestamp-up/down) | ")
+   (search . "%-12.12c | %-10.10(my/org-agenda-prefix-format-sorting-key-of-timestamp-up/down) | ")))
 
 ;; Configure column view in the agenda view.
 ;; %ITEM must come first, as it sometimes is the date header,
