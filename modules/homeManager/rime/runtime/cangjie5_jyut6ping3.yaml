@@ -5,7 +5,8 @@ schema_root:
     reset: 0
   - name: prediction
     states: ["無聯想字詞", "有聯想字詞"]
-    reset: 1
+    # No reset is intended.
+    # The default value is set in prediction_preedit_filter
   - name: reverse_lookup
     states: ["無反查", "有反查"]
     reset: 0

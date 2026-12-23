@@ -253,6 +253,13 @@ end
 prediction_preedit_filter = {
   init = function(env)
     env.prediction_preedit_filter__is_hamster = environment_maybe_hamster()
+    -- The option prediction has no reset in the schema, so it is false by default.
+    -- Turn in on in Hamster, where prediction works without the preedit hack.
+    -- The init function of Lua components are run before librime applies reset values,
+    -- so the option prediction must not have reset.
+    if env.prediction_preedit_filter__is_hamster then
+      env.engine.context:set_option("prediction", true)
+    end
   end,
   ---@param input Translation
   ---@param env Env
