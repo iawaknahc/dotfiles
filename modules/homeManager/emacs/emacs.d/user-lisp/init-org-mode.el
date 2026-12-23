@@ -291,6 +291,14 @@
                 "contacts.org"
                 string-end))))
 
+;; Make sure the Agenda buffers have a sensible `default-directory',
+;; because C-c a can be run anywhere.
+(defun my/org-agenda-mode-hook-set-default-directory ()
+  "Set `default-directory' to `org-directory'."
+  (setq default-directory (expand-file-name org-directory)))
+
+(add-hook 'org-agenda-mode-hook #'my/org-agenda-mode-hook-set-default-directory)
+
 ;; Compatibility with `org-calendar-goto-agenda'.
 ;; As of Org 9.8.10, `org-calendar-goto-agenda' uses the fixed
 ;; agenda buffer name "*Org Agenda(a)*".
