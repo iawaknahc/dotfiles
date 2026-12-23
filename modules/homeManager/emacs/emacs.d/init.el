@@ -26,13 +26,8 @@
 ;; If it is nil, then `enable-local-eval' is completely ignored.
 (setq enable-local-variables :safe)
 
-;; Allow `org-agenda-skip-archived-trees' to be set.
-;; This enables a use case where we want to use :ARCHIVE: on a headline to
-;; make S-TAB does not cycle on the headline.
-;; But we still want the agenda view to treat it as not archived.
-(setq safe-local-variable-values
-      '((org-agenda-skip-archived-trees . nil)
-        (org-agenda-skip-archived-trees . t)))
+;; Nothing is considered safe.
+(setq safe-local-variable-values nil)
 
 ;; Always allow `lexical-binding' and `read-symbol-shorthands'.
 ;; This is the default.
@@ -40,8 +35,8 @@
 
 ;; Unless allowed in `safe-local-eval-forms', ask first.
 (setq enable-local-eval :x-ask-me-first)
-;; Allow starting Org in Columns View.
-(setq safe-local-eval-forms '((org-columns)))
+;; Nothing is considered safe.
+(setq safe-local-eval-forms nil)
 
 ;; Trust only the code I wrote.
 ;; This affects the return value of `trusted-content-p'.
