@@ -69,6 +69,11 @@ translator:
   # This makes a sentence in that case too, and puts it before the completions.
   sentence_over_completion: true
   comment_format:
+  # The comment of completion candidates starts with a "~" followed by
+  # the remaining codes.
+  # On iOS, the native Cangjie keyboard shows completion candidates without comment.
+  # We follow the same.
+  - "xform/^~.*$//"
   - "xlit|abcdefghijklmnopqrstuvwxyz|日月金木水火土竹戈十大中一弓人心手口尸廿山女田難卜重|"
   # Based on my testing, I need to set this to 2.0 and jyut6ping3 to 0.0
   # in order for 水 and 人 appear as the first candidate.
