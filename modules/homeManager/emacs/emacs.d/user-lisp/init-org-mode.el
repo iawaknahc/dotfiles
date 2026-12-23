@@ -8,6 +8,7 @@
 (defvar org-agenda-file-regexp)
 (defvar org-agenda-files)
 (defvar org-agenda-include-diary)
+(defvar org-agenda-keymap)
 (defvar org-agenda-prefix-format)
 (defvar org-agenda-show-all-dates)
 (defvar org-agenda-sorting-strategy)
@@ -53,6 +54,7 @@
 (defvar org-use-fast-todo-selection)
 (declare-function diary-mark-entries "diary-lib")
 (declare-function diary-view-entries "diary-lib")
+(declare-function my/org-agenda-columns "my-org")
 (declare-function my/org-agenda-optimize--around "my-org")
 (declare-function my/org-agenda-toggle-diary "my-org")
 (declare-function my/org-calendar-holiday--around "my-org")
@@ -352,6 +354,10 @@
 
 ;; Speed up `org-diary'.
 (advice-add #'org-diary :around #'my/org-agenda-optimize--around)
+
+;; Replace `org-agenda-columns'.
+(with-eval-after-load 'org-agenda
+  (keymap-set org-agenda-keymap "C-c C-x C-c" #'my/org-agenda-columns))
 
 ;; Enable org-indexing
 (add-hook 'after-init-hook #'my/org-indexing-watch-mode)

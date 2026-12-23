@@ -160,6 +160,22 @@ Call ORIG-FUN with ARGS."
                      (puthash filename (funcall abbreviate filename) cache)))))
       (apply orig-fun args))))
 
+;;;; A better version of `org-agenda-columns'.
+;;;###autoload
+(defun my/org-agenda-columns ()
+  "Turn off the time grid and diary sexps, and then turn on column view.
+
+This effectively hides the lines that do not contribute to the column view.
+So the column view renders much better."
+  (interactive)
+  (when (and (org-agenda-check-type nil 'agenda)
+             (or org-agenda-use-time-grid my/org-agenda-include-diary))
+    (setq org-agenda-use-time-grid nil)
+    (setq my/org-agenda-include-diary nil)
+    (org-agenda-redo)
+    (org-agenda-set-mode-name))
+  (org-agenda-columns))
+
 ;;;; Various functions to work on Org documents.
 
 (defun my/org-element-timestamp-at-point ()
