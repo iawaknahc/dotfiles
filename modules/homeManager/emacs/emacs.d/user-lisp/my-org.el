@@ -6,6 +6,7 @@
 (require 'cl-lib)
 (require 'calendar)
 (require 'holidays)
+(require 'org)
 (require 'org-agenda)
 (require 'org-element)
 (require 'org-lint)
@@ -222,25 +223,20 @@ Return nil if point is not on a date."
                 (org-element-property :day-start timestamp)
                 (org-element-property :year-start timestamp))))))))
 
-(defun my/org-entry-timestamp-string ()
-  "Return SCHEDULED, DEADLINE, or the first active timestamp.
-
-Return nil if the entry has none of above."
-  (let ((timestamp-string (or (org-entry-get nil "SCHEDULED")
-                              (org-entry-get nil "DEADLINE")
-                              (org-entry-get nil "TIMESTAMP"))))
-    timestamp-string))
-
 ;;;; Custom function for `org-agenda-prefix-format'.
 
 ;;;###autoload
-(defun my/org-agenda-prefix-format-date-string ()
-  "Return an ISO 8601 date string if the entry has a timestamp.
-Return an empty string otherwise."
-  (let ((timestamp-string (or (my/org-entry-timestamp-string) "")))
-    (if (>= (length timestamp-string) 11)
-        (substring timestamp-string 1 11)
-      "")))
+(defun my/org-agenda-prefix-format-sorting-key-of-timestamp-up/down ()
+  "Return the sorting key of timestamp-up or timestamp-down.
+
+Return an empty string or an ISO 8601 date string."
+  (or (when-let* ((timestamp-string (or (org-entry-get (point) "SCHEDULED")
+                                        (org-entry-get (point) "DEADLINE")
+                                        (org-entry-get (point) "TIMESTAMP")
+                                        (org-entry-get (point) "TIMESTAMP_IA")))
+                  (abs-date-number (ignore-errors (org-time-string-to-absolute timestamp-string))))
+        (format-time-string "%F" (org-time-from-absolute abs-date-number)))
+      ""))
 
 ;;;; Additional checkers for `org-lint'.
 

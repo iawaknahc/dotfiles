@@ -313,9 +313,9 @@
 (setq
  org-agenda-prefix-format
  '((agenda . "%-12.12c|%-21.21s|%11.11t|")
-   (todo . "%-12.12c|%-10.10(my/org-agenda-prefix-format-date-string)|")
-   (tags . "%-12.12c|%-10.10(my/org-agenda-prefix-format-date-string)|")
-   (search . "%-12.12c|%-10.10(my/org-agenda-prefix-format-date-string)|")))
+   (todo . "%-12.12c|%-10.10(my/org-agenda-prefix-format-sorting-key-of-timestamp-up/down)|")
+   (tags . "%-12.12c|%-10.10(my/org-agenda-prefix-format-sorting-key-of-timestamp-up/down)|")
+   (search . "%-12.12c|%-10.10(my/org-agenda-prefix-format-sorting-key-of-timestamp-up/down)|")))
 
 ;; The possible strings that %s in `org-agenda-prefix-format' can render to.
 ;;
