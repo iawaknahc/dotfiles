@@ -417,7 +417,8 @@ in
           mbsync.enable = true;
           # Allow mbsync to create necessary local directories.
           mbsync.create = "maildir";
-          mbsync.expunge = "both";
+          # Keep Expunge None to avoid any accident.
+          mbsync.expunge = "none";
           mu.enable = true;
           msmtp.enable = true;
         }
