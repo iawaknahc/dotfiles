@@ -25,7 +25,6 @@
 (defvar mu4e-headers-fields)
 (defvar mu4e-headers-time-format)
 (defvar mu4e-hide-index-messages)
-(defvar mu4e-main-mode-map)
 (defvar mu4e-search-include-related)
 (defvar mu4e-search-skip-duplicates)
 (defvar mu4e-trash-without-flag)
@@ -38,7 +37,6 @@
 (declare-function mu4e-context-vars "mu4e-context")
 (declare-function mu4e-personal-address-p "mu4e-contacts")
 (declare-function mu4e-personal-addresses "mu4e-contacts")
-(declare-function mu4e-quit "mu4e")
 (declare-function my/message-prompt-missing-multipart "my-email")
 (declare-function org-read-date "org")
 (declare-function sendmail-send-it "sendmail")
@@ -52,8 +50,7 @@
 ;; This configures the command that the menu item Tools -> Read Mail executes.
 (setq read-mail-command #'mu4e)
 
-;;;; Teach mu4e to retrieve emails.
-(setq mu4e-get-mail-command "mbsync --all")
+(setq mu4e-get-mail-command "true")
 
 ;;;; Tell mu4e where to write.
 ;; Save attachments to ~/Downloads/
@@ -88,8 +85,8 @@
 (setq mu4e-confirm-quit nil)
 ;; Do not echo messages to echo area.
 (setq mu4e-hide-index-messages t)
-;; Update every 5 minutes.
-(setq mu4e-update-interval 300)
+;; Do not run mbsync via mu4e.
+(setq mu4e-update-interval nil)
 ;; Do not move to the next message when scrolled to the end of a message.
 (setq mu4e-view-scroll-to-next nil)
 ;; Show the Date: header three times, in different forms.
@@ -312,20 +309,6 @@ and https://github.com/djcb/mu/blob/v1.14.3/mu4e/mu4e-headers.el#L888"
       (mu4e-contact-full (mu4e-contact-make name address))))))
 
 (setq mu4e-contact-process-function #'my/mu4e-contact-process-function)
-
-;;;; Keybindings
-(defun my/mu4e-quit (&optional quit)
-  "`mu4e-quit' with the meaning of prefix argument swapped.
-
-If QUIT is non-nil, quit mu4e.
-Otherwise, bury the buffer."
-  (interactive "P")
-  (mu4e-quit (not quit)))
-
-(with-eval-after-load 'mu4e
-  ;; Rebind q to `my/mu4e-quit' so that q without prefix argument
-  ;; just bury the buffer, keep the update timer running.
-  (keymap-set mu4e-main-mode-map "q" #'my/mu4e-quit))
 
 ;;;; Footer
 (provide 'init-mu4e)

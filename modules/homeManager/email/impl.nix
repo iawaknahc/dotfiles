@@ -213,8 +213,9 @@ in
       })
     ];
 
-    # This program synchronize emails with a remote server.
-    programs.mbsync.enable = true; # The configuration of this program is at ~/.config/isyncrc
+    # This program synchronizes emails via IMAP.
+    # The configuration of this program is at ~/.config/isyncrc
+    programs.mbsync.enable = true;
 
     # The backend of mu4e.
     # We do not enable it because
@@ -245,9 +246,10 @@ in
       fi
     '';
 
-    # This program sends emails.
+    # This program sends emails via SMTP.
     # In particular, it also provides the executable `sendmail` which Emacs can use.
-    programs.msmtp.enable = true; # The configuration of this program is at ~/.config/msmtp/config
+    # The configuration of this program is at ~/.config/msmtp/config
+    programs.msmtp.enable = true;
 
     sops.secrets = lib.attrsets.concatMapAttrs (
       name: value:
@@ -325,9 +327,6 @@ in
       ) enabledEmailAccounts
       // {
         # It is required to specify a fixed port because some OAuth providers like Azure, require static redirect URI.
-        #
-        # When pizauth is run by launchd, it cannot invoke hammerspoon to create notification.
-        # So I did not set `auth_notify_cmd` or `error_notify_cmd`.
         "pizauth.conf" = {
           mode = "0700";
           path = "${config.xdg.configHome}/pizauth.conf";
@@ -415,7 +414,7 @@ in
     # The path to the configuration file is static so pizauth never restarts.
     # When the configuration file becomes stale, as a result of updating flake.lock followed by a Nix GC,
     # pizauth will reference a gone binary.
-    # This is a problem because it stop prompting me to log in.
+    # This is a problem because it stops prompting me to log in.
     #
     # However, restarting pizauth will cause it to forget the refresh token.
     # This means I have to sign in again whenever there is a switch.
@@ -485,7 +484,8 @@ in
           address = name;
 
           mbsync.enable = true;
-          mbsync.create = "both"; # Allow mbsync to create necessary local directories.
+          # Allow mbsync to create necessary local directories.
+          mbsync.create = "maildir";
           mbsync.expunge = "both";
           mu.enable = true;
           msmtp.enable = true;
