@@ -25,6 +25,7 @@
 (defvar mu4e-headers-fields)
 (defvar mu4e-headers-time-format)
 (defvar mu4e-hide-index-messages)
+(defvar mu4e-main-mode-map)
 (defvar mu4e-search-include-related)
 (defvar mu4e-search-skip-duplicates)
 (defvar mu4e-trash-without-flag)
@@ -40,6 +41,7 @@
 (declare-function mu4e-message-field "mu4e-message")
 (declare-function mu4e-personal-address-p "mu4e-contacts")
 (declare-function mu4e-personal-addresses "mu4e-contacts")
+(declare-function mu4e-quit "mu4e")
 (declare-function my/message-prompt-missing-multipart "my-email")
 (declare-function org-read-date "org")
 (declare-function sendmail-send-it "sendmail")
@@ -53,17 +55,37 @@
 ;; This configures the command that the menu item Tools -> Read Mail executes.
 (setq read-mail-command #'mu4e)
 
-(setq mu4e-get-mail-command "true")
-
 ;;;; Tell mu4e where to write.
 ;; Save attachments to ~/Downloads/
 (setq mu4e-attachment-dir "~/Downloads/")
 
 ;;;; Start mu4e in background and keep it running
+;; Since mu4e always locks mu,
+;; Running `mu index` after running mbsync will fail if
+;; mu4e is also running.
+;; So we have no choice but have mu4e running mbsync for us.
+(setq mu4e-get-mail-command "mbsync --all --expunge")
+
+;; Run `mu4e-get-mail-command' every 5 minutes.
+(setq mu4e-update-interval 300)
+
 (defun my/mu4e-start-in-background ()
   "Start mu4e in background."
   (mu4e t))
 (add-hook 'emacs-startup-hook #'my/mu4e-start-in-background)
+
+(defun my/mu4e-quit (&optional quit)
+  "`mu4e-quit' with the meaning of prefix argument swapped.
+
+If QUIT is non-nil, quit mu4e.
+Otherwise, bury the buffer."
+  (interactive "P")
+  (mu4e-quit (not quit)))
+
+(with-eval-after-load 'mu4e
+  ;; Rebind q to `my/mu4e-quit' so that q without prefix argument
+  ;; just bury the buffer, keep the update timer running.
+  (keymap-set mu4e-main-mode-map "q" #'my/mu4e-quit))
 
 ;;;; Prevent myself from doing something wrong
 ;; Ask myself if I really want to send a message without HTML.
@@ -188,8 +210,6 @@ See https://www.djcbsoftware.nl/code/mu/mu4e/Sending-mail.html#Dealing-with-sent
 (setq mu4e-confirm-quit nil)
 ;; Do not echo messages to echo area.
 (setq mu4e-hide-index-messages t)
-;; Do not run mbsync via mu4e.
-(setq mu4e-update-interval nil)
 ;; Do not move to the next message when scrolled to the end of a message.
 (setq mu4e-view-scroll-to-next nil)
 ;; Show the Date: header three times, in different forms.
