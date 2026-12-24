@@ -348,10 +348,27 @@ and https://github.com/djcb/mu/blob/v1.14.3/mu4e/mu4e-headers.el#L888"
 (add-hook 'mu4e-headers-found-hook #'my/mu4e-headers-found-hook)
 
 ;;;; Fix compatibility issues between mu4e and mbsync.
-;; When trash a mail, just move it to the trash directory without
+;; When trashing a message, just move it to the trash directory without
 ;; setting the T flag.
-;; This is particular important when mbsync is used.
-;; See https://github.com/djcb/mu/issues/1136#issuecomment-2543938870
+;; This option was introduced to address the issue
+;; https://github.com/djcb/mu/issues/1136
+;;
+;; When mu4e-trash-without-flag is nil, mu4e moves the message to the trash folder
+;; and adds the T flag.
+;; mbsync then sees two unrelated changes:
+;; - In the trash folder, a new message has the T flag.
+;;   When Expunge is None, mbsync uploads it (with \Deleted).
+;;   Otherwise, mbsync does not upload it.
+;;   When Expunge is Near or Both, mbsync also deletes it locally.
+;; - In the source folder, a message that disappeared.
+;;   With Sync Push Gone, mbsync marks it as \Deleted on the far side,
+;;   and Expunge Far or Both expunges it.
+;;   What that does depends on the server:
+;;   - Hotmail (DavMail): Graph DELETE, so it is gone everywhere.
+;;   - Gmail (expunge setting "Archive"): it leaves Inbox but stays
+;;     in All Mail instead of moving to Trash.
+;;
+;; Therefore, setting this to t can prevent bad things from happening.
 (setq mu4e-trash-without-flag t)
 ;; mbsync puts UID in the filename.
 ;; Moving a mail without changing filename may retain a stale UID.
