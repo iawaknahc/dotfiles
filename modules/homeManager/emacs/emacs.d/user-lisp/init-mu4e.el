@@ -31,6 +31,8 @@
 (defvar mu4e-update-interval)
 (defvar mu4e-view-fields)
 (defvar mu4e-view-scroll-to-next)
+(defvar my/email-accounts)
+(declare-function make-mu4e-context "mu4e-context")
 (declare-function mu4e "mu4e")
 (declare-function mu4e-contact-full "mu4e-contacts")
 (declare-function mu4e-contact-make "mu4e-contacts")
@@ -67,10 +69,105 @@
 (add-hook 'message-send-hook #'my/message-prompt-missing-multipart)
 
 ;;;; Configure contexts
+(defun my/mu4e-folder-for (flavor address folder)
+  "Return a folder for FLAVOR, ADDRESS, and FOLDER."
+  (pcase flavor
+    ("gmail.com"
+     (pcase folder
+       ("sent"
+        (format "/%s/[Gmail]/Sent Mail" address))
+       ("drafts"
+        (format "/%s/[Gmail]/Drafts" address))
+       ("trash"
+        (format "/%s/[Gmail]/Trash" address))
+       ("refile"
+        (format "/%s/[Gmail]/All Mail" address))
+       (_
+        (error "Unknown folder %S" folder))))
+    ("netvigator.com"
+     (pcase folder
+       ("sent"
+        (format "/%s/Sent" address))
+       ("drafts"
+        (format "/%s/Drafts" address))
+       ("trash"
+        (format "/%s/Trash" address))
+       ("refile"
+        (format "/%s/Archive" address))
+       (_
+        (error "Unknown folder %S" folder))))
+    ("davmail"
+     (pcase folder
+       ("sent"
+        (format "/%s/Sent" address))
+       ("drafts"
+        (format "/%s/Drafts" address))
+       ("trash"
+        (format "/%s/Trash" address))
+       ("refile"
+        (format "/%s/Archive" address))
+       (_
+        (error "Unknown folder %S" folder))))
+    (_
+     (error "Unknown flavor %S" flavor))))
+
+(defun my/mu4e-maildir-shortcuts (flavor address)
+  "Return maildir shortcuts for FLAVOR and ADDRESS."
+  (pcase flavor
+    ("gmail.com"
+     `((:maildir ,(format "/%s/Inbox" address) :name ,(format "%s - Inbox" address) :key ?i)
+       (:maildir ,(format "/%s/[Gmail]/All Mail" address) :name ,(format "%s - Archive" address) :key ?a)
+       (:maildir ,(format "/%s/[Gmail]/Sent Mail" address) :name ,(format "%s - Sent" address) :key ?s)
+       (:maildir ,(format "/%s/[Gmail]/Drafts" address) :name ,(format "%s - Drafts" address) :key ?d)
+       (:maildir ,(format "/%s/[Gmail]/Trash" address) :name ,(format "%s - Trash" address) :key ?t)
+       (:maildir ,(format "/%s/[Gmail]/Spam" address) :name ,(format "%s - Junk" address) :key ?j)))
+    ("netvigator.com"
+     `((:maildir ,(format "/%s/Inbox" address) :name ,(format "%s - Inbox" address) :key ?i)
+       (:maildir ,(format "/%s/Archive" address) :name ,(format "%s - Archive" address) :key ?a)
+       (:maildir ,(format "/%s/Sent" address) :name ,(format "%s - Sent" address) :key ?s)
+       (:maildir ,(format "/%s/Drafts" address) :name ,(format "%s - Drafts" address) :key ?d)
+       (:maildir ,(format "/%s/Trash" address) :name ,(format "%s - Trash" address) :key ?t)
+       (:maildir ,(format "/%s/Junk" address) :name ,(format "%s - Junk" address) :key ?j)))
+    ("davmail"
+     `((:maildir ,(format "/%s/Inbox" address) :name ,(format "%s - Inbox" address) :key ?i)
+       (:maildir ,(format "/%s/Archive" address) :name ,(format "%s - Archive" address) :key ?a)
+       (:maildir ,(format "/%s/Sent" address) :name ,(format "%s - Sent" address) :key ?s)
+       (:maildir ,(format "/%s/Drafts" address) :name ,(format "%s - Drafts" address) :key ?d)
+       (:maildir ,(format "/%s/Trash" address) :name ,(format "%s - Trash" address) :key ?t)
+       (:maildir ,(format "/%s/Junk" address) :name ,(format "%s - Junk" address) :key ?j)
+       (:maildir ,(format "/%s/Conversation History" address) :name ,(format "%s - Conversation History" address) :key ?h)))
+    (_
+     (error "Unknown flavor %S" flavor))))
+
+(defun my/mu4e-sent-messages-behavior (flavor)
+  "Return `mu4e-sent-messages-behavior' for FLAVOR.
+
+See https://www.djcbsoftware.nl/code/mu/mu4e/Sending-mail.html#Dealing-with-sent-messages"
+  (pcase flavor
+    ("gmail.com"
+     'delete)
+    (_
+     'sent)))
+
 (setq mu4e-context-policy 'pick-first)
 (setq mu4e-compose-context-policy 'ask-if-none)
-(with-eval-after-load 'mu4e
-  (require 'init-mu4e-contexts))
+(with-eval-after-load 'mu4e-context
+  (setq mu4e-contexts nil)
+  (dolist (account my/email-accounts)
+    (push (let* ((flavor (plist-get account :flavor))
+                 (address (plist-get account :address)))
+            (make-mu4e-context
+             :name (plist-get account :context-name)
+             :vars `((user-full-name . ,(plist-get account :name))
+                     (user-mail-address . ,address)
+                     (mu4e-sent-folder . ,(my/mu4e-folder-for flavor address "sent"))
+                     (mu4e-drafts-folder . ,(my/mu4e-folder-for flavor address "drafts"))
+                     (mu4e-trash-folder . ,(my/mu4e-folder-for flavor address "trash"))
+                     (mu4e-refile-folder . ,(my/mu4e-folder-for flavor address "refile"))
+                     (mu4e-maildir-shortcuts . ,(my/mu4e-maildir-shortcuts flavor address))
+                     (mu4e-sent-messages-behavior . ,(my/mu4e-sent-messages-behavior flavor)))))
+          mu4e-contexts))
+  (setq mu4e-contexts (reverse mu4e-contexts)))
 
 ;;;; Privacy related configuration
 ;; FIXME: In mu4e 1.14.4, the generated HTML has CSP hard-coded to disallow loading images,

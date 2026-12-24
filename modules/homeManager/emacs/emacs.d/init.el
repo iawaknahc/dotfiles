@@ -182,6 +182,7 @@
 (require 'init-diff-hl)
 
 ;; Configure email client.
+(require 'init-mu4e-contexts)
 (require 'init-mu4e)
 (require 'init-org-mime)
 

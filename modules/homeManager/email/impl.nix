@@ -14,97 +14,12 @@ let
   mkDavMailLaunchdAgentName =
     address: "${builtins.replaceStrings [ "@" "." "+" ] [ "_at_" "_dot_" "_plus_" ] address}_davmail";
 
-  mkMaildirShortcuts =
-    flavor: address:
-    if flavor == "gmail.com" then
-      lib.strings.concatLines [
-        ''(:maildir "/${address}/Inbox" :name "${address} - Inbox" :key ?i)''
-        ''(:maildir "/${address}/[Gmail]/All Mail" :name "${address} - Archive" :key ?a)''
-        ''(:maildir "/${address}/[Gmail]/Sent Mail" :name "${address} - Sent" :key ?s)''
-        ''(:maildir "/${address}/[Gmail]/Drafts" :name "${address} - Drafts" :key ?d)''
-        ''(:maildir "/${address}/[Gmail]/Trash" :name "${address} - Trash" :key ?t)''
-        ''(:maildir "/${address}/[Gmail]/Spam" :name "${address} - Junk" :key ?j)''
-      ]
-    else if flavor == "netvigator.com" then
-      lib.strings.concatLines [
-        ''(:maildir "/${address}/Inbox" :name "${address} - Inbox" :key ?i)''
-        ''(:maildir "/${address}/Archive" :name "${address} - Archive" :key ?a)''
-        ''(:maildir "/${address}/Sent" :name "${address} - Sent" :key ?s)''
-        ''(:maildir "/${address}/Drafts" :name "${address} - Drafts" :key ?d)''
-        ''(:maildir "/${address}/Trash" :name "${address} - Trash" :key ?t)''
-        ''(:maildir "/${address}/Junk" :name "${address} - Junk" :key ?j)''
-      ]
-    else if flavor == "davmail" then
-      lib.strings.concatLines [
-        ''(:maildir "/${address}/Inbox" :name "${address} - Inbox" :key ?i)''
-        ''(:maildir "/${address}/Archive" :name "${address} - Archive" :key ?a)''
-        ''(:maildir "/${address}/Sent" :name "${address} - Sent" :key ?s)''
-        ''(:maildir "/${address}/Drafts" :name "${address} - Drafts" :key ?d)''
-        ''(:maildir "/${address}/Trash" :name "${address} - Trash" :key ?t)''
-        ''(:maildir "/${address}/Junk" :name "${address} - Junk" :key ?j)''
-        ''(:maildir "/${address}/Conversation History" :name "${address} - Conversation History" :key ?h)''
-      ]
-    else
-      "";
-
-  folderFor =
-    flavor: address: folder:
-    if flavor == "gmail.com" then
-      if folder == "sent" then
-        "/${address}/[Gmail]/Sent Mail"
-      else if folder == "drafts" then
-        "/${address}/[Gmail]/Drafts"
-      else if folder == "trash" then
-        "/${address}/[Gmail]/Trash"
-      else if folder == "refile" then
-        "/${address}/[Gmail]/All Mail"
-      else
-        throw "unknown folder"
-    else if flavor == "netvigator.com" then
-      if folder == "sent" then
-        "/${address}/Sent"
-      else if folder == "drafts" then
-        "/${address}/Drafts"
-      else if folder == "trash" then
-        "/${address}/Trash"
-      else if folder == "refile" then
-        "/${address}/Archive"
-      else
-        throw "unknown folder"
-    else if flavor == "davmail" then
-      if folder == "sent" then
-        "/${address}/Sent"
-      else if folder == "drafts" then
-        "/${address}/Drafts"
-      else if folder == "trash" then
-        "/${address}/Trash"
-      else if folder == "refile" then
-        "/${address}/Archive"
-      else
-        throw "unknown folder"
-    else
-      throw "unknown flavor";
-
-  # See https://www.djcbsoftware.nl/code/mu/mu4e/Sending-mail.html#Dealing-with-sent-messages
-  sentMessagesBehavior = flavor: if flavor == "gmail.com" then "delete" else "sent";
-
-  mkMu4eContext = (
-    account:
-    let
-      f = folderFor account.flavor account.address;
-    in
-    ''
-      (make-mu4e-context
-        :name "${account.mu4eContextName}"
-        :vars '((user-full-name . "${account.realName}")
-                (user-mail-address . "${account.address}")
-                (mu4e-sent-folder . "${f "sent"}")
-                (mu4e-drafts-folder . "${f "drafts"}")
-                (mu4e-trash-folder . "${f "trash"}")
-                (mu4e-refile-folder . "${f "refile"}")
-                (mu4e-maildir-shortcuts . (${mkMaildirShortcuts account.flavor account.address}))
-                (mu4e-sent-messages-behavior . ${sentMessagesBehavior account.flavor})
-                ))
+  mkElispPlist = (
+    account: ''
+      '(:context-name "${account.mu4eContextName}"
+        :name "${account.realName}"
+        :address "${account.address}"
+        :flavor "${account.flavor}")
     ''
   );
 in
@@ -497,11 +412,10 @@ in
     home.file.".emacs.d/user-lisp/init-mu4e-contexts.el".text = ''
       ;;; -*- lexical-binding: t; -*-
 
-      (defvar mu4e-contexts)
-      (declare-function make-mu4e-context "mu4e-context")
+      (defvar my/email-accounts nil)
 
-      (setq mu4e-contexts (list ${
-        lib.strings.concatStrings (lib.lists.map (value: mkMu4eContext value) enabledEmailAccountsList)
+      (setq my/email-accounts (list ${
+        lib.strings.concatStrings (lib.lists.map (value: mkElispPlist value) enabledEmailAccountsList)
       }))
 
       (provide 'init-mu4e-contexts)
