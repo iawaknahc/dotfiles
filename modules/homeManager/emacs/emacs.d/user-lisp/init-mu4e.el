@@ -37,6 +37,7 @@
 (declare-function mu4e-contact-full "mu4e-contacts")
 (declare-function mu4e-contact-make "mu4e-contacts")
 (declare-function mu4e-context-vars "mu4e-context")
+(declare-function mu4e-message-field "mu4e-message")
 (declare-function mu4e-personal-address-p "mu4e-contacts")
 (declare-function mu4e-personal-addresses "mu4e-contacts")
 (declare-function my/message-prompt-missing-multipart "my-email")
@@ -158,6 +159,11 @@ See https://www.djcbsoftware.nl/code/mu/mu4e/Sending-mail.html#Dealing-with-sent
                  (address (plist-get account :address)))
             (make-mu4e-context
              :name (plist-get account :context-name)
+             :match-func (lambda (message)
+                           (when message
+                             (string-match-p
+                              (rx string-start "/" (literal address) "/")
+                              (mu4e-message-field message :maildir))))
              :vars `((user-full-name . ,(plist-get account :name))
                      (user-mail-address . ,address)
                      (mu4e-sent-folder . ,(my/mu4e-folder-for flavor address "sent"))
