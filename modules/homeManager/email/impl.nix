@@ -131,6 +131,22 @@ in
     # This program synchronizes emails via IMAP.
     # The configuration of this program is at ~/.config/isyncrc
     programs.mbsync.enable = true;
+    # mu4e moves a message (trash, refile) by renaming it into another folder.
+    # mbsync sees the renamed file as a new message and uploads it.
+    #
+    # When CopyArrivalDate is no (the default), the uploaded copy gets the upload time
+    # as its internal date (an IMAP term) on the server.
+    # The implication is that if the mail client sorts messages by internal date,
+    # the uploaded copy would appear as newly arrived.
+    #
+    # When CopyArrivalDate is yes, mbsync sets the mtime of the file
+    # to the internal date when it saves the mail locally.
+    # When mbsync uploads the file, it reads the mtime and sends it back.
+    programs.mbsync.extraConfig = ''
+      CopyArrivalDate yes
+
+
+    '';
 
     # The backend of mu4e.
     # We do not enable it because
