@@ -47,14 +47,19 @@
       primary = true;
       flavor = "gmail.com";
       realName = "Louis Chan";
+      folders.sent = "[Gmail]/Sent Mail";
+      folders.drafts = "[Gmail]/Drafts";
+      folders.trash = "[Gmail]/Trash";
 
       x-pizauth.enable = true;
       x-pizauth.sopsClientID = "pizauth/google/client_id";
       x-pizauth.sopsClientSecret = "pizauth/google/client_secret";
 
       x-mu4e.enable = true;
-      x-mu4e.flavor = "gmail.com";
-      x-mu4e.contextName = "gmail";
+      x-mu4e.context.name = "gmail";
+      x-mu4e.context.mu4e-sent-messages-behavior = "delete";
+      x-mu4e.context.maildirs.archive.folder = "[Gmail]/All Mail";
+      x-mu4e.context.maildirs.junk.folder = "[Gmail]/Spam";
 
       mbsync.enable = true;
       # Allow mbsync to create necessary local directories.
@@ -84,8 +89,7 @@
       x-password.sopsPassword = "chankawai49_at_netvigator_dot_com/password";
 
       x-mu4e.enable = true;
-      x-mu4e.flavor = "netvigator.com";
-      x-mu4e.contextName = "netvigator";
+      x-mu4e.context.name = "netvigator";
 
       imap.host = "imap.netvigator.com";
       imap.port = 993;
@@ -165,8 +169,13 @@
       realName = "Louis Chan";
 
       x-mu4e.enable = true;
-      x-mu4e.flavor = "davmail";
-      x-mu4e.contextName = "hotmail";
+      x-mu4e.context.name = "hotmail";
+      x-mu4e.context.maildirs.extraMaildirs = [
+        {
+          folder = "Conversation History";
+          shortcutKey = "h";
+        }
+      ];
 
       # The host has to be 127.0.0.1, not localhost.
       # Otherwise, mbsync will try to connect via ::1, which davmail does not listen on.
