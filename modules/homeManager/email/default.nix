@@ -1,28 +1,111 @@
+{ ... }:
 {
-  imports = [ ./impl.nix ];
+  imports = [
+    ./x-davmail.nix
+    ./x-pizauth.nix
+    ./x-mu4e.nix
+    ./x-password.nix
+  ];
 
   config = {
-    email.enable = true;
+    # This program synchronizes emails via IMAP.
+    # The configuration of this program is at ~/.config/isyncrc
+    programs.mbsync.enable = true;
+    # mu4e moves a message (trash, refile) by renaming it into another folder.
+    # mbsync sees the renamed file as a new message and uploads it.
+    #
+    # When CopyArrivalDate is no (the default), the uploaded copy gets the upload time
+    # as its internal date (an IMAP term) on the server.
+    # The implication is that if the mail client sorts messages by internal date,
+    # the uploaded copy would appear as newly arrived.
+    #
+    # When CopyArrivalDate is yes, mbsync sets the mtime of the file
+    # to the internal date when it saves the mail locally.
+    # When mbsync uploads the file, it reads the mtime and sends it back.
+    programs.mbsync.extraConfig = ''
+      CopyArrivalDate yes
 
-    email.accounts."louischan0325@gmail.com" = {
+
+    '';
+    nixpkgs.overlays = [
+      (final: prev: {
+        # XOAUTH2 is not enabled by default.
+        isync = prev.isync.override {
+          withCyrusSaslXoauth2 = true;
+        };
+      })
+    ];
+
+    # This program sends emails via SMTP.
+    # In particular, it also provides the executable `sendmail` which Emacs can use.
+    # The configuration of this program is at ~/.config/msmtp/config
+    programs.msmtp.enable = true;
+
+    accounts.email.accounts."louischan0325@gmail.com" = { name, ... }: {
+      address = name;
+
       primary = true;
       flavor = "gmail.com";
       realName = "Louis Chan";
-      mu4eContextName = "gmail";
 
-      sopsClientID = "pizauth/google/client_id";
-      sopsClientSecret = "pizauth/google/client_secret";
+      x-pizauth.enable = true;
+      x-pizauth.sopsClientID = "pizauth/google/client_id";
+      x-pizauth.sopsClientSecret = "pizauth/google/client_secret";
+
+      x-mu4e.enable = true;
+      x-mu4e.flavor = "gmail.com";
+      x-mu4e.contextName = "gmail";
+
+      mbsync.enable = true;
+      # Allow mbsync to create necessary local directories.
+      mbsync.create = "maildir";
+      # Keep Expunge None to avoid any accident.
+      mbsync.expunge = "none";
+      mbsync.extraConfig.account = {
+        AuthMechs = "XOAUTH2";
+      };
+
+      mu.enable = true;
+
+      msmtp.enable = true;
+      msmtp.extraConfig = {
+        auth = "xoauth2";
+      };
     };
 
-    email.accounts."chankawai49@netvigator.com" = {
-      flavor = "netvigator.com";
+    accounts.email.accounts."chankawai49@netvigator.com" = { name, ... }: {
+      address = name;
+
+      flavor = "plain";
+      userName = name;
       realName = "Louis Chan";
-      mu4eContextName = "netvigator";
 
-      sopsPassword = "chankawai49_at_netvigator_dot_com/password";
+      x-password.enable = true;
+      x-password.sopsPassword = "chankawai49_at_netvigator_dot_com/password";
+
+      x-mu4e.enable = true;
+      x-mu4e.flavor = "netvigator.com";
+      x-mu4e.contextName = "netvigator";
+
+      imap.host = "imap.netvigator.com";
+      imap.port = 993;
+      imap.tls.enable = true;
+      smtp.host = "smtp.netvigator.com";
+      smtp.port = 465;
+      smtp.tls.enable = true;
+
+      mbsync.enable = true;
+      # Allow mbsync to create necessary local directories.
+      mbsync.create = "maildir";
+      # Keep Expunge None to avoid any accident.
+      mbsync.expunge = "none";
+
+      mu.enable = true;
+
+      msmtp.enable = true;
     };
 
-    email.accounts."louischan0325@hotmail.com" = {
+    accounts.email.accounts."louischan0325@hotmail.com" = { name, ... }: {
       # As of davmail 6.8.0, it does not run an HTTP server to handle the OAuth redirect URI.
       # Instead, it expects us to copy the redirect URI and paste it to the terminal.
       # Therefore, the value of the redirect URI really does not matter, as long as it is an allowed redirect URI.
@@ -76,19 +159,47 @@
       # See https://github.com/mguessan/davmail/blob/6.8.0/src/java/davmail/exchange/auth/O365Token.java#L321
       # See https://github.com/mguessan/davmail/blob/6.8.0/src/java/davmail/util/StringEncryptor.java#L40
       # See https://github.com/mguessan/davmail/blob/6.8.0/src/java/davmail/Settings.java#L647
-      flavor = "davmail";
+      address = name;
+      flavor = "plain";
+      userName = name;
       realName = "Louis Chan";
-      mu4eContextName = "hotmail";
 
-      sopsClientID = "louischan0325_at_hotmail_dot_com/client_id";
-      loginURL = "https://login.microsoftonline.com";
-      redirectURI = "http://localhost/";
-      tenant = "common";
-      caldavPort = 1080;
-      imapPort = 1143;
-      ldapPort = 1389;
-      popPort = 1110;
-      smtpPort = 1025;
+      x-mu4e.enable = true;
+      x-mu4e.flavor = "davmail";
+      x-mu4e.contextName = "hotmail";
+
+      # The host has to be 127.0.0.1, not localhost.
+      # Otherwise, mbsync will try to connect via ::1, which davmail does not listen on.
+      imap.host = "127.0.0.1";
+      imap.port = 1143;
+      imap.tls.enable = false;
+
+      smtp.host = "127.0.0.1";
+      smtp.port = 1025;
+      smtp.tls.enable = false;
+
+      x-davmail.enable = true;
+      x-davmail.sopsClientID = "louischan0325_at_hotmail_dot_com/client_id";
+      x-davmail.loginURL = "https://login.microsoftonline.com";
+      x-davmail.redirectURI = "http://localhost/";
+      x-davmail.tenant = "common";
+      x-davmail.caldavPort = 1080;
+      x-davmail.ldapPort = 1389;
+      x-davmail.popPort = 1110;
+
+      mbsync.enable = true;
+      # Allow mbsync to create necessary local directories.
+      mbsync.create = "maildir";
+      # Keep Expunge None to avoid any accident.
+      mbsync.expunge = "none";
+      mbsync.extraConfig.account = {
+        # mbsync requires explictitly enabled LOGIN because TLS is not used.
+        AuthMechs = "LOGIN";
+      };
+
+      mu.enable = true;
+
+      msmtp.enable = true;
     };
   };
 }
