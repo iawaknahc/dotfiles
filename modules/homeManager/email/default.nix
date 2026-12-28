@@ -1,9 +1,10 @@
-{ ... }:
+{ config, ... }:
 {
   imports = [
     ./x-davmail.nix
     ./x-pizauth.nix
     ./x-mu4e.nix
+    ./x-notmuch.nix
     ./x-password.nix
   ];
 
@@ -36,6 +37,18 @@
       })
     ];
 
+    programs.lieer.enable = true;
+    programs.notmuch.enable = true;
+    # This configuration file is at ~/.config/notmuch/default/config.
+    programs.notmuch.settings = {
+      # Store the database at ~/Maildir/.notmuch.
+      database.path = config.accounts.email.maildirBasePath;
+      # Index the email in ~/Maildir/.
+      database.mail_root = config.accounts.email.maildirBasePath;
+      # With lieer, we do not need to tag anything.
+      new.tags = [ ];
+    };
+
     # This program sends emails via SMTP.
     # In particular, it also provides the executable `sendmail` which Emacs can use.
     # The configuration of this program is at ~/.config/msmtp/config
@@ -51,27 +64,30 @@
       folders.drafts = "[Gmail]/Drafts";
       folders.trash = "[Gmail]/Trash";
 
+      notmuch.enable = true;
+      lieer.enable = true;
+
+      # Switched to notmuch with lieer;
+      # mu with mbsync configuration kept for reference.
+      #
+      # mbsync.enable = true;
+      # # Allow mbsync to create necessary local directories.
+      # mbsync.create = "maildir";
+      # # Keep Expunge None to avoid any accident.
+      # mbsync.expunge = "none";
+      # mbsync.extraConfig.account = {
+      #   AuthMechs = "XOAUTH2";
+      # };
+      # mu.enable = true;
+      # x-mu4e.enable = true;
+      # x-mu4e.context.name = "gmail";
+      # x-mu4e.context.mu4e-sent-messages-behavior = "delete";
+      # x-mu4e.context.maildirs.archive.folder = "[Gmail]/All Mail";
+      # x-mu4e.context.maildirs.junk.folder = "[Gmail]/Spam";
+
       x-pizauth.enable = true;
       x-pizauth.sopsClientID = "pizauth/google/client_id";
       x-pizauth.sopsClientSecret = "pizauth/google/client_secret";
-
-      x-mu4e.enable = true;
-      x-mu4e.context.name = "gmail";
-      x-mu4e.context.mu4e-sent-messages-behavior = "delete";
-      x-mu4e.context.maildirs.archive.folder = "[Gmail]/All Mail";
-      x-mu4e.context.maildirs.junk.folder = "[Gmail]/Spam";
-
-      mbsync.enable = true;
-      # Allow mbsync to create necessary local directories.
-      mbsync.create = "maildir";
-      # Keep Expunge None to avoid any accident.
-      mbsync.expunge = "none";
-      mbsync.extraConfig.account = {
-        AuthMechs = "XOAUTH2";
-      };
-
-      mu.enable = true;
-
       msmtp.enable = true;
       msmtp.extraConfig = {
         auth = "xoauth2";

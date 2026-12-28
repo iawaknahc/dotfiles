@@ -178,6 +178,12 @@ in
       config.programs.mu.package
     ];
 
+    # When mu4e is enabled for an account,
+    # exclude the account from being indexed by notmuch.
+    programs.notmuch.settings = {
+      new.ignore = lib.lists.map (account: account.maildir.path) mu4eAccounts;
+    };
+
     # The backend of mu4e.
     # We do not enable it because
     # its activation script runs mu init without --support-ngrams.
