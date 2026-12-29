@@ -118,5 +118,10 @@ PLIST is a notmuch thread object."
         (bottom . "╰")
         (arrow . " ")))
 
+;;;; Keybindings
+;; Make mouse click do not open the message.
+(keymap-unset notmuch-search-mode-map "<mouse-1>" t)
+(keymap-unset notmuch-tree-mode-map "<mouse-1>" t)
+
 (provide 'init-notmuch)
 ;;; init-notmuch.el ends here
