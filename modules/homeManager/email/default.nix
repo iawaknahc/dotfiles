@@ -1,4 +1,4 @@
-{ config, ... }:
+{ pkgs, config, ... }:
 {
   imports = [
     ./x-davmail.nix
@@ -48,6 +48,16 @@
       # With lieer, we do not need to tag anything.
       new.tags = [ ];
     };
+    # In notmuch-show-mode, . v uses mailcap to open HTML.
+    home.file.".mailcap".text =
+      if pkgs.stdenv.isDarwin then
+        ''
+          text/html; open %s
+        ''
+      else
+        ''
+          text/html; xdg-open %s
+        '';
 
     # This program sends emails via SMTP.
     # In particular, it also provides the executable `sendmail` which Emacs can use.
