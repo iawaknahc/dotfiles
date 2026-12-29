@@ -3,9 +3,13 @@
 ;;; Code:
 
 (defvar git-commit-major-mode)
+(defvar magit-save-repository-buffers)
 (declare-function git-commit-collapse-diff "git-commit")
 (declare-function git-commit-elisp-text-mode "git-commit")
 (declare-function git-commit-setup-capf "git-commit")
+
+;; Just save modified buffers without asking.
+(setq magit-save-repository-buffers 'dontask)
 
 ;; Edit commit messages in a major mode that no other mode derives from,
 ;; so that Eglot can start harper-ls for commit messages only.
