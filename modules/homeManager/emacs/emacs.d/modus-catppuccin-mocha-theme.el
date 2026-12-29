@@ -522,7 +522,10 @@ Same as `modus-themes-common-palette-overrides', for this theme only."
     `(whitespace-trailing ((,c :underline (:style wave :color ,err))))
     ;; Core face for `show-trailing-whitespace', not used by whitespace-mode.
     ;; No Catppuccin source; same style as `whitespace-trailing'.
-    `(trailing-whitespace ((,c :underline (:style wave :color ,err)))))
+    `(trailing-whitespace ((,c :underline (:style wave :color ,err))))
+    `(notmuch-search-date ((,c :inherit org-agenda-date)))
+    `(notmuch-tree-match-date-face ((,c :inherit org-agenda-date)))
+    `(notmuch-tree-no-match-date-face ((,c :inherit font-lock-comment-face))))
   "Faces where the Catppuccin port deviates from the Modus definitions.")
 
 (defconst modus-catppuccin-mocha-custom-variables
