@@ -11,23 +11,38 @@ let
   lieerAccounts = lib.lists.filter (a: a.enable && a.lieer.enable) (
     lib.attrsets.attrValues config.accounts.email.accounts
   );
+  lieerEnable = (builtins.length lieerAccounts) > 0;
 in
 {
   config = lib.mkIf notmuchEnable {
     programs.notmuch.settings = {
       new.ignore = [ ".noindex" ];
     };
+    programs.notmuch.hooks.preNew = lib.mkIf lieerEnable (
+      ''
+        set -e
+      ''
+      + lib.strings.concatMapStringsSep "\n" (
+        account:
+        "${lib.getExe' config.programs.lieer.package "gmi"} sync -C ${lib.escapeShellArg account.maildir.absPath}"
+      ) lieerAccounts
+    );
 
     # When notmuch is enabled for an account,
     # exclude the account from being indexed by mu.
-    home.file = lib.attrsets.listToAttrs (
-      lib.lists.map (account: {
-        name = "${account.maildir.absPath}/.noindex";
-        value = {
-          text = "";
-        };
-      }) notmuchAccounts
-    );
+    home.file = lib.mkMerge [
+      (lib.attrsets.listToAttrs (
+        lib.lists.map (account: {
+          name = "${account.maildir.absPath}/.noindex";
+          value = {
+            text = "";
+          };
+        }) notmuchAccounts
+      ))
+      {
+        "${config.accounts.email.maildirBasePath}/notmuch-drafts/.noindex".text = "";
+      }
+    ];
 
     # When programs.lieer.enable is true,
     # only the .gmailieer.json is generated.

@@ -126,6 +126,7 @@ in
     # goto-chg is a dependency of evil.
     goto-chg = self.melpaStablePackages.goto-chg;
     nix-ts-mode = self.melpaStablePackages.nix-ts-mode;
+    notmuch = self.melpaStablePackages.notmuch;
     olivetti = self.melpaStablePackages.olivetti;
     prescient = self.melpaStablePackages.prescient;
     rainbow-delimiters = self.melpaStablePackages.rainbow-delimiters;
@@ -195,6 +196,7 @@ in
       # Email
       mu4e
       org-mime
+      notmuch
 
       # Evil
       evil

@@ -44,16 +44,6 @@
 (declare-function mu4e-quit "mu4e")
 (declare-function my/message-prompt-missing-multipart "my-email")
 (declare-function org-read-date "org")
-(declare-function sendmail-send-it "sendmail")
-
-;;;; Connect mu4e to Emacs facilities of email.
-;; Use mu4e in `compose-mail' (C-x m).
-(setq mail-user-agent 'mu4e-user-agent)
-;; Use `sendmail-program' to send emails.
-;; `report-emacs-bug' use this function to send emails.
-(setq send-mail-function #'sendmail-send-it)
-;; This configures the command that the menu item Tools -> Read Mail executes.
-(setq read-mail-command #'mu4e)
 
 ;;;; Tell mu4e where to write.
 ;; Save attachments to ~/Downloads/

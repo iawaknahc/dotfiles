@@ -182,8 +182,10 @@
 (require 'init-diff-hl)
 
 ;; Configure email client.
+(require 'init-message)
 (require 'init-mu4e-contexts)
 (require 'init-mu4e)
+(require 'init-notmuch)
 (require 'init-org-mime)
 
 ;; Configure terminal emulator.
