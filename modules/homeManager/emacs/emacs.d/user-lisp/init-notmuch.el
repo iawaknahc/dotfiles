@@ -21,11 +21,13 @@
         ("d" ("+trash" "-inbox" "-unread") "Delete")))
 
 (setq notmuch-saved-searches
-      '((:name "[i]nbox" :query "tag:inbox" :key "i")
-        (:name "[u]nread non-spam" :query "tag:unread AND NOT tag:spam" :key "u")
-        (:name "[s]ent" :query "tag:sent" :key "s")
-        (:name "[d]rafts" :query "tag:draft" :key "d")
-        (:name "[a]ll" :query "*" :key "a")))
+      '((:name "[ji] Inbox" :query "tag:inbox" :key "i")
+        (:name "[ju] Unread" :query "tag:unread -tag:spam" :key "u")
+        (:name "[jd] Drafts" :query "tag:draft -tag:trash" :key "d")
+        (:name "[jj] Junk" :query "tag:spam" :key "j")
+        (:name "[jt] Trash" :query "tag:trash" :key "t")
+        (:name "[js] Sent" :query "tag:sent -tag:trash" :key "s")
+        (:name "[ja] All" :query "NOT tag:trash AND NOT tag:spam" :key "a")))
 
 ;;;; Make notmuch work with lieer and mu.
 ;; Save the drafts in ~/Maildir/notmuch-drafts.
