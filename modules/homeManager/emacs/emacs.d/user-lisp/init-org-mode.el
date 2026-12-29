@@ -295,7 +295,7 @@
 ;; because C-c a can be run anywhere.
 (defun my/org-agenda-mode-hook-set-default-directory ()
   "Set `default-directory' to `org-directory'."
-  (setq default-directory (expand-file-name org-directory)))
+  (setq default-directory (file-name-as-directory (expand-file-name org-directory))))
 
 (add-hook 'org-agenda-mode-hook #'my/org-agenda-mode-hook-set-default-directory)
 

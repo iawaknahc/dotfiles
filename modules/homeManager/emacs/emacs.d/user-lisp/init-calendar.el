@@ -7,6 +7,8 @@
 (require 'my-cal-china)
 (require 'my-holidays)
 
+(defvar org-directory)
+
 ;; ISO calendar starts on Monday.
 (setopt calendar-week-start-day 1)
 
@@ -106,6 +108,13 @@
 
 (with-eval-after-load 'calendar
   (keymap-set calendar-mode-map "M-=" #'my/calendar-count-days-region))
+
+;; Make sure *Calendar* buffers have a sensible `default-directory'.
+(defun my/calendar-mode-hook-set-default-directory ()
+  "Set `default-directory' to `org-directory'."
+  (setq default-directory (file-name-as-directory (expand-file-name org-directory))))
+
+(add-hook 'calendar-mode-hook #'my/calendar-mode-hook-set-default-directory)
 
 (provide 'init-calendar)
 ;;; init-calendar.el ends here

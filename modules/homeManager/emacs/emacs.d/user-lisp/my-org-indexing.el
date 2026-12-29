@@ -11,7 +11,6 @@
 
 (defvar org-agenda-archives-mode)
 (defvar org-agenda-keep-modes)
-(defvar org-agenda-start-with-archives-mode)
 (defvar org-agenda-multi)
 (defvar org-agenda-overriding-arguments)
 (defvar org-agenda-overriding-header)
@@ -19,12 +18,13 @@
 (defvar org-agenda-show-inherited-tags)
 (defvar org-agenda-skip-archived-trees)
 (defvar org-agenda-skip-comment-trees)
+(defvar org-agenda-start-with-archives-mode)
 (defvar org-agenda-use-tag-inheritance)
 (defvar org-cmd)
+(defvar org-directory)
 (defvar org-effort-property)
 (declare-function org-agenda-entry-get-agenda-timestamp "org-agenda")
 (declare-function org-agenda-finalize "org-agenda")
-(declare-function org-duration-to-minutes "org-duration")
 (declare-function org-agenda-finalize-entries "org-agenda")
 (declare-function org-agenda-fit-window-to-buffer "org-agenda")
 (declare-function org-agenda-format-item "org-agenda")
@@ -34,8 +34,9 @@
 (declare-function org-agenda-redo "org-agenda")
 (declare-function org-agenda-use-sticky-p "org-agenda")
 (declare-function org-compile-prefix-format "org-agenda")
-(declare-function org-set-sorting-strategy "org-agenda")
+(declare-function org-duration-to-minutes "org-duration")
 (declare-function org-get-agenda-file-buffer "org-agenda")
+(declare-function org-set-sorting-strategy "org-agenda")
 
 ;;;; Indexing data of a headline.
 
@@ -329,7 +330,10 @@ FEED is nil, or a function called with the process to write its input.
 Its input is closed afterwards.  When the process succeeds, call THEN.
 When it fails, or FEED signals an error, log it and finish the job,
 so that the queue goes on with the next job."
-  (let* ((buffer (get-buffer-create my/org-indexing--log-buffer-name))
+  ;; Bind `default-directory' so that the buffer and the process
+  ;; have a sensible value of `default-directory'.
+  (let* ((default-directory (file-name-as-directory (expand-file-name org-directory)))
+         (buffer (get-buffer-create my/org-indexing--log-buffer-name))
          (process
           (progn
             (with-current-buffer buffer
