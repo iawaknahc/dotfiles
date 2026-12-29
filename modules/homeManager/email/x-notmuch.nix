@@ -46,6 +46,20 @@ in
       ) lieerAccounts
     );
 
+    launchd.agents.notmuch-new = {
+      enable = true;
+      config = {
+        Program = "${pkgs.macos_os_log}/bin/macos_os_log";
+        ProgramArguments = [
+          "notmuch"
+          (lib.getExe' config.programs.notmuch.package "notmuch")
+          "new"
+        ];
+        StartInterval = 300;
+        RunAtLoad = true;
+      };
+    };
+
     # When notmuch is enabled for an account,
     # exclude the account from being indexed by mu.
     home.file = lib.mkMerge [

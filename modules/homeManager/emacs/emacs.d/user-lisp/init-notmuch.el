@@ -33,6 +33,13 @@
 (setq notmuch-draft-folder "notmuch-drafts")
 
 ;;;; General configuration of notmuch.
+;; Make `notmuch-poll' do nothing.
+(setq notmuch-poll-script "")
+;; `notmuch-poll-script' is deprecated,
+;; so we also rebind G from `notmuch-poll-and-refresh-this-buffer'
+;; to `notmuch-refresh-this-buffer'.
+(keymap-set notmuch-common-keymap "G" #'notmuch-refresh-this-buffer)
+
 ;; Hide the logo in `notmuch-hello-insert-header'.
 (setq notmuch-show-logo nil)
 
