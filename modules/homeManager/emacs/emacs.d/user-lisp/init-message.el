@@ -12,6 +12,7 @@
 (require 'sendmail)
 
 (declare-function my/message-prompt-missing-multipart "my-email")
+(declare-function my/message-prompt-missing-subject "my-email")
 
 ;;;; A custom mail user agent that delegates to mu4e and notmuch.
 
@@ -93,6 +94,8 @@ ARG is forwarded."
 ;;;; Prevent myself from doing something wrong
 ;; Ask myself if I really want to send a message without HTML.
 (add-hook 'message-send-hook #'my/message-prompt-missing-multipart)
+;; Ask myself if I really want to send a message without a subject.
+(add-hook 'message-send-hook #'my/message-prompt-missing-subject)
 
 ;;;; Footer
 (provide 'init-message)

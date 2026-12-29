@@ -43,5 +43,12 @@
                 (yes-or-no-p "No multipart found in body.  Send as plaintext only? "))
       (user-error "Sending aborted"))))
 
+;;;###autoload
+(defun my/message-prompt-missing-subject ()
+  "Ask before sending a message without a subject."
+  (unless (or (message-field-value "Subject")
+              (yes-or-no-p "Subject is empty.  Send anyway? "))
+    (user-error "Sending aborted")))
+
 (provide 'my-email)
 ;;; my-email.el ends here
