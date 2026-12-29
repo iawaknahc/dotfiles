@@ -89,7 +89,6 @@
 (declare-function org-timestamp-from-string "org")
 (declare-function org-timestamp-to-time "org")
 (declare-function org-todo "org")
-(declare-function org-toggle-timestamp-overlays "org")
 
 ;;;; Make sure Org-mode only read and write in ~/org
 (setq org-directory "~/org")
@@ -120,10 +119,6 @@
 
 
 ;;;; Timestamps
-;; Org-mode timestamp format cannot be customized.
-;; Attempt to modify `org-timestamp-formats' will cause Org-mode unable to parse the timestamp correctly.
-;; Therefore, we work around by using `org-timestamp-custom-formats'.
-(setq org-timestamp-custom-formats '("%G-W%V-%u" . "%G-W%V-%u %H:%M"))
 ;; Increment minute by 5 minutes. This is the default.
 (setq org-timestamp-rounding-minutes '(0 5))
 (add-hook 'org-ctrl-c-ctrl-c-hook #'my/org-count-days-at-point)
@@ -263,9 +258,6 @@
 (keymap-global-set "C-c C-l" #'org-insert-link-global)
 ;; C-c C-o is `org-open-at-point' in `org-mode-map'.
 (keymap-global-set "C-c C-o" #'org-open-at-point-global)
-(with-eval-after-load 'org
-  ;; The default "C-c C-x C-t" is too long.
-  (keymap-set org-mode-map "C-c t" #'org-toggle-timestamp-overlays))
 
 
 ;;;; Agenda
