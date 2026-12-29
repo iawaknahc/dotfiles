@@ -1,9 +1,24 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 let
+  # The only way to turn on n-grams in notmuch is by setting XAPIAN_CJK_NGRAM.
+  notmuchPackage = pkgs.notmuch.overrideAttrs (prev: {
+    nativeBuildInputs = (prev.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
+    postFixup = (prev.postFixup or "") + ''
+      wrapProgram "$out/bin/notmuch" --set XAPIAN_CJK_NGRAM 1
+    '';
+  });
+  lieerPackage = pkgs.lieer.overrideAttrs (prev: {
+    nativeBuildInputs = (prev.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
+    postFixup = (prev.postFixup or "") + ''
+      wrapProgram "$out/bin/gmi" --set XAPIAN_CJK_NGRAM 1
+    '';
+  });
+
   notmuchAccounts = lib.lists.filter (a: a.enable && a.notmuch.enable) (
     lib.attrsets.attrValues config.accounts.email.accounts
   );
@@ -15,6 +30,9 @@ let
 in
 {
   config = lib.mkIf notmuchEnable {
+    programs.notmuch.package = notmuchPackage;
+    programs.lieer.package = lieerPackage;
+
     programs.notmuch.settings = {
       new.ignore = [ ".noindex" ];
     };
