@@ -67,7 +67,6 @@
 (declare-function my/org-agenda-toggle-diary "my-org")
 (declare-function my/org-calendar-holiday--around "my-org")
 (declare-function my/org-calendar-holiday--invalidate "my-org")
-(declare-function my/org-count-days-at-point "my-org")
 (declare-function my/org-diary-sexp-entry--no-cache "my-org")
 (declare-function my/org-indexing-watch-mode "my-org-indexing")
 (declare-function org-agenda-redo "org-agenda")
@@ -121,7 +120,6 @@
 ;;;; Timestamps
 ;; Increment minute by 5 minutes. This is the default.
 (setq org-timestamp-rounding-minutes '(0 5))
-(add-hook 'org-ctrl-c-ctrl-c-hook #'my/org-count-days-at-point)
 
 ;;;; Links and IDs
 ;; Do not conceal links.

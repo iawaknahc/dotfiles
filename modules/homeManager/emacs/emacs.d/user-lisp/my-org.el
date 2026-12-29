@@ -177,52 +177,6 @@ So the column view renders much better."
     (org-agenda-set-mode-name))
   (org-agenda-columns))
 
-;;;; Various functions to work on Org documents.
-
-(defun my/org-element-timestamp-at-point ()
-  "Return a timestamp object at point.
-
-Return nil if there is no timestamp object at point."
-  (let* ((context (org-element-context)))
-    (pcase (org-element-type context)
-      ('timestamp context)
-      ('clock (org-element-property :value context))
-      ('planning (seq-find (lambda (timestamp)
-                             (and timestamp
-                                  (>= (point) (org-element-begin timestamp))
-                                  (< (point) (org-element-end timestamp))))
-                           (seq-map (lambda (property)
-                                      (org-element-property property context))
-                                    '(:scheduled :deadline :closed)))))))
-
-(defun my/org-element-timestamp-date-at-point ()
-  "Return a Gregorian date of the timestamp object at point.
-
-Return nil if point is not on a date."
-  (when-let* ((timestamp (my/org-element-timestamp-at-point)))
-    (pcase (org-element-property :type timestamp)
-      ((or 'active 'inactive)
-       (list (org-element-property :month-start timestamp)
-             (org-element-property :day-start timestamp)
-             (org-element-property :year-start timestamp)))
-      ((or 'active-range 'inactive-range)
-       (pcase (org-element-property :range-type timestamp)
-         ('daterange
-          (pcase (org-at-timestamp-p 'lax)
-            ;; The first "-" in "--".
-            ((and 'after (guard (eql (match-beginning 0) (org-element-begin timestamp))))
-             nil)
-            ;;            trailing space                                 repeater
-            ((or 'bracket 'after         'year 'month 'day 'hour 'minute (pred integerp))
-             (list
-              (string-to-number (buffer-substring-no-properties (match-beginning 3) (match-end 3)) 10)
-              (string-to-number (buffer-substring-no-properties (match-beginning 4) (match-end 4)) 10)
-              (string-to-number (buffer-substring-no-properties (match-beginning 2) (match-end 2)) 10)))))
-         ('timerange
-          (list (org-element-property :month-start timestamp)
-                (org-element-property :day-start timestamp)
-                (org-element-property :year-start timestamp))))))))
-
 ;;;; Custom function for `org-agenda-prefix-format'.
 
 ;;;###autoload
@@ -586,16 +540,35 @@ When narrowing is in effect, only trailing whitespace is removed."
         (setq end (car range)))
       (delete-trailing-whitespace (point-min) end))))
 
-;;;; Commands
+;;;; Information on the date of the Org timestamp at point.
 
 ;;;###autoload
-(defun my/org-count-days-at-point ()
-  "Print the number of days and business days between date at point and today.
+(defun my/org-timestamp-date-at-point ()
+  "Return the date of the Org timestamp at point as a Gregorian date.
 
-Do nothing if there is no Gregorian date at point.
-Always return nil."
-  (interactive)
-  (when-let* ((date (my/org-element-timestamp-date-at-point))
+This function works in any buffer.
+Return nil if there is no Org timestamp at point, or the date is invalid."
+  (when (org-at-timestamp-p 'lax)
+    (let ((date (list (string-to-number (match-string-no-properties 3))
+                      (string-to-number (match-string-no-properties 4))
+                      (string-to-number (match-string-no-properties 2)))))
+      (when (calendar-date-is-valid-p date)
+        date))))
+
+;;;###autoload
+(defun my/org-timestamp-date-bounds-of ()
+  "Return the bounds of the Org timestamp at point, or nil."
+  (when (my/org-timestamp-date-at-point)
+    (cons (match-beginning 0) (match-end 0))))
+
+(put 'my/org-timestamp-date 'thing-at-point #'my/org-timestamp-date-at-point)
+(put 'my/org-timestamp-date 'bounds-of-thing-at-point #'my/org-timestamp-date-bounds-of)
+
+(defun my/org--timestamp-date-string ()
+  "Return the useful information on the date of the Org timestamp at point.
+
+Return a string, or nil."
+  (when-let* ((date (thing-at-point 'my/org-timestamp-date nil))
               (today (calendar-current-date))
               (date-str (my/calendar-gregorian-to-org-inactive date))
               (today-str (my/calendar-gregorian-to-org-inactive today))
@@ -610,18 +583,34 @@ Always return nil."
                   (if (my/calendar-date< date today)
                       (list date-str "Point" 'dired-marked today-str "Today" 'calendar-today)
                     (list today-str "Today" 'calendar-today date-str "Point" 'dired-marked))))
-      (message "%-16s  %-16s
+      (format "%-16s  %-16s
 %s--%s has %d days (inclusive)
 %s--%s has %d business days (inclusive)"
-               beg-label
-               end-label
-               (propertize beg-str 'face beg-face)
-               (propertize end-str 'face end-face)
-               days
-               (propertize beg-str 'face beg-face)
-               (propertize end-str 'face end-face)
-               business-days)))
+              beg-label
+              end-label
+              (propertize beg-str 'face beg-face)
+              (propertize end-str 'face end-face)
+              days
+              (propertize beg-str 'face beg-face)
+              (propertize end-str 'face end-face)
+              business-days))))
+
+;;;###autoload
+(defun my/org-timestamp-date-print ()
+  "Print the return value of `my/org--timestamp-date-string'.
+
+Always return nil."
+  (interactive)
+  (when-let* ((s (my/org--timestamp-date-string)))
+    (message "%s" s))
   nil)
+
+;;;###autoload
+(defun my/org-timestamp-date-eldoc-function (&rest _args)
+  "Intended to be added to `eldoc-documentation-functions'.
+
+See `my/org--timestamp-date-string'."
+  (my/org--timestamp-date-string))
 
 ;;;; Footer
 (provide 'my-org)
