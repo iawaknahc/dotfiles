@@ -26,6 +26,7 @@
 (defvar mu4e-headers-time-format)
 (defvar mu4e-hide-index-messages)
 (defvar mu4e-main-mode-map)
+(defvar mu4e-modeline-support)
 (defvar mu4e-search-include-related)
 (defvar mu4e-search-skip-duplicates)
 (defvar mu4e-trash-without-flag)
@@ -121,6 +122,9 @@ Otherwise, bury the buffer."
 ;; Configure how mu4e display date and time.
 (setq mu4e-headers-date-format "%F") ; 2006-01-02
 (setq mu4e-headers-time-format "%T") ; 03:04:05
+;; notmuch does not have modeline support.
+;; So we turn this off for now.
+(setq mu4e-modeline-support nil)
 
 ;;;; Configure custom headers
 (with-eval-after-load 'mu4e
