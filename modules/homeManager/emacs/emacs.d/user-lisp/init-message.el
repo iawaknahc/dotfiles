@@ -11,6 +11,9 @@
 (require 'seq)
 (require 'sendmail)
 
+(declare-function my/message-prompt-missing-multipart "my-email")
+
+;;;; A custom mail user agent that delegates to mu4e and notmuch.
 
 (defun my/mua--notmuch-addresses ()
   "Return a list of notmuch addresses."
@@ -74,6 +77,8 @@ ARG is forwarded."
   #'my/mua-kill-buffer
   'message-send-hook)
 
+;;;; Options
+
 ;; Use a agent that delegates to either mu4e or notmuch in `compose-mail' (C-x m).
 (setq mail-user-agent 'my/mail-user-agent)
 ;; Use `sendmail-program' to send emails.
@@ -85,5 +90,10 @@ ARG is forwarded."
 ;; We have both mu4e and notmuch.
 (setq read-mail-command #'ignore)
 
+;;;; Prevent myself from doing something wrong
+;; Ask myself if I really want to send a message without HTML.
+(add-hook 'message-send-hook #'my/message-prompt-missing-multipart)
+
+;;;; Footer
 (provide 'init-message)
 ;;; init-message.el ends here
