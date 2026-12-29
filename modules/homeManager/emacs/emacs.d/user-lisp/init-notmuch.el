@@ -48,7 +48,7 @@
 (setq notmuch-show-logo nil)
 
 ;; New messages come first.
-(setq notmuch-search-oldest-first nil)
+(setq-default notmuch-search-oldest-first nil)
 
 ;; Always show all entries in `notmuch-saved-searches'.
 (setq notmuch-show-empty-saved-searches t)
