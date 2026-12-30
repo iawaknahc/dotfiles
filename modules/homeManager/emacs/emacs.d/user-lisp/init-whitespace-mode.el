@@ -3,7 +3,10 @@
 ;;; Code:
 
 (defvar whitespace-action)
+(defvar whitespace-active-style)
+(defvar whitespace-display-mappings)
 (defvar whitespace-line-column)
+(defvar whitespace-mode)
 (defvar whitespace-style)
 
 ;; Turn on `whitespace-mode'.
@@ -18,17 +21,19 @@
 ;; 3. (whitespace-mode 1)
 (setq whitespace-line-column 1000)
 
-;; I used to use whitespace-mode to visualize whitespaces.
-;; But its mechanism is based on display-table, all whitespaces in the buffer are visualized.
+;; I used to use whitespace-mode to visualize whitespace.
+;; But its mechanism is based on display-table, all whitespace in the buffer is visualized.
 ;; That is too noisy.
-;; To encounter the noise, I hacked the face to make the foreground the same as normal background.
+;; To counter the noise, I hacked the face to make the foreground the same as normal background.
 ;; But this hack fails when the background is not normal background, for example, in Ediff and git-commit buffer.
+;;
+;; Instead, we have command `my/whitespace-toggle-mark' to toggle visualization of whitespace.
 (setq whitespace-style
       '(
         ;; According to the documentation, this symbol must be present for the rest to take effect.
         face
 
-        ;; Highlight trailing whitespaces with face `whitespace-trailing'.
+        ;; Highlight trailing whitespace with face `whitespace-trailing'.
         trailing
         ;; Highlight the tail of long line with face `whitespace-line'.
         lines-tail
@@ -74,6 +79,28 @@
 ;; It pops up a report window when composing an email ("-- "), or
 ;; a Git commit (leading empty line).
 (setq whitespace-action nil)
+
+;; Most of the time we do not need to see the whitespace.
+;; When we do, we can use this command.
+(defun my/whitespace-toggle-visualization ()
+  "Toggle the visualization of whitespace in current buffer."
+  (interactive)
+  (unless whitespace-mode
+    (user-error "Whitespace mode is not turned on in this buffer"))
+  (let* ((symbols '(space-mark spaces tab-mark tabs newline-mark newline))
+         (whitespace-style (if (memq 'space-mark whitespace-active-style)
+                               (seq-difference whitespace-active-style symbols)
+                             (seq-union whitespace-active-style symbols))))
+    (whitespace-mode -1)
+    (whitespace-mode 1)))
+
+(setq whitespace-display-mappings
+      '((space-mark   ?\s     [?.])
+        (space-mark   ?\u00A0 [?+])
+        (tab-mark     ?\t     [?| ?\t])
+        (newline-mark ?\n     [?$ ?\n])))
+
+(keymap-global-set "C-c w" #'my/whitespace-toggle-visualization)
 
 (provide 'init-whitespace-mode)
 ;;; init-whitespace-mode.el ends here
