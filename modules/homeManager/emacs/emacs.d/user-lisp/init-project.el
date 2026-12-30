@@ -22,7 +22,8 @@
   ;; Commands that I want to run on project A while I am at project B.
   (setq
    project-switch-commands
-   '((ghostel-project "Ghostel")
+   '((project-switch-to-buffer "Buffer")
+     (ghostel-project "Ghostel")
      (ghostel-project-new "New Ghostel")
      (project-find-file "Find file")
      (project-find-dir "Find directory")
