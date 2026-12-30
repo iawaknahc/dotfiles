@@ -11,7 +11,6 @@
                                        eldoc-mode
                                        flyspell-mode
                                        outline-minor-mode
-                                       visual-line-mode
                                        vulpea-schema-flymake-mode
                                        whitespace-mode))
 ;; Place the evil state tag at the beginning of the mode line.
