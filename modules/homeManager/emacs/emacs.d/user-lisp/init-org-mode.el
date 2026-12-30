@@ -457,6 +457,18 @@ according to the manual."
         :clock-in t
         :clock-resume t)))
 
+;; Org capture buffers are indirect buffers.
+;; They have no `buffer-file-truename',
+;; so `trusted-content-p', which looks at `buffer-file-truename',
+;; always return nil in those buffers.
+(defun my/org-capture--inherit-trust ()
+  "Trust the capture buffer if its base buffer is trusted."
+  (when-let* ((base (buffer-base-buffer)))
+    (when (with-current-buffer base (trusted-content-p))
+      (setq-local trusted-content :all))))
+
+(add-hook 'org-capture-mode-hook #'my/org-capture--inherit-trust)
+
 ;;;; Refile
 ;; The files returned by function `org-agenda-files' are refile targets.
 (setq org-refile-targets '((org-agenda-files . t)))
