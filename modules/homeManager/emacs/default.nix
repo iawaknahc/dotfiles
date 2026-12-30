@@ -127,6 +127,7 @@ in
     goto-chg = self.melpaStablePackages.goto-chg;
     nix-ts-mode = self.melpaStablePackages.nix-ts-mode;
     notmuch = self.melpaStablePackages.notmuch;
+    ol-notmuch = self.melpaStablePackages.ol-notmuch;
     olivetti = self.melpaStablePackages.olivetti;
     prescient = self.melpaStablePackages.prescient;
     rainbow-delimiters = self.melpaStablePackages.rainbow-delimiters;
@@ -197,6 +198,7 @@ in
       mu4e
       org-mime
       notmuch
+      ol-notmuch
 
       # Evil
       evil

@@ -3,6 +3,7 @@
 ;;; Code:
 
 (require 'notmuch)
+(require 'ol-notmuch)
 
 ;;;; Make notmuch work with Gmail.
 ;; Gmail saves a copy of sent email
