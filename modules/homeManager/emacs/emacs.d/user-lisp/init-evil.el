@@ -9,6 +9,7 @@
 (defvar evil-lookup-func)
 (defvar evil-motion-state-modes)
 (defvar evil-normal-state-modes)
+(defvar evil-respect-visual-line-mode)
 (defvar evil-search-wrap)
 (defvar evil-split-window-below)
 (defvar evil-symbol-word-search)
@@ -72,6 +73,8 @@ Apply F with ARGS."
 ;; We cannot simply pass `man' here because `man'
 ;; requires arguments while evil calls `evil-lookup-func' without an argument.
 (setq evil-lookup-func #'my/evil-lookup-func)
+;; Make evil respect `visual-line-mode'.
+(setq evil-respect-visual-line-mode t)
 
 ;; Actually load evil-mode.
 (require 'evil)
