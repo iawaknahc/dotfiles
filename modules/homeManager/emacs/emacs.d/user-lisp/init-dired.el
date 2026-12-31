@@ -34,8 +34,14 @@
 ;; See https://github.com/emacs-mirror/emacs/blob/emacs-31.1/lisp/ls-lisp.el#L879
 (setq dired-listing-switches "--almost-all --classify --human-readable --group-directories-first")
 
-;; Stop Dired from keeping too many buffers.
-(setq dired-kill-when-opening-new-dired-buffer t)
+;; `dired-kill-when-opening-new-dired-buffer' is used to be t,
+;; in order to keep Dired from creating too many buffers.
+;; But Ibuffer is configured to have a Dired group.
+;; It is easy to kill all Dired buffers at once.
+;; On the other hand, marks and inserted subdirectories
+;; are preserved if the buffer is not killed.
+;;(setq dired-kill-when-opening-new-dired-buffer t)
+
 ;; Revert the buffer when the buffer is revisited.
 (setq dired-auto-revert-buffer t)
 ;; When open two Dired buffers side by side,
