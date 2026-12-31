@@ -4,7 +4,7 @@
 
 (require 'calc-ext)
 
-(defvar my/math-additional-units)
+(defvar math-additional-units)
 
 (defconst my/currency-decimal-places
   '(;; Currencies with 0 decimal places.
@@ -68,7 +68,7 @@ All arguments are strings."
   (seq-map (lambda (unit-specification)
              (let* ((target-currency (symbol-name (nth 0 unit-specification))))
                (my/currency-convert decimal source-currency target-currency)))
-           my/math-additional-units))
+           math-additional-units))
 
 ;;;###autoload
 (defun my/currency-decimal-p (decimal)
