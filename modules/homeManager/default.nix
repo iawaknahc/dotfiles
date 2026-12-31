@@ -48,6 +48,8 @@ _: {
 
     ./android-nixpkgs.nix
 
+    ./currency.nix
+
     ./input-method.nix
     ./rime
 
