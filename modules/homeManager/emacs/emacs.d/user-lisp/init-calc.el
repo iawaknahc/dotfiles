@@ -8,7 +8,6 @@
 (defvar calc-date-format)
 (defvar math-additional-units)
 (defvar math-units-table)
-(defvar my/math-additional-units)
 (declare-function math-format-date "calc-forms")
 (declare-function math-format-number "calc")
 (declare-function math-read-number "calc")
@@ -54,93 +53,76 @@ AMOUNTS is a Calc vector containing numbers."
           (math-read-number (my/call-command :stdin stdin :program "pyxirr-cli.py" :args '("xnpv"))))
       (delete-file stdin))))
 
-(defconst my/calc-currency-file-path (expand-file-name "lisp/my-currency-units.el" user-emacs-directory)
-  "The path to the file that defines currency units and the exchange rates.")
+(defconst my/calc-currency-exchange-rates-json-filepath
+  "~/.local/state/currency/exchange_rates.json"
+  "The filepath to the exchange rates JSON file.")
 
-(defconst my/calc-currency-url-ecb "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
-  "The daily exchange rate published by European Central Bank.
+(defvar my/calc-currency-exchange-rates-timer
+  nil
+  "The timer that runs `my/calc-currency-exchange-rates-load' periodically.")
 
-See the homepage https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html")
+(defun my/calc-currency-exchange-rates-load ()
+  "Load currency exchange rates into `math-additional-units'."
+  (interactive)
+  (let ((json-filepath (expand-file-name my/calc-currency-exchange-rates-json-filepath)))
+    (if (not (file-exists-p json-filepath))
+        (warn "%s does not exist; Skip setting `math-additional-units'" json-filepath)
+      (with-temp-buffer
+        (insert-file-contents json-filepath)
+        (goto-char (point-min))
+        (let* (additional-units
+               (json (json-parse-buffer
+                      :object-type 'plist
+                      :array-type 'array
+                      :null-object :null
+                      :false-object :false))
+               (sources (plist-get json :sources)))
+          (seq-do (lambda (source)
+                    (let* ((base-currency (plist-get source :base_currency)))
+                      ;; (NAME DEF DESC TEMP-UNIT HUMAN-DEF)
+                      (push (list (intern base-currency)
+                                  nil
+                                  (format "*1 %s" base-currency)
+                                  nil
+                                  nil)
+                            additional-units)
+                      (seq-do (lambda (exchange-rate)
+                                (let* ((currency (plist-get exchange-rate :currency))
+                                       (rate (plist-get exchange-rate :rate)))
+                                  ;; (NAME DEF DESC TEMP-UNIT HUMAN-DEF)
+                                  (push (list
+                                         (intern currency)
+                                         (format "(1 / %s) %s" rate base-currency)
+                                         (format "1 %s = %s %s" base-currency rate currency)
+                                         nil
+                                         nil)
+                                        additional-units)))
+                              (plist-get source :rates))))
+                  sources)
+          (setq math-additional-units (nreverse additional-units))
+          ;; Set it to nil to ask Calc to rebuild it.
+          (setq math-units-table nil)
+          (message "Loaded currency exchange rates into `math-additional-units'."))))))
 
-(defconst my/calc-currency-url-cbc "https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day"
-  "每一營業日新臺幣對美元銀行間成交之收盤匯率.
+;;;###autoload
+(define-minor-mode my/calc-currency-exchange-rates-mode
+  "Keep `math-additional-units' up to date with the exchange rates JSON file.
 
-顯名聲明
-1. 提供機關：中央銀行 [日資料] [https://data.gov.tw/dataset/7232]
-2. 此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，
-   使用者於遵守本條款各項規定之前提下，得利用之。
-3. 政府資料開放授權條款：https://data.gov.tw/license")
+When enabled, run `my/calc-currency-exchange-rates-load',
+and run it again every hour with a timer.
 
-(defun my/calc-currency-load ()
-  "Load currency units."
-  ;; Load the file if it exists,
-  ;; so `my/calc-currency-written-at' is bound.
-  (when (file-exists-p my/calc-currency-file-path)
-    (load-file my/calc-currency-file-path))
+When disabled, the timer is canceled."
+  :global t
+  :group 'calc
+  (when my/calc-currency-exchange-rates-timer
+    (cancel-timer my/calc-currency-exchange-rates-timer)
+    (setq my/calc-currency-exchange-rates-timer nil))
+  (when my/calc-currency-exchange-rates-mode
+    (my/calc-currency-exchange-rates-load)
+    (setq my/calc-currency-exchange-rates-timer
+          (run-at-time 3600 3600 #'my/calc-currency-exchange-rates-load))))
 
-  (let* ((now (current-time)))
-    (cond
-     ;; Write the file when it does not exist.
-     ((not (file-exists-p my/calc-currency-file-path))
-      (message "%s not found; writing it" my/calc-currency-file-path)
-      (my/calc-currency-write-file))
-     ;; Write the file when it is stale.
-     ((boundp 'my/calc-currency-written-at)
-      (let* ((written-at (encode-time (iso8601-parse my/calc-currency-written-at)))
-             (diff (abs (float-time (time-subtract now written-at)))))
-        (if (>= diff 86400)
-            (progn
-              (message "%s is stale; writing it" my/calc-currency-file-path)
-              (my/calc-currency-write-file))
-          (message "%s is up-to-date" my/calc-currency-file-path))))
-     ;; Write the file anyway.
-     (t
-      (message "my/calc-currency-written-at is unbound; writing it")
-      (my/calc-currency-write-file))))
-  ;; Load the file.
-  (load-file my/calc-currency-file-path)
-  (setq math-additional-units my/math-additional-units)
-  ;; Set it to nil to ask Calc to rebuild it.
-  (setq math-units-table nil))
-
-(defun my/calc-currency-write-file ()
-  "Fetch exchange rates and write them to `my/calc-currency-file-path'.
-The exchange rates are fetched from `my/calc-currency-url-ecb' and
-`my/calc-currency-url-cbc'."
-  (let* ((ecb (with-temp-buffer
-                (url-insert-file-contents my/calc-currency-url-ecb)
-                (let* ((root (xml-parse-region (point-min) (point-max)))
-                       (cubes (xml-get-children (car (xml-get-children (car (xml-get-children (car root) 'Cube)) 'Cube)) 'Cube)))
-                  `((EUR nil "*EUR")
-                    ,@(cl-loop
-                       for cube in cubes
-                       for alist = (cadr cube)
-                       for currency = (alist-get 'currency alist)
-                       for rate = (alist-get 'rate alist)
-                       collect (list (intern currency) (format "(1/%s) EUR" rate) currency nil (format "1 EUR = %s %s" rate currency)))))))
-         (cbc (with-temp-buffer (url-insert-file-contents my/calc-currency-url-cbc)
-                                (goto-char (point-min))
-                                (let* ((array (json-parse-buffer :object-type 'plist :array-type 'array))
-                                       (length (length array))
-                                       (obj (aref array (1- length)))
-                                       (rate-str (plist-get obj :NTD_USD)))
-                                  (list (list 'TWD (format "(1/%s) USD" rate-str) "TWD" nil (format "1 USD = %s %s" rate-str "TWD"))))))
-         (units (append ecb cbc nil))
-         (terms `((defconst my/calc-currency-written-at ,(format-time-string "%FT%T%z" nil))
-                  (defconst my/math-additional-units ',units))))
-    (with-current-buffer (find-file-noselect my/calc-currency-file-path)
-      (erase-buffer)
-      (insert ";;; my-currency-units.el --- my-currency-units.el -*- lexical-binding: t; -*-
-;;; Commentary:
-;;; Code:
-
-")
-      (cl-loop
-       for term in terms
-       do (insert "\n" (format "%S" term) "\n"))
-      (save-buffer))))
-
-(my/calc-currency-load)
+(add-hook 'after-init-hook #'my/calc-currency-exchange-rates-mode)
 
 (provide 'init-calc)
 ;;; init-calc.el ends here
