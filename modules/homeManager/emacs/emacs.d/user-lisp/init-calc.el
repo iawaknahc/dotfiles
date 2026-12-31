@@ -127,5 +127,28 @@ When disabled, the timer is canceled."
 
 (add-hook 'after-init-hook #'my/calc-currency-exchange-rates-mode)
 
+;; Imperial units.
+(setf (alist-get 'qtUK math-additional-units)   '("(1 / 4) galUK"   "Imperial quart" nil nil))
+(setf (alist-get 'ptUK math-additional-units)   '("(1 / 8) galUK"   "Imperial pint" nil nil))
+(setf (alist-get 'flozUK math-additional-units) '("(1 / 160) galUK" "Imperial fluid ounce" nil nil))
+(setf (alist-get 'ozflUK math-additional-units) '("(1 / 160) galUK" "Imperial fluid ounce" nil nil))
+
+;; Hong Kong units.
+(setf (alist-get 'cattyHK math-additional-units) '("60478982*10^(-8) kg" "香港街市 斤" nil nil))
+(setf (alist-get 'kanHK math-additional-units)   '("cattyHK"             "香港街市 斤" nil nil))
+(setf (alist-get 'ganHK math-additional-units)   '("cattyHK"             "香港街市 斤" nil nil))
+(setf (alist-get 'taelHK math-additional-units)  '("(1 / 16) cattyHK"    "香港街市 兩" nil nil))
+(setf (alist-get 'leungHK math-additional-units) '("taelHK"              "香港街市 兩" nil nil))
+(setf (alist-get 'loengHK math-additional-units) '("taelHK"              "香港街市 兩" nil nil))
+(setf (alist-get 'maceHK math-additional-units)  '("(1 / 160) cattyHK"   "香港街市 錢" nil nil))
+(setf (alist-get 'tsinHK math-additional-units)  '("maceHK"              "香港街市 錢" nil nil))
+(setf (alist-get 'cinHK math-additional-units)   '("maceHK"              "香港街市 錢" nil nil))
+(setf (alist-get 'piculHK math-additional-units) '("100 cattyHK"         "香港街市 擔" nil nil))
+(setf (alist-get 'tamHK math-additional-units)   '("piculHK"             "香港街市 擔" nil nil))
+(setf (alist-get 'daamHK math-additional-units)  '("piculHK"             "香港街市 擔" nil nil))
+
+;; Set it to nil to ask Calc to rebuild it.
+(setq math-units-table nil)
+
 (provide 'init-calc)
 ;;; init-calc.el ends here
