@@ -59,15 +59,32 @@ All arguments are strings."
       (math-format-value (list '* 1 expr3)))))
 
 ;;;###autoload
+(defun my/calc-units-same-dimension (unit)
+  "Return the units sharing the same base units as UNIT.
+
+UNIT is a symbol.
+The return value is a list of symbols.
+Signal an error if UNIT is not a known unit."
+  ;; `math-build-units-table' normally just returns `math-units-table'.
+  (let* ((table (math-build-units-table))
+         (entry (or (assq unit table)
+                    (error "Unknown unit %s" unit)))
+         (base-units (nth 4 entry))
+         names)
+    (dolist (e table)
+      (when (equal (nth 4 e) base-units)
+        (push (car e) names)))
+    (nreverse names)))
+
+;;;###autoload
 (defun my/currency-convert-all (decimal source-currency)
-  "Convert DECIMAL in SOURCE-CURRENCY to all known currencies.
+  "Convert DECIMAL in SOURCE-CURRENCY to all currencies in the same dimension.
 
 Return a list of strings representing each conversion.
 All arguments are strings."
-  (seq-map (lambda (unit-specification)
-             (let* ((target-currency (symbol-name (nth 0 unit-specification))))
-               (my/currency-convert decimal source-currency target-currency)))
-           math-additional-units))
+  (seq-map (lambda (target)
+             (my/currency-convert decimal source-currency (symbol-name target)))
+           (my/calc-units-same-dimension (intern source-currency))))
 
 ;;;###autoload
 (defun my/currency-decimal-p (decimal)
