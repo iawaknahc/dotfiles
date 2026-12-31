@@ -3,8 +3,7 @@
 ;;; Code:
 
 (require 'calc-ext)
-
-(defvar math-additional-units)
+(require 'calc-units)
 
 (defconst my/currency-decimal-places
   '(;; Currencies with 0 decimal places.

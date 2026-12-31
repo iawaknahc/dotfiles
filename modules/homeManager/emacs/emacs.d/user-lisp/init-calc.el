@@ -2,8 +2,9 @@
 ;;; Commentary:
 ;;; Code:
 
-(require 'xml)
+(require 'calc-units)
 (require 'iso8601)
+(require 'xml)
 
 (defvar calc-date-format)
 (defvar math-additional-units)
@@ -66,11 +67,11 @@ AMOUNTS is a Calc vector containing numbers."
   (interactive)
   (let ((json-filepath (expand-file-name my/calc-currency-exchange-rates-json-filepath)))
     (if (not (file-exists-p json-filepath))
-        (warn "%s does not exist; Skip setting `math-additional-units'" json-filepath)
+        (warn "%s does not exist; Skip changing `math-additional-units'" json-filepath)
       (with-temp-buffer
         (insert-file-contents json-filepath)
         (goto-char (point-min))
-        (let* (additional-units
+        (let* (first-base-currency
                (json (json-parse-buffer
                       :object-type 'plist
                       :array-type 'array
@@ -79,27 +80,29 @@ AMOUNTS is a Calc vector containing numbers."
                (sources (plist-get json :sources)))
           (seq-do (lambda (source)
                     (let* ((base-currency (plist-get source :base_currency)))
-                      ;; (NAME DEF DESC TEMP-UNIT HUMAN-DEF)
-                      (push (list (intern base-currency)
-                                  nil
-                                  (format "*1 %s" base-currency)
-                                  nil
-                                  nil)
-                            additional-units)
+                      ;; Assume the base currency of the first source
+                      ;; contains exchange rate for the base currency in other sources.
+                      (unless first-base-currency
+                        (setq first-base-currency base-currency))
                       (seq-do (lambda (exchange-rate)
                                 (let* ((currency (plist-get exchange-rate :currency))
                                        (rate (plist-get exchange-rate :rate)))
                                   ;; (NAME DEF DESC TEMP-UNIT HUMAN-DEF)
-                                  (push (list
-                                         (intern currency)
-                                         (format "(1 / %s) %s" rate base-currency)
-                                         (format "1 %s = %s %s" base-currency rate currency)
-                                         nil
-                                         nil)
-                                        additional-units)))
+                                  (setf (alist-get (intern currency) math-additional-units)
+                                        (list (format "(1 / %s) %s" rate base-currency)
+                                              (format "1 %s = %s %s" base-currency rate currency)
+                                              nil
+                                              nil))))
                               (plist-get source :rates))))
                   sources)
-          (setq math-additional-units (nreverse additional-units))
+          ;; Calc treats `math-additional-units' as an alist,
+          ;; so we will only write the base currency of the first source.
+          (when first-base-currency
+            (setf (alist-get (intern first-base-currency) math-additional-units)
+                  (list nil
+                        (format "*1 %s" first-base-currency)
+                        nil
+                        nil)))
           ;; Set it to nil to ask Calc to rebuild it.
           (setq math-units-table nil)
           (message "Loaded currency exchange rates into `math-additional-units'."))))))
