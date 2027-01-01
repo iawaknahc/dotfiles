@@ -49,8 +49,8 @@ in
     launchd.agents.notmuch-new = {
       enable = true;
       config = {
-        Program = "${pkgs.macos_os_log}/bin/macos_os_log";
         ProgramArguments = [
+          "${pkgs.macos_os_log}/bin/macos_os_log"
           "notmuch"
           (lib.getExe' config.programs.notmuch.package "notmuch")
           "new"

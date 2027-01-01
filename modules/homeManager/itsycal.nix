@@ -4,8 +4,8 @@
   launchd.agents.itsycal = {
     enable = true;
     config = {
-      Program = "${pkgs.macos_os_log}/bin/macos_os_log";
       ProgramArguments = [
+        "${pkgs.macos_os_log}/bin/macos_os_log"
         "itsycal"
         # Itsycal says it must reside in the Applications directory.
         # So we cannot use the .app from /nix/store.

@@ -23,8 +23,8 @@ in
       value = {
         enable = true;
         config = {
-          Program = "${pkgs.macos_os_log}/bin/macos_os_log";
           ProgramArguments = [
+            "${pkgs.macos_os_log}/bin/macos_os_log"
             "git-sync-${name}"
             "${pkgs.watchexec}/bin/watchexec"
             "--quiet"

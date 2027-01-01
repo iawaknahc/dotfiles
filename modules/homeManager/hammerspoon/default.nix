@@ -3,8 +3,8 @@
   launchd.agents.hammerspoon = {
     enable = true;
     config = {
-      Program = "${pkgs.macos_os_log}/bin/macos_os_log";
       ProgramArguments = [
+        "${pkgs.macos_os_log}/bin/macos_os_log"
         "hammerspoon"
         "${pkgs.hammerspoon}/Applications/Hammerspoon.app/Contents/MacOS/Hammerspoon"
       ];

@@ -8,8 +8,8 @@
   launchd.agents.currency-exchange-rate = {
     enable = true;
     config = {
-      Program = "${pkgs.macos_os_log}/bin/macos_os_log";
       ProgramArguments = [
+        "${pkgs.macos_os_log}/bin/macos_os_log"
         "currency-exchange-rate"
         # launchd does not have the Nix profile in PATH,
         # so the script's `#!/usr/bin/env python3` shebang cannot be relied on.
