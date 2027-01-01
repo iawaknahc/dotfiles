@@ -80,23 +80,26 @@ in
 
     launchd.agents.pizauth = {
       enable = true;
-      config = {
-        ProgramArguments = [
-          "${pkgs.macos_os_log}/bin/macos_os_log"
-          "pizauth"
-          "${pkgs.pizauth}/bin/pizauth"
-          "server"
-          "-d" # Do not daemonize.
-          "-vvvv" # Enable most verbose logging.
-          "-c" # Give an explicit path to the configuration so that XDG_* or HOME is not required.
-          "${config.sops.templates."pizauth.conf".path}"
-        ];
-        EnvironmentVariables = {
-          # According to `man pizauth.conf`, pizauth reads SHELL to determine which shell to use.
-          SHELL = "${pkgs.bash}/bin/bash";
-        };
-        KeepAlive = true;
-        RunAtLoad = true;
+
+      # When waitForNixStore is true,
+      # the agent is shown as "sh" in Login Items & Extensions in Settings.
+      waitForNixStore = true;
+      config.RunAtLoad = true;
+      config.KeepAlive = true;
+
+      config.ProgramArguments = [
+        "${pkgs.macos_os_log}/bin/macos_os_log"
+        "pizauth"
+        "${pkgs.pizauth}/bin/pizauth"
+        "server"
+        "-d" # Do not daemonize.
+        "-vvvv" # Enable most verbose logging.
+        "-c" # Give an explicit path to the configuration so that XDG_* or HOME is not required.
+        "${config.sops.templates."pizauth.conf".path}"
+      ];
+      config.EnvironmentVariables = {
+        # According to `man pizauth.conf`, pizauth reads SHELL to determine which shell to use.
+        SHELL = "${pkgs.bash}/bin/bash";
       };
     };
 

@@ -2,15 +2,18 @@
 {
   launchd.agents.hammerspoon = {
     enable = true;
-    config = {
-      ProgramArguments = [
-        "${pkgs.macos_os_log}/bin/macos_os_log"
-        "hammerspoon"
-        "${pkgs.hammerspoon}/Applications/Hammerspoon.app/Contents/MacOS/Hammerspoon"
-      ];
-      KeepAlive = true;
-      RunAtLoad = true;
-    };
+
+    # When waitForNixStore is true,
+    # the agent is shown as "sh" in Login Items & Extensions in Settings.
+    waitForNixStore = true;
+    config.RunAtLoad = true;
+    config.KeepAlive = true;
+
+    config.ProgramArguments = [
+      "${pkgs.macos_os_log}/bin/macos_os_log"
+      "hammerspoon"
+      "${pkgs.hammerspoon}/Applications/Hammerspoon.app/Contents/MacOS/Hammerspoon"
+    ];
   };
 
   home.packages = with pkgs; [

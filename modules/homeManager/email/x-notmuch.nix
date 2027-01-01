@@ -48,16 +48,19 @@ in
 
     launchd.agents.notmuch-new = {
       enable = true;
-      config = {
-        ProgramArguments = [
-          "${pkgs.macos_os_log}/bin/macos_os_log"
-          "notmuch"
-          (lib.getExe' config.programs.notmuch.package "notmuch")
-          "new"
-        ];
-        StartInterval = 300;
-        RunAtLoad = true;
-      };
+
+      # When waitForNixStore is true,
+      # the agent is shown as "sh" in Login Items & Extensions in Settings.
+      waitForNixStore = true;
+      config.RunAtLoad = true;
+      config.StartInterval = 300;
+
+      config.ProgramArguments = [
+        "${pkgs.macos_os_log}/bin/macos_os_log"
+        "notmuch"
+        (lib.getExe' config.programs.notmuch.package "notmuch")
+        "new"
+      ];
     };
 
     # When notmuch is enabled for an account,

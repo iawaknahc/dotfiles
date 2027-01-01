@@ -120,19 +120,22 @@ in
         name = "${mkDavMailLaunchdAgentName account.name}";
         value = {
           enable = true;
-          config = {
-            ProgramArguments = [
-              "${pkgs.macos_os_log}/bin/macos_os_log"
-              "davmail"
-              "${pkgs.davmail}/bin/davmail"
-              # Ensure DavMail always run in server mode even the configuration file
-              # cannot be loaded.
-              "-server"
-              "${config.xdg.configHome}/davmail/${account.name}/davmail.properties"
-            ];
-            KeepAlive = true;
-            RunAtLoad = true;
-          };
+
+          # When waitForNixStore is true,
+          # the agent is shown as "sh" in Login Items & Extensions in Settings.
+          waitForNixStore = true;
+          config.RunAtLoad = true;
+          config.KeepAlive = true;
+
+          config.ProgramArguments = [
+            "${pkgs.macos_os_log}/bin/macos_os_log"
+            "davmail"
+            "${pkgs.davmail}/bin/davmail"
+            # Ensure DavMail always run in server mode even the configuration file
+            # cannot be loaded.
+            "-server"
+            "${config.xdg.configHome}/davmail/${account.name}/davmail.properties"
+          ];
         };
       }) davmailAccounts
     );

@@ -50,15 +50,18 @@ in
   programs.firefox.package = null;
   launchd.agents.firefox-legacy-profiles = {
     enable = true;
-    config = {
-      ProgramArguments = [
-        "/bin/launchctl"
-        "setenv"
-        "MOZ_LEGACY_PROFILES"
-        "1"
-      ];
-      RunAtLoad = true;
-    };
+
+    # When waitForNixStore is true,
+    # the agent is shown as "sh" in Login Items & Extensions in Settings.
+    waitForNixStore = true;
+    config.RunAtLoad = true;
+
+    config.ProgramArguments = [
+      "/bin/launchctl"
+      "setenv"
+      "MOZ_LEGACY_PROFILES"
+      "1"
+    ];
   };
   home.packages = with pkgs; [
     firefox-bin-unwrapped
