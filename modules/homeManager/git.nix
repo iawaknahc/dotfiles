@@ -12,8 +12,6 @@ in
   programs.gh.settings.git_protocol = "ssh";
 
   home.packages = with pkgs; [
-    # blackbox was removed from nixpkgs after nixos-25.11
-    # blackbox
     difftastic
   ];
   home.sessionVariables = {
@@ -22,9 +20,6 @@ in
   };
 
   programs.git.attributes = [
-    # blackbox was removed from nixpkgs after nixos-25.11
-    # "*.gpg diff=blackbox"
-    # "trustdb.gpg !diff"
   ];
 
   programs.git.ignores = [
@@ -93,11 +88,6 @@ in
 
       # We need to specify a default tool, otherwise, git will use vimdiff.
       tool = "difft";
-
-      # This diff driver CANNOT be used together with difftastic!
-      blackbox = {
-        textconv = "gpg --quiet --batch --decrypt";
-      };
     };
     difftool = {
       prompt = false;
