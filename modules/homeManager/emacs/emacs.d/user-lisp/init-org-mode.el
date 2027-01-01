@@ -10,6 +10,7 @@
 (defvar org-agenda-diary-sexp-prefix)
 (defvar org-agenda-file-regexp)
 (defvar org-agenda-files)
+(defvar org-agenda-format-date)
 (defvar org-agenda-inactive-leader)
 (defvar org-agenda-include-diary)
 (defvar org-agenda-keymap)
@@ -63,6 +64,7 @@
 (declare-function diary-mark-entries "diary-lib")
 (declare-function diary-view-entries "diary-lib")
 (declare-function my/org-agenda-columns "my-org")
+(declare-function my/org-agenda-format-date "my-org")
 (declare-function my/org-agenda-optimize--around "my-org")
 (declare-function my/org-agenda-toggle-diary "my-org")
 (declare-function my/org-calendar-holiday--around "my-org")
@@ -305,6 +307,9 @@
 ;; Apart from this compatibility fix, `org-agenda-sticky' causes
 ;; Org not to refresh the agenda view unless we ask it to do so.
 (setq org-agenda-sticky t)
+
+;; Render the date as "2006-01-02 Mon W01   2/365   1%".
+(setq org-agenda-format-date #'my/org-agenda-format-date)
 
 ;; The possible strings that %s in `org-agenda-prefix-format' can render to.
 ;;

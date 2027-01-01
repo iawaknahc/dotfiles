@@ -20,15 +20,18 @@ It is used for calculating business days."
          (day-of-month (calendar-extract-day date))
          (iso-date (calendar-iso-from-absolute (calendar-absolute-from-gregorian date)))
          (week-number (calendar-extract-month iso-date))
-         (day-of-week (pcase (calendar-extract-day iso-date)
-                        (0 7)
-                        (a a)))
          (day-of-year (calendar-day-number date))
+         (abbrev-day-name (aref calendar-day-abbrev-array (calendar-extract-day iso-date)))
          (days-in-year (if (calendar-leap-year-p year) 366 365))
          (elapsed-percent (* 100 (/ (float day-of-year) (float days-in-year)))))
     ;; It is observed that the string will be formatted again,
     ;; so the percent sign has to be quoted twice.
-    (format "(%04d-%02d-%02d W%2d-%1d %3d/%3d %3.0f%%%%)" year month day-of-month week-number day-of-week day-of-year days-in-year elapsed-percent)))
+    (format "(%04d-%02d-%02d %3s W%02d %3d/%3d %3.0f%%%%)"
+            year month day-of-month
+            abbrev-day-name
+            week-number
+            day-of-year days-in-year
+            elapsed-percent)))
 
 ;;;###autoload
 (defun my/calendar-gregorian-from-decode-time (date)

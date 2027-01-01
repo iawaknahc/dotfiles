@@ -3,8 +3,9 @@
 ;;; Code:
 
 (eval-when-compile (require 'my-holidays))
-(require 'cl-lib)
+(require 'cal-iso)
 (require 'calendar)
+(require 'cl-lib)
 (require 'holidays)
 (require 'org)
 (require 'org-agenda)
@@ -191,6 +192,26 @@ Return an empty string or an ISO 8601 date string."
                   (abs-date-number (ignore-errors (org-time-string-to-absolute timestamp-string))))
         (format-time-string "%F" (org-time-from-absolute abs-date-number)))
       ""))
+
+;;;; Custom `org-agenda-format-date'
+;;;###autoload
+(defun my/org-agenda-format-date (date)
+  "Format DATE for `org-agenda-format-date'."
+  (let* ((year (calendar-extract-year date))
+         (month (calendar-extract-month date))
+         (day-of-month (calendar-extract-day date))
+         (iso-date (calendar-iso-from-absolute (calendar-absolute-from-gregorian date)))
+         (week-number (calendar-extract-month iso-date))
+         (day-of-year (calendar-day-number date))
+         (abbrev-day-name (aref calendar-day-abbrev-array (calendar-extract-day iso-date)))
+         (days-in-year (if (calendar-leap-year-p year) 366 365))
+         (elapsed-percent (* 100 (/ (float day-of-year) (float days-in-year)))))
+    (format "%04d-%02d-%02d %3s W%02d %3d/%3d %3.0f%%"
+            year month day-of-month
+            abbrev-day-name
+            week-number
+            day-of-year days-in-year
+            elapsed-percent)))
 
 ;;;; Additional checkers for `org-lint'.
 
