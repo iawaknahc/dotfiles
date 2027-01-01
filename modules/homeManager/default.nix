@@ -50,6 +50,8 @@ _: {
 
     ./currency.nix
 
+    ./git-sync.nix
+
     ./input-method.nix
     ./rime
 
