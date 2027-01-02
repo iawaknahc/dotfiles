@@ -3,7 +3,6 @@
 ;;; Code:
 
 (defvar orderless-affix-dispatch-alist)
-(defvar orderless-component-separator)
 
 (defun my/no-filter-all-completions (string collection pred _point)
   "Just call `all-completions' with STRING, COLLECTION, PRED.
@@ -35,11 +34,11 @@ POINT is ignored."
 (setq completion-category-defaults
       '((file (styles basic))
         (my/launcher-item (styles my/no-filter))))
-;; Set the separators to be one or more SPC, underscore, or hyphen.
-;; The default is one or more SPC, which does not work well for Corfu with auto-completion.
-;; With underscore and hyphen added, I can type `foo_bar` to means `foo bar`.
-;; Note that corfu-separator is left unchanged and set to SPC by default.
-(setq orderless-component-separator (rx (+ (in "- _"))))
+;; Keep `orderless-component-separator' unchanged.
+;; So that it is possible search for variables with query "^org-fold !--"
+;; In case we need to do non-trivial filtering in Corfu,
+;; use the custom command `corfu-move-to-minibuffer' (bound to C-M-i).
+;;(setq orderless-component-separator (rx (+ (in "- _"))))
 
 ;; Make all completion styles ignore case.
 ;; In particular, the completion style used by Eglot `eglot--dumb-flex' is also made
