@@ -432,39 +432,59 @@ AST is the buffer parse tree."
 ;;;###autoload
 (defun my/org-fmt-headline-blank-lines ()
   "Normalize the blank lines before every headline in the current buffer.
-This function works according to the following rules.
 
-1. A headline at the beginning of the buffer has no blank lines.
-2. A headline that is the first child of a headline without content
-   has no blank lines.
-   Planning and property drawers are considered as content.
-3. Headlines with less than N blank lines originally have 1 blank line.
-4. Headlines with at least N blank lines originally have N blank lines.
+This function works according to the rules below.
+Each headline follows the first rule that applies to it.
+
+A contentless headline is a headline without planning,
+properties drawer, or text content.
+It may have sub-headlines.
+
+An empty headline is a contentless headline without sub-headlines.
 
 N is the absolute value of `org-cycle-separator-lines'.
 If `org-cycle-separator-lines' is 0, then N is taken to be 1.
+
+Here are the rules:
+1. A headline at the beginning of the buffer has no blank lines.
+2. A headline that is the first child of a contentless headline
+   has no blank lines.
+3. A headline directly below an empty headline has no blank lines.
+4. Headlines with less than N blank lines originally have 1 blank line.
+5. Headlines with at least N blank lines originally have N blank lines.
 
 The rationale of the rules:
 1. Rule 1 should be obvious.
 2. A datetree contains many headlines with only sub-headlines.
    Removing the blank lines between such a headline and its first
    sub-headline gives a compact view with `org-cycle'.
-3. Rule 3 separates a headline from the preceding element with 1 blank
+3. An empty headline cannot be folded with TAB,
+   so blank lines have to be removed to make it compact.
+4. Rule 4 separates a headline from the preceding element with 1 blank
    line.
-4. Rule 4 collapses too many blank lines into N."
+5. Rule 5 collapses too many blank lines into N."
   (interactive)
-  (let ((n (max (abs org-cycle-separator-lines) 1)))
+  (let ((n (max (abs org-cycle-separator-lines) 1))
+        (headlines (nreverse (org-element-map
+                                 (org-element-parse-buffer 'headline)
+                                 'headline
+                               #'identity))))
     ;; Edit in reverse order so that the positions are valid as
     ;; we make changes to the buffer.
-    (dolist (headline (nreverse (org-element-map
-                                    (org-element-parse-buffer 'headline)
-                                    'headline
-                                  #'identity)))
-      (let* ((beg-headline (org-element-begin headline))
+    (while headlines
+      (let* ((headline (pop headlines))
+             ;; The list is in reverse order,
+             ;; so the next item in the list is actually the preceding
+             ;; headline in the buffer.
+             (previous-headline (car headlines))
+             (beg-headline (org-element-begin headline))
              (parent (org-element-parent headline))
-             (first-child-of-empty-parent
+             (first-child-of-contentless-parent
               (and (org-element-type-p parent 'headline)
                    (eql (org-element-contents-begin parent) beg-headline)))
+             (follows-empty-headline
+              (and previous-headline
+                   (null (org-element-contents-begin previous-headline))))
              (beg-preceding-blank-lines (save-excursion
                                           (goto-char beg-headline)
                                           (skip-chars-backward " \t\n")
@@ -477,12 +497,15 @@ The rationale of the rules:
          ((bobp)
           nil)
          ;; Rule 2.
-         (first-child-of-empty-parent
+         (first-child-of-contentless-parent
           nil)
          ;; Rule 3.
+         (follows-empty-headline
+          nil)
+         ;; Rule 4.
          ((< number-of-blank-lines n)
           (insert "\n"))
-         ;; Rule 4.
+         ;; Rule 5.
          (t
           (insert (make-string n ?\n))))))))
 
